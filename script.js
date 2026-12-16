@@ -1,306 +1,81 @@
 /* ============================================================
-   SHREE HARI S B — OFFICIAL PORTFOLIO SCRIPT
-   • Premium 2D Canvas ambient particles + dynamic section color palettes
-   • Silky mouse & scroll parallax with fluid inertia
-   • Zero-jank IntersectionObserver scroll reveals & card staggering
-   • Category filter tabs for verified projects
-   • Case study project detail modals (Priority 2)
-   • Live GitHub API sync & repository cards (Priority 3)
-   • FormSubmit delivery verification with spam honeypot (Priority 5)
-   • WebGL graceful fallback & Drive loading coordination (Priority 1)
+   SHREE HARI S B — MINIMALIST PORTFOLIO SCRIPT
+   • Light / Dark theme toggle (persisted in localStorage)
+   • Sticky header border & active section tracking
+   • Accessible mobile navigation drawer
+   • One-shot subtle scroll reveals (respects reduced motion)
+   • Project category filtering & accessible case study modal
+   • Live GitHub API metrics, language breakdown & recent repos
+   • Validated FormSubmit contact form with honest status states
+   • Circular back-to-top scroll progress indicator
    ============================================================ */
 
-// ── 1. CANVAS AMBIENT BACKGROUND ──────────────────────────────
-const canvas = document.getElementById('bg-canvas');
-const ctx    = canvas ? canvas.getContext('2d') : null;
-
-function resizeCanvas() {
-  if (!canvas) return;
-  canvas.width  = window.innerWidth;
-  canvas.height = window.innerHeight;
-}
-if (canvas) {
-  resizeCanvas();
-  window.addEventListener('resize', () => { resizeCanvas(); initParticles(); });
+function escapeHtml(str) {
+  return String(str == null ? '' : str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
-// ── 2. MOUSE TRACKING (Fluid Inertia) ─────────────────────────
-let mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-let smoothMouse = { x: mouse.x, y: mouse.y };
+// ── 1. LIGHT / DARK THEME TOGGLE ──────────────────────────────
+const themeToggle = document.getElementById('themeToggle');
+const themeMeta   = document.getElementById('themeColorMeta');
 
-window.addEventListener('mousemove', e => {
-  mouse.x = e.clientX;
-  mouse.y = e.clientY;
-});
-
-window.addEventListener('touchmove', e => {
-  if (e.touches.length > 0) {
-    mouse.x = e.touches[0].clientX;
-    mouse.y = e.touches[0].clientY;
+function applyTheme(theme) {
+  const next = theme === 'dark' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', next);
+  if (themeMeta) {
+    themeMeta.setAttribute('content', next === 'dark' ? '#0c0e12' : '#ffffff');
   }
-}, { passive: true });
-
-// ── 3. SCROLL TRACKING ─────────────────────────────────────────
-let scrollY        = window.scrollY;
-let scrollDir      = 0;
-let lastScrollY    = scrollY;
-
-window.addEventListener('scroll', () => {
-  scrollY   = window.scrollY;
-  scrollDir = scrollY > lastScrollY ? 1 : -1;
-  lastScrollY = scrollY;
-}, { passive: true });
-
-// ── 4. SECTION PALETTES ────────────────────────────────────────
-const PALETTES = {
-  home:      { bg: [6,   8,  14], a: [0,   240, 255] },
-  about:     { bg: [7,  10,  20], a: [56,  189, 248] },
-  skills:    { bg: [6,  12,  22], a: [0,   210, 185] },
-  projects:  { bg: [8,   9,  18], a: [96,  165, 250] },
-  education: { bg: [6,  12,  16], a: [52,  211, 153] },
-  contact:   { bg: [10,  8,  18], a: [0,   240, 255] },
-};
-
-let curBg     = [...PALETTES.home.bg];
-let curAccent = [...PALETTES.home.a];
-let tgtBg     = [...PALETTES.home.bg];
-let tgtAccent = [...PALETTES.home.a];
-let palLerp   = 1;
-const PAL_SPEED = 0.024;
-let lastSection = 'home';
-
-function lerp(a, b, t) { return a + (b - a) * t; }
-function lerpArr(a, b, t) { return a.map((v, i) => lerp(v, b[i], t)); }
-function ease(t) { return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t; }
-
-// ── 5. PARTICLES ENGINE ────────────────────────────────────────
-const PARTICLE_COUNT = 34;
-const particles = [];
-
-class Particle {
-  constructor(randomY = false) {
-    this.spawn(randomY);
+  if (themeToggle) {
+    themeToggle.setAttribute(
+      'aria-label',
+      next === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
+    );
   }
-  spawn(randomY = false) {
-    if (!canvas) return;
-    this.x      = Math.random() * canvas.width;
-    this.y      = randomY ? Math.random() * canvas.height : canvas.height + 20;
-    this.baseVx = (Math.random() - 0.5) * 0.28;
-    this.baseVy = -(Math.random() * 0.32 + 0.08);
-    this.r      = Math.random() * 1.5 + 0.35;
-    this.alpha  = Math.random() * 0.42 + 0.12;
-    this.depth  = Math.random() * 0.7 + 0.3;
-    this.pulse  = Math.random() * Math.PI * 2;
-    this.pSpeed = Math.random() * 0.016 + 0.007;
-  }
-  update(mouseOffX, mouseOffY, scrollOffY) {
-    if (!canvas) return;
-    const mFactor = (1 - this.depth) * 0.038;
-    const vx = this.baseVx + mouseOffX * mFactor;
-    const vy = this.baseVy + mouseOffY * mFactor + scrollOffY * (1 - this.depth) * 0.005;
-
-    this.x += vx + Math.sin(this.pulse) * 0.26;
-    this.y += vy;
-    this.pulse += this.pSpeed;
-
-    if (this.y < -20 || this.x < -30 || this.x > canvas.width + 30) {
-      this.spawn(false);
-    }
-  }
+  try {
+    localStorage.setItem('portfolio-theme', next);
+  } catch (e) {}
 }
 
-function initParticles() {
-  if (!canvas) return;
-  particles.length = 0;
-  for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(new Particle(true));
-}
-if (canvas) initParticles();
+applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
 
-// ── 6. DRAW FRAME ──────────────────────────────────────────────
-function drawFrame() {
-  if (!canvas || !ctx) return;
-  const bg = curBg, ac = curAccent;
-  const W  = canvas.width, H = canvas.height;
-
-  // Background fill
-  ctx.fillStyle = `rgb(${bg[0]|0},${bg[1]|0},${bg[2]|0})`;
-  ctx.fillRect(0, 0, W, H);
-
-  // Soft cursor follow aura
-  const g1x = smoothMouse.x;
-  const g1y = smoothMouse.y;
-  const grd1 = ctx.createRadialGradient(g1x, g1y, 0, g1x, g1y, Math.max(W, H) * 0.55);
-  grd1.addColorStop(0, `rgba(${ac[0]},${ac[1]},${ac[2]},0.09)`);
-  grd1.addColorStop(1, 'rgba(0,0,0,0)');
-  ctx.fillStyle = grd1;
-  ctx.fillRect(0, 0, W, H);
-
-  // Optimized batched particle mesh lines
-  ctx.beginPath();
-  for (let i = 0; i < particles.length; i++) {
-    const p = particles[i];
-    for (let j = i + 1; j < particles.length; j++) {
-      const q  = particles[j];
-      const dx = p.x - q.x, dy = p.y - q.y;
-      const d2 = dx*dx + dy*dy;
-      if (d2 < 14400) { // 120px limit
-        ctx.moveTo(p.x, p.y);
-        ctx.lineTo(q.x, q.y);
-      }
-    }
-  }
-  ctx.strokeStyle = 'rgba(255,255,255,0.032)';
-  ctx.lineWidth = 0.5;
-  ctx.stroke();
-
-  // Particle dots
-  for (let i = 0; i < particles.length; i++) {
-    const p = particles[i];
-    const pa = p.alpha * (0.68 + 0.32 * Math.sin(p.pulse));
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(${ac[0]},${ac[1]},${ac[2]},${pa})`;
-    ctx.fill();
-  }
-}
-
-// ── 7. ANIMATION LOOP ──────────────────────────────────────────
-let prevScrollY = 0;
-let scrollVelocity = 0;
-
-function animateBg() {
-  requestAnimationFrame(animateBg);
-
-  if (document.body.classList.contains('drive-mode-active')) return;
-
-  const time = performance.now() * 0.001;
-
-  const idleDriftX = Math.sin(time * 0.36) * 32 + Math.cos(time * 0.2) * 18;
-  const idleDriftY = Math.cos(time * 0.3) * 22 + Math.sin(time * 0.15) * 14;
-
-  smoothMouse.x = lerp(smoothMouse.x, mouse.x + idleDriftX, 0.042);
-  smoothMouse.y = lerp(smoothMouse.y, mouse.y + idleDriftY, 0.042);
-
-  const rawScrollDelta = scrollY - prevScrollY;
-  scrollVelocity = lerp(scrollVelocity, rawScrollDelta, 0.08);
-  prevScrollY = lerp(prevScrollY, scrollY, 0.08);
-
-  const mouseOffX = (mouse.x - (canvas ? canvas.width  / 2 : 0)) * 0.72;
-  const mouseOffY = (mouse.y - (canvas ? canvas.height / 2 : 0)) * 0.72;
-
-  if (palLerp < 1) {
-    palLerp   = Math.min(1, palLerp + PAL_SPEED);
-    const t   = ease(palLerp);
-    curBg     = lerpArr(curBg,     tgtBg,     t);
-    curAccent = lerpArr(curAccent, tgtAccent, t);
-  }
-
-  particles.forEach(p => p.update(mouseOffX, mouseOffY, scrollVelocity));
-  drawFrame();
-}
-if (canvas) animateBg();
-
-// ── 8. SECTION SCROLL PALETTE SPY ──────────────────────────────
-const sectionIds = Object.keys(PALETTES);
-let scrollTicking = false;
-
-window.addEventListener('scroll', () => {
-  if (!scrollTicking) {
-    requestAnimationFrame(() => {
-      const mid = window.scrollY + window.innerHeight * 0.38;
-      let active = sectionIds[0];
-      for (const id of sectionIds) {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= mid) active = id;
-      }
-      if (active !== lastSection) {
-        lastSection = active;
-        tgtBg     = [...PALETTES[active].bg];
-        tgtAccent = [...PALETTES[active].a];
-        palLerp   = 0;
-      }
-      scrollTicking = false;
-    });
-    scrollTicking = true;
-  }
-}, { passive: true });
-
-// ── 9. INTERSECTION OBSERVER SCROLL REVEALS ────────────────────
-const REVEAL_SELECTORS = '.reveal, .reveal-left, .reveal-right, .reveal-scale';
-const reveals = document.querySelectorAll(REVEAL_SELECTORS);
-
-if ('IntersectionObserver' in window) {
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-      }
-    });
-  }, {
-    rootMargin: '0px 0px -40px 0px',
-    threshold: 0.08
+if (themeToggle) {
+  themeToggle.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme') || 'light';
+    applyTheme(current === 'dark' ? 'light' : 'dark');
   });
-
-  reveals.forEach(el => revealObserver.observe(el));
-} else {
-  reveals.forEach(el => el.classList.add('visible'));
 }
 
-// ── 10. TYPING ANIMATION ───────────────────────────────────────
-const typingEl = document.getElementById('typing');
-const words    = [
-  'CSE Undergraduate',
-  'AI & ML Developer',
-  'Computer Vision Explorer',
-  'Python Engineer',
-  'Full-Stack Developer'
-];
-let wordIdx = 0, charIdx = 0, deleting = false;
-
-function typeLoop() {
-  if (!typingEl) return;
-  const word = words[wordIdx];
-  typingEl.textContent = deleting
-    ? word.substring(0, charIdx - 1)
-    : word.substring(0, charIdx + 1);
-  deleting ? charIdx-- : charIdx++;
-
-  if (!deleting && charIdx === word.length) {
-    deleting = true;
-    return setTimeout(typeLoop, 2200);
-  }
-  if (deleting && charIdx === 0) {
-    deleting = false;
-    wordIdx = (wordIdx + 1) % words.length;
-  }
-  setTimeout(typeLoop, deleting ? 45 : 85);
-}
-typeLoop();
-
-// ── 11. NAVBAR SCROLL & ACTIVE TRACKING ────────────────────────
-const navbar = document.getElementById('navbar');
-window.addEventListener('scroll', () => {
-  if (navbar) {
-    navbar.classList.toggle('scrolled', window.scrollY > 30);
-  }
-}, { passive: true });
-
+// ── 2. STICKY NAVBAR & ACTIVE SECTION SPY ─────────────────────
+const navbar      = document.getElementById('navbar');
 const navLinks    = document.querySelectorAll('.nav-link');
 const allSections = document.querySelectorAll('section[id]');
+
+function updateNavbarBorder() {
+  if (navbar) {
+    navbar.classList.toggle('scrolled', window.scrollY > 12);
+  }
+}
+window.addEventListener('scroll', updateNavbarBorder, { passive: true });
+updateNavbarBorder();
+
 if ('IntersectionObserver' in window && navLinks.length > 0) {
-  const navObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        navLinks.forEach(l => l.classList.remove('active'));
-        const activeLink = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
-        if (activeLink) activeLink.classList.add('active');
+        navLinks.forEach((link) => {
+          link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
+        });
       }
     });
-  }, { threshold: 0.35 });
-  allSections.forEach(s => navObserver.observe(s));
+  }, { rootMargin: '-30% 0px -55% 0px', threshold: 0 });
+  allSections.forEach((section) => navObserver.observe(section));
 }
 
-// ── 12. MOBILE MENU DRAWER ─────────────────────────────────────
+// ── 3. MOBILE NAVIGATION DRAWER ───────────────────────────────
 const menuBtn = document.getElementById('menuBtn');
 const navMenu = document.getElementById('navMenu');
 
@@ -322,12 +97,12 @@ if (menuBtn && navMenu) {
     menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
   });
 
-  navMenu.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => closeMobileMenu());
+  navMenu.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', closeMobileMenu);
   });
 
   document.addEventListener('click', (e) => {
-    if (navMenu.classList.contains('open') && !navMenu.contains(e.target) && e.target !== menuBtn) {
+    if (navMenu.classList.contains('open') && !navMenu.contains(e.target) && !menuBtn.contains(e.target)) {
       closeMobileMenu();
     }
   });
@@ -339,186 +114,177 @@ if (menuBtn && navMenu) {
   });
 }
 
-// ── 13. STAGGERED CARD REVEAL ──────────────────────────────────
-const STAGGER_MS = 120;
+// ── 4. SUBTLE ONE-SHOT SCROLL REVEALS ─────────────────────────
+const reveals = document.querySelectorAll('.reveal');
+const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function setupCardStagger(gridSelector, cardSelector) {
-  const grids = document.querySelectorAll(gridSelector);
-  grids.forEach(grid => {
-    const cards = Array.from(grid.querySelectorAll(cardSelector));
-    let triggered = false;
+if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+  reveals.forEach((el) => el.classList.add('visible'));
+} else {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -32px 0px', threshold: 0.05 });
 
-    if ('IntersectionObserver' in window) {
-      const gridObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting && !triggered) {
-            triggered = true;
-            cards.forEach((card, i) => {
-              setTimeout(() => {
-                card.classList.add('card-visible');
-              }, i * STAGGER_MS);
-            });
-          }
-          if (!entry.isIntersecting && entry.boundingClientRect.top > 0) {
-            triggered = false;
-            cards.forEach(card => card.classList.remove('card-visible'));
-          }
-        });
-      }, { threshold: 0.08 });
-      gridObserver.observe(grid);
-    } else {
-      cards.forEach(card => card.classList.add('card-visible'));
-    }
-  });
+  reveals.forEach((el) => revealObserver.observe(el));
 }
 
-setupCardStagger('.skills-grid',   '.skill-group');
-setupCardStagger('.projects-grid', '.project-card');
-
-// ── 14. PROJECT FILTER TABS ────────────────────────────────────
-const filterTabs = document.querySelectorAll('.filter-tab');
+// ── 5. PROJECT CATEGORY FILTER TABS ───────────────────────────
+const filterTabs   = document.querySelectorAll('.filter-tab');
 const projectCards = document.querySelectorAll('.projects-grid .project-card');
 
 if (filterTabs.length > 0 && projectCards.length > 0) {
-  filterTabs.forEach(tab => {
+  filterTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
-      filterTabs.forEach(t => t.classList.remove('active'));
+      filterTabs.forEach((t) => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
       tab.classList.add('active');
-      const filterValue = tab.getAttribute('data-filter') || 'all';
+      tab.setAttribute('aria-selected', 'true');
 
-      projectCards.forEach((card, index) => {
+      const filterValue = tab.getAttribute('data-filter') || 'all';
+      projectCards.forEach((card) => {
         const category = card.getAttribute('data-category') || '';
-        if (filterValue === 'all' || category === filterValue || category.includes(filterValue)) {
-          card.style.display = 'flex';
-          setTimeout(() => card.classList.add('card-visible'), index * 60);
-        } else {
-          card.style.display = 'none';
-          card.classList.remove('card-visible');
-        }
+        const matches = filterValue === 'all' || category === filterValue;
+        card.style.display = matches ? 'flex' : 'none';
+        if (matches) card.classList.add('visible');
       });
     });
   });
 }
 
-// ── 15. PROJECT DETAIL CASE STUDY MODAL (Priority 2) ───────────
+// ── 6. PROJECT CASE STUDY MODAL ───────────────────────────────
 const PROJECT_DETAILS = {
   'nova-cuts': {
     title: 'Nova Cuts — Luxury Salon & Barbershop',
-    category: 'Full-Stack Web Platform',
-    badge: 'LIVE ON RENDER',
+    category: 'Web Application',
+    badge: 'Live on Render',
+    isLive: true,
     img: 'img/projects/nova-cuts.svg',
     liveUrl: 'https://nova-cuts.onrender.com/',
     githubUrl: 'https://github.com/shrihari12012007-web/nova-cuts',
-    problem: 'Traditional barbershops and luxury styling salons struggle with manual telephone scheduling, peak-hour bottlenecks, and fragmented service pricing menus that leave clients uncertain about service duration and costs.',
-    solution: 'Designed and engineered an end-to-end luxury grooming web portal with an interactive real-time service selection matrix, dynamic booking time slots, transparent price calculation, and instant confirmation summaries.',
+    problem: 'Traditional barbershops and grooming salons often rely on manual phone scheduling, which leads to peak-hour bottlenecks and unclear service pricing.',
+    solution: 'Built a web portal with an interactive service catalog, time-slot selection, transparent pricing summaries, and a responsive layout deployed on Render.',
     features: [
-      'Interactive service catalogue covering hair grooming, beard sculpting, and facial treatments.',
-      'Real-time date and time-slot selection with automatic validation to prevent double-booking.',
-      'Responsive dark-mode aesthetic with fluid transitions built for both mobile and desktop clients.',
-      'Zero-downtime deployment pipeline hosted live on Render.'
+      'Interactive service catalog covering haircuts, beard sculpting, and facial treatments.',
+      'Date and time-slot selection flow with validation.',
+      'Responsive layout tailored for both mobile and desktop visitors.',
+      'Hosted live on Render.'
     ],
-    contribution: 'Architected the frontend booking interface from scratch using vanilla HTML5, CSS3, and JavaScript, engineered scheduling state logic, and configured production deployment on Render.',
-    technologies: ['HTML5', 'CSS3', 'JavaScript (ES6+)', 'Node.js', 'Render Cloud']
+    contribution: 'Designed and implemented the frontend interface with HTML5, CSS3, and JavaScript, built scheduling state logic, and deployed the site on Render.',
+    technologies: ['HTML5', 'CSS3', 'JavaScript', 'Render']
   },
   'panda-ai': {
     title: 'Panda — AI Voice Assistant',
-    category: 'Artificial Intelligence & Speech',
-    badge: 'AI & SPEECH RECOGNITION',
+    category: 'AI & Voice',
+    badge: 'Desktop Python',
+    isLive: false,
     img: 'img/projects/panda-ai.svg',
     liveUrl: null,
     githubUrl: 'https://github.com/shrihari12012007-web',
-    problem: 'Modern desktop workflows require seamless hands-free productivity, yet conventional assistants often lack contextual reasoning, offline command fallback, and flexible multimodal LLM intelligence.',
-    solution: 'Engineered an autonomous conversational desktop agent powered by the Google Gemini API for intelligent contextual reasoning, coupled with real-time speech-to-text and edge text-to-speech synthesis.',
+    problem: 'Desktop workflows benefit from hands-free assistance, yet basic command scripts lack contextual reasoning and natural spoken responses.',
+    solution: 'Created a modular Python voice assistant integrating Google Gemini API for conversational reasoning with speech recognition and edge text-to-speech output.',
     features: [
-      'Live microphone audio streaming with noise-filtering speech recognition.',
-      'Context-aware responses powered by Google Gemini API endpoints.',
-      'Natural voice output synthesis via pyttsx3 / edge-tts audio drivers.',
-      'System automation capabilities for desktop multitasking and command execution.'
+      'Microphone audio capture with speech-to-text recognition.',
+      'Context-aware replies powered by the Google Gemini API.',
+      'Spoken responses through edge text-to-speech and Pygame playback.',
+      'Operating-system command automation for common desktop tasks.'
     ],
-    contribution: 'Designed the complete Python audio capture pipeline, integrated Google Gemini API inference endpoints, implemented conversational error recovery, and optimized speech synthesis response latency.',
-    technologies: ['Python 3', 'Google Gemini API', 'SpeechRecognition', 'pyttsx3', 'PyAudio']
+    contribution: 'Built the Python audio capture pipeline, integrated the Gemini API, added error handling, and tuned speech output flow.',
+    technologies: ['Python', 'Gemini API', 'SpeechRecognition', 'PyAudio', 'Edge TTS', 'Pygame']
   },
   'hand-gesture': {
     title: 'Hand Gesture Camera Controller',
-    category: 'Computer Vision & HCI',
-    badge: 'COMPUTER VISION',
+    category: 'Computer Vision',
+    badge: 'Open Source',
+    isLive: false,
     img: 'img/projects/hand-gesture.svg',
     liveUrl: null,
     githubUrl: 'https://github.com/shrihari12012007-web/Hand_Gesture_Camera.',
-    problem: 'Capturing photographs or operating camera hardware hands-free typically requires awkward timer delays, secondary Bluetooth remotes, or physical button presses that disrupt framing.',
-    solution: 'Developed a touchless computer vision control system that tracks 21 distinct 3D hand landmarks in real time through standard webcam feeds and triggers photo capture via custom gesture recognition algorithms.',
+    problem: 'Taking photos hands-free usually depends on awkward countdown timers or extra Bluetooth shutter remotes.',
+    solution: 'Built a touchless computer vision controller that tracks 21 hand landmarks in real time via MediaPipe and triggers capture from recognized gestures.',
     features: [
-      'Sub-millisecond 21-landmark 3D hand skeleton detection via Google MediaPipe.',
-      'Geometric finger angle math in OpenCV for gesture classification (V-sign, palm, fist).',
-      'Anti-jitter temporal smoothing to prevent false trigger activations.',
-      'Visual on-screen HUD with real-time gesture feedback and auto-saving photo gallery.'
+      'Real-time 21-landmark hand tracking using Google MediaPipe.',
+      'Geometric finger angle checks with OpenCV for gesture classification.',
+      'Temporal smoothing to reduce accidental triggers.',
+      'On-screen viewfinder overlay showing active gesture state.'
     ],
-    contribution: 'Engineered the OpenCV video stream processing pipeline, implemented mathematical vector checks for finger states using MediaPipe landmarks, and crafted the responsive visual feedback overlay.',
-    technologies: ['Python', 'OpenCV (cv2)', 'Google MediaPipe', 'NumPy', 'Android Studio Integration']
+    contribution: 'Implemented the OpenCV video loop, landmark geometry checks for finger states, and real-time HUD overlay.',
+    technologies: ['Python', 'OpenCV', 'MediaPipe', 'NumPy', 'Android Studio']
   },
   'srinidhi-eye-care': {
-    title: 'Srinidhi Eye Care — Healthcare Web Portal',
-    category: 'Healthcare & Medical Informatics',
-    badge: 'LIVE ON GITHUB PAGES',
+    title: 'Srinidhi Eye Care — Web Portal',
+    category: 'Healthcare Web App',
+    badge: 'Live on GitHub Pages',
+    isLive: true,
     img: 'img/projects/srinidhi-eye-care.svg',
     liveUrl: 'https://shrihari12012007-web.github.io/srinidhi-eye-care/',
     githubUrl: 'https://github.com/shrihari12012007-web/srinidhi-eye-care',
-    problem: 'Patients needing clinical eye care, cataract evaluations, and optical services often encounter outdated hospital websites that lack clear doctor availability, optical catalogs, and intuitive mobile reachout.',
-    solution: 'Built a patient-centric, high-accessibility web portal presenting ophthalmology specialties, doctor credentials, diagnostic procedures, optical retail information, and direct inquiry channels.',
+    problem: 'Patients searching for eye care services and optical details need clear, readable clinic information on mobile devices.',
+    solution: 'Built a responsive React and Vite portal presenting specialties, doctor details, clinic hours, and direct inquiry actions.',
     features: [
-      'Accessible clinical specialty directory covering cataract, retina, glaucoma, and optical services.',
-      'Doctor credentials, visiting hours, and clinic location roadmap.',
-      'High-contrast, large-typography layouts compliant with medical accessibility standards.',
-      'Instant direct appointment inquiry buttons wired to phone and WhatsApp.'
+      'Clear directory of eye care specialties and optical services.',
+      'Readable typography and high-contrast layout for accessibility.',
+      'Mobile-friendly navigation and direct contact actions.',
+      'Deployed publicly on GitHub Pages.'
     ],
-    contribution: 'Designed the accessibility-focused medical interface, structured the treatment hierarchy, built the responsive frontend layout, and deployed to GitHub Pages.',
-    technologies: ['HTML5', 'CSS3', 'JavaScript', 'React & Vite', 'GitHub Pages']
+    contribution: 'Designed the clinic layout, structured content hierarchy, built the responsive frontend, and deployed on GitHub Pages.',
+    technologies: ['React', 'Vite', 'CSS3', 'JavaScript', 'GitHub Pages']
   },
   'strategy-tracker': {
-    title: 'Strategy Tracker — Sprint Velocity System',
-    category: 'Productivity & Workflow Engineering',
-    badge: 'LIVE ON VERCEL',
+    title: 'Strategy Tracker',
+    category: 'Productivity Tool',
+    badge: 'Live on Vercel',
+    isLive: true,
     img: 'img/projects/strategy-tracker.svg',
     liveUrl: 'https://strategy-tracker-nine.vercel.app/',
     githubUrl: 'https://github.com/shrihari12012007-web/Strategy-Tracker',
-    problem: 'Engineering students and software developers frequently juggle coursework, open-source projects, and personal goals without a lightweight, real-time visualization of their daily execution velocity.',
-    solution: 'Created an agile goal and sprint productivity web application with animated SVG velocity progress rings, priority-based task matrices, and zero-latency local persistence.',
+    problem: 'Managing coursework, projects, and personal goals gets messy without a fast, distraction-free view of completion progress.',
+    solution: 'Developed a lightweight web app with SVG progress rings, priority checklists, and persistent browser storage.',
     features: [
-      'Dynamic SVG circular velocity indicator updating in real time as milestones are completed.',
-      'Priority categorization (High, Medium, Normal) with instant status toggling.',
-      'Persistent client-side state via LocalStorage — works seamlessly offline.',
-      'Fast-loading responsive glassmorphism UI deployed on Vercel.'
+      'Real-time SVG circular progress indicator synced to completed items.',
+      'Priority task organization with quick status toggles.',
+      'Client-side persistence using LocalStorage with offline support.',
+      'Deployed live on Vercel.'
     ],
-    contribution: 'Conceptualized and built the productivity application, developed the SVG circular trigonometry math for progress visualization, implemented persistent state storage, and deployed on Vercel.',
-    technologies: ['JavaScript', 'HTML5', 'CSS3', 'SVG Trigonometry', 'Vercel']
+    contribution: 'Built the UI, SVG progress geometry, LocalStorage state handling, and Vercel deployment.',
+    technologies: ['HTML5', 'CSS3', 'JavaScript', 'SVG', 'Vercel']
   },
   'study-hub': {
-    title: 'STUDY Resource Hub (Panda Vault)',
-    category: 'Education & Academic Architecture',
-    badge: 'LIVE ON GITHUB PAGES',
+    title: 'STUDY Resource Hub',
+    category: 'Education',
+    badge: 'Live on GitHub Pages',
+    isLive: true,
     img: 'img/projects/study-hub.svg',
     liveUrl: 'https://shrihari12012007-web.github.io/STUDY/',
     githubUrl: 'https://github.com/shrihari12012007-web/STUDY',
-    problem: 'Undergraduate Computer Science students navigate fragmented university portals, scattered PDF lecture slides, and unorganized question banks when preparing for semester examinations.',
-    solution: 'Architected a centralized, structured academic hub organizing VTU Computer Science syllabus modules, reference textbooks, practical lab code solutions, and model question banks in one unified portal.',
+    problem: 'Students often dig through scattered PDFs and inconsistent portals to revise core Computer Science subjects before exams.',
+    solution: 'Organized syllabus notes, core revision subjects, and learning resources into a clean, fast-loading static portal.',
     features: [
-      'Semester-by-semester course taxonomy covering core CS topics (DSA, DBMS, OS, Networks).',
-      'Rapid filtering and instant search across subjects and downloadable academic material.',
-      'Minimalist dark UI optimized for long reading sessions and late-night study workflows.',
-      'Zero-bandwidth static architecture deployed on GitHub Pages.'
+      'Structured navigation across core Computer Science subjects.',
+      'Clean, distraction-free layout optimized for quick revision.',
+      'Fast static delivery via GitHub Pages.'
     ],
-    contribution: 'Organized and curated the Computer Science academic repository taxonomy, designed the fast, clean reading interface, and optimized static asset delivery on GitHub Pages.',
-    technologies: ['HTML5', 'CSS3', 'JavaScript', 'GitHub Pages', 'Markdown']
+    contribution: 'Curated the resource structure, designed the clean frontend interface, and deployed to GitHub Pages.',
+    technologies: ['HTML5', 'CSS3', 'JavaScript', 'GitHub Pages']
   }
 };
 
 const projectModal         = document.getElementById('projectModal');
 const projectModalBackdrop = document.getElementById('projectModalBackdrop');
 const projectModalCloseBtn = document.getElementById('projectModalCloseBtn');
+let lastFocusedElement     = null;
 
-function openProjectModal(projectId) {
+function openProjectModal(projectId, triggerEl) {
   const data = PROJECT_DETAILS[projectId];
   if (!data || !projectModal) return;
+
+  lastFocusedElement = triggerEl || document.activeElement;
 
   const modalCategory     = document.getElementById('modalCategory');
   const modalBadge        = document.getElementById('modalBadge');
@@ -533,24 +299,25 @@ function openProjectModal(projectId) {
   const modalRepoBtn      = document.getElementById('modalRepoBtn');
 
   if (modalCategory) modalCategory.textContent = data.category;
-  if (modalBadge) modalBadge.textContent = data.badge;
+  if (modalBadge) {
+    modalBadge.textContent = data.badge;
+    modalBadge.classList.toggle('live', Boolean(data.isLive));
+  }
   if (modalTitle) modalTitle.textContent = data.title;
   if (modalImg) {
     modalImg.src = data.img;
-    modalImg.alt = data.title + ' Architecture Preview';
+    modalImg.alt = `${data.title} preview`;
   }
   if (modalProblem) modalProblem.textContent = data.problem;
   if (modalSolution) modalSolution.textContent = data.solution;
   if (modalContribution) modalContribution.textContent = data.contribution;
 
   if (modalFeatures) {
-    modalFeatures.innerHTML = data.features.map(f => `<li>${f}</li>`).join('');
+    modalFeatures.innerHTML = data.features.map((f) => `<li>${escapeHtml(f)}</li>`).join('');
   }
-
   if (modalTechStack) {
-    modalTechStack.innerHTML = data.technologies.map(t => `<span>${t}</span>`).join('');
+    modalTechStack.innerHTML = data.technologies.map((t) => `<span>${escapeHtml(t)}</span>`).join('');
   }
-
   if (modalLiveBtn) {
     if (data.liveUrl) {
       modalLiveBtn.href = data.liveUrl;
@@ -559,7 +326,6 @@ function openProjectModal(projectId) {
       modalLiveBtn.style.display = 'none';
     }
   }
-
   if (modalRepoBtn) {
     modalRepoBtn.href = data.githubUrl;
   }
@@ -567,6 +333,10 @@ function openProjectModal(projectId) {
   projectModal.classList.add('visible', 'open');
   projectModal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
+
+  if (projectModalCloseBtn) {
+    projectModalCloseBtn.focus();
+  }
 }
 
 function closeProjectModal() {
@@ -574,6 +344,10 @@ function closeProjectModal() {
   projectModal.classList.remove('visible', 'open');
   projectModal.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
+  if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+    lastFocusedElement.focus();
+    lastFocusedElement = null;
+  }
 }
 
 if (projectModalCloseBtn) projectModalCloseBtn.addEventListener('click', closeProjectModal);
@@ -585,100 +359,160 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// Wire up open clicks across all project cards
-document.querySelectorAll('[data-project-id]').forEach(el => {
+document.querySelectorAll('.btn-open-modal, .project-preview-wrap').forEach((el) => {
   el.addEventListener('click', (e) => {
-    // If the clicked target was an external link on the card, let the link open normally
-    if (e.target.tagName.toLowerCase() === 'a' && !e.target.classList.contains('btn-open-modal')) {
-      return;
-    }
     const pid = el.getAttribute('data-project-id');
     if (pid) {
       e.preventDefault();
-      openProjectModal(pid);
+      openProjectModal(pid, el);
     }
   });
 });
 
-// ── 16. LIVE GITHUB METRICS & REPOSITORIES (Priority 3) ────────
+// ── 7. LIVE GITHUB API INTEGRATION ────────────────────────────
 async function syncGitHubData() {
   const repoEl       = document.getElementById('ghRepoCount');
   const followersEl  = document.getElementById('ghFollowersCount');
-  const langEl       = document.getElementById('ghTopLanguages');
-  const reposGrid    = document.getElementById('ghRecentRepos');
+  const topLangsEl   = document.getElementById('ghTopLanguages');
+  const langBarEl    = document.getElementById('ghLangBar');
+  const langLegendEl = document.getElementById('ghLangLegend');
+  const reposGridEl  = document.getElementById('ghRecentRepos');
   const syncStatusEl = document.getElementById('ghSyncStatus');
 
-  // 1. Fetch User Profile Metrics
+  const segClasses = {
+    JavaScript: { seg: 'seg-js', dot: 'dot-js' },
+    HTML: { seg: 'seg-html', dot: 'dot-html' },
+    CSS: { seg: 'seg-css', dot: 'dot-css' },
+    TypeScript: { seg: 'seg-ts', dot: 'dot-ts' },
+    Python: { seg: 'seg-python', dot: 'dot-python' }
+  };
+
+  let profileOk = false;
+  let reposOk   = false;
+
   try {
-    const res = await fetch('https://api.github.com/users/shrihari12012007-web');
-    if (res.ok) {
-      const data = await res.json();
-      if (repoEl && data.public_repos !== undefined) repoEl.textContent = data.public_repos;
-      if (followersEl && data.followers !== undefined) followersEl.textContent = data.followers;
+    const profileRes = await fetch('https://api.github.com/users/shrihari12012007-web');
+    if (profileRes.ok) {
+      const profile = await profileRes.json();
+      if (repoEl && typeof profile.public_repos === 'number') {
+        repoEl.textContent = String(profile.public_repos);
+      }
+      if (followersEl && typeof profile.followers === 'number') {
+        followersEl.textContent = String(profile.followers);
+      }
+      profileOk = true;
     }
   } catch (err) {
-    // Retain verified static numbers in HTML (16 repos, 2 followers)
+    // Keep cached values
   }
 
-  // 2. Fetch Live Public Repositories
   try {
-    const reposRes = await fetch('https://api.github.com/users/shrihari12012007-web/repos?sort=updated&per_page=6');
-    if (reposRes.ok && reposGrid) {
-      const repos = await reposRes.json();
-      if (Array.isArray(repos) && repos.length > 0) {
-        const langDots = {
-          'JavaScript': 'dot-js',
-          'TypeScript': 'dot-ts',
-          'HTML': 'dot-html',
-          'Python': 'dot-python',
-          'CSS': 'dot-css'
-        };
+    const reposRes = await fetch('https://api.github.com/users/shrihari12012007-web/repos?sort=updated&per_page=100');
+    if (reposRes.ok) {
+      const allRepos = await reposRes.json();
+      if (Array.isArray(allRepos) && allRepos.length > 0) {
+        reposOk = true;
 
-        reposGrid.innerHTML = repos.map(r => {
-          const lang = r.language || 'Code';
-          const dotClass = langDots[lang] || 'dot-js';
-          const desc = r.description || 'Public engineering repository by Shree Hari S B.';
-          return `
-            <div class="gh-repo-item">
-              <div class="gh-repo-top">
-                <a href="${r.html_url}" target="_blank" rel="noopener" class="gh-repo-name">${r.name}</a>
-                <span class="gh-repo-star">★ ${r.stargazers_count || 0}</span>
-              </div>
-              <p class="gh-repo-desc">${desc}</p>
-              <div class="gh-repo-meta">
-                <span class="gh-repo-lang"><span class="lang-color-dot ${dotClass}"></span> ${lang}</span>
-                <span class="gh-repo-vis">Public</span>
-              </div>
-            </div>
-          `;
-        }).join('');
+        // Real language distribution across public repos with detected languages
+        const counts = {};
+        let total = 0;
+        allRepos.forEach((r) => {
+          if (r.language) {
+            counts[r.language] = (counts[r.language] || 0) + 1;
+            total += 1;
+          }
+        });
 
-        if (syncStatusEl) {
-          syncStatusEl.innerHTML = '<span class="sync-dot"></span> Live GitHub Sync (Verified)';
+        const sortedLangs = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+        if (sortedLangs.length > 0 && total > 0) {
+          if (topLangsEl) {
+            topLangsEl.textContent = sortedLangs.slice(0, 3).map(([l]) => l).join(', ');
+          }
+          if (langBarEl) {
+            langBarEl.innerHTML = sortedLangs.slice(0, 5).map(([lang, count]) => {
+              const cls = (segClasses[lang] && segClasses[lang].seg) || 'seg-other';
+              const pct = ((count / total) * 100).toFixed(1);
+              return `<span class="lang-seg ${cls}" style="width:${pct}%" title="${escapeHtml(lang)}: ${count} repos (${pct}%)"></span>`;
+            }).join('');
+          }
+          if (langLegendEl) {
+            langLegendEl.innerHTML = sortedLangs.slice(0, 5).map(([lang, count]) => {
+              const cls = (segClasses[lang] && segClasses[lang].dot) || 'dot-other';
+              const pct = Math.round((count / total) * 100);
+              return `<span><i class="lang-dot ${cls}"></i>${escapeHtml(lang)} (${pct}%)</span>`;
+            }).join('');
+          }
+        }
+
+        // Prioritize flagship project repos so visitors see real work first
+        const featuredOrder = [
+          'nova-cuts',
+          'Strategy-Tracker',
+          'srinidhi-eye-care',
+          'Hand_Gesture_Camera.',
+          'STUDY',
+          'shreehari'
+        ];
+        const byName = new Map(allRepos.map((r) => [r.name, r]));
+        const featured = featuredOrder
+          .map((name) => byName.get(name))
+          .filter(Boolean);
+        const remaining = allRepos.filter(
+          (r) => r.name !== 'shrihari12012007-web' && !featuredOrder.includes(r.name)
+        );
+        const showcase = featured.concat(remaining).slice(0, 6);
+
+        if (reposGridEl && showcase.length > 0) {
+          reposGridEl.innerHTML = showcase.map((r) => {
+            const lang = r.language || 'Code';
+            const dotCls = (segClasses[lang] && segClasses[lang].dot) || 'dot-other';
+            const desc = r.description || 'Public repository by Shree Hari S B.';
+            const stars = typeof r.stargazers_count === 'number' ? r.stargazers_count : 0;
+            const url = typeof r.html_url === 'string' && r.html_url.startsWith('https://')
+              ? r.html_url
+              : 'https://github.com/shrihari12012007-web';
+
+            return `
+              <article class="gh-repo-item">
+                <div class="gh-repo-top">
+                  <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="gh-repo-name">${escapeHtml(r.name)}</a>
+                  <span class="gh-repo-star">&#9733; ${stars}</span>
+                </div>
+                <p class="gh-repo-desc">${escapeHtml(desc)}</p>
+                <div class="gh-repo-meta">
+                  <span><i class="lang-dot ${dotCls}"></i>${escapeHtml(lang)}</span>
+                  <span>Public</span>
+                </div>
+              </article>
+            `;
+          }).join('');
         }
       }
     }
   } catch (err) {
-    // Keep verified static cards in HTML if API is rate-limited
-    if (syncStatusEl) {
-      syncStatusEl.innerHTML = '<span class="sync-dot" style="background:#38bdf8"></span> Verified Archive';
-    }
+    // Keep cached repository cards
+  }
+
+  if (syncStatusEl) {
+    syncStatusEl.textContent = (profileOk || reposOk)
+      ? 'Synced live from GitHub API'
+      : 'Showing cached snapshot (GitHub API unavailable)';
   }
 }
 syncGitHubData();
 
-// ── 17. CONTACT FORM (VALIDATION + HONEYPOT + FORMSUBMIT) ──────
+// ── 8. CONTACT FORM (VALIDATION + HONEYPOT + FORMSUBMIT) ──────
 const contactForm = document.getElementById('contactForm');
 const formStatus  = document.getElementById('formStatus');
 const submitBtn   = document.getElementById('submitBtn');
 const btnText     = document.getElementById('btnText');
 
-['name', 'email', 'subject', 'message'].forEach(id => {
+['name', 'email', 'subject', 'message'].forEach((id) => {
   const el = document.getElementById(id);
-  const errEl = document.getElementById(id + 'Error');
+  const errEl = document.getElementById(`${id}Error`);
   if (el) {
     el.addEventListener('input', () => {
-      el.style.borderColor = '';
+      el.classList.remove('has-error');
       if (errEl) errEl.textContent = '';
       if (formStatus) formStatus.innerHTML = '';
     });
@@ -689,10 +523,11 @@ if (contactForm) {
   contactForm.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    // 1. Anti-spam honeypot detection
     const honey = document.getElementById('gotchaHoney');
     if (honey && honey.value.trim().length > 0) {
-      if (formStatus) formStatus.innerHTML = '<span class="status-error">Automated submission blocked by spam filter.</span>';
+      if (formStatus) {
+        formStatus.innerHTML = '<p class="status-error">Submission blocked by spam check.</p>';
+      }
       return;
     }
 
@@ -709,49 +544,52 @@ if (contactForm) {
     const message = messageEl ? messageEl.value.trim() : '';
 
     let hasError = false;
+    const setFieldError = (inputEl, errId, msg) => {
+      const errEl = document.getElementById(errId);
+      if (errEl) errEl.textContent = msg;
+      if (inputEl) inputEl.classList.add('has-error');
+      hasError = true;
+    };
 
     if (name.length < 2) {
-      const err = document.getElementById('nameError');
-      if (err) err.textContent = 'Please enter your full name (at least 2 characters).';
-      if (nameEl) nameEl.style.borderColor = '#ef4444';
-      hasError = true;
+      setFieldError(nameEl, 'nameError', 'Please enter your name (at least 2 characters).');
     }
-
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
-      const err = document.getElementById('emailError');
-      if (err) err.textContent = 'Please enter a valid email address (e.g. name@company.com).';
-      if (emailEl) emailEl.style.borderColor = '#ef4444';
-      hasError = true;
+      setFieldError(emailEl, 'emailError', 'Please enter a valid email address.');
     }
-
     if (subject.length < 3) {
-      const err = document.getElementById('subjectError');
-      if (err) err.textContent = 'Please specify a concise subject for your inquiry.';
-      if (subjectEl) subjectEl.style.borderColor = '#ef4444';
-      hasError = true;
+      setFieldError(subjectEl, 'subjectError', 'Please enter a short subject (at least 3 characters).');
     }
-
     if (message.length < 10) {
-      const err = document.getElementById('messageError');
-      if (err) err.textContent = 'Please provide message details (at least 10 characters).';
-      if (messageEl) messageEl.style.borderColor = '#ef4444';
-      hasError = true;
+      setFieldError(messageEl, 'messageError', 'Please write a message (at least 10 characters).');
     }
 
     if (hasError) {
-      if (formStatus) formStatus.innerHTML = '<span class="status-error">Please review and correct the highlighted fields above.</span>';
+      if (formStatus) {
+        formStatus.innerHTML = '<p class="status-error">Please fix the highlighted fields above.</p>';
+      }
       return;
     }
 
-    // Set UI to loading state
     if (submitBtn) submitBtn.disabled = true;
-    if (btnText) btnText.textContent = 'Dispatching to Inbox...';
-    if (formStatus) formStatus.innerHTML = '<span class="status-sending">Connecting to FormSubmit gateway &amp; sending to shrihari12012007@gmail.com...</span>';
+    if (btnText) btnText.textContent = 'Sending...';
+    if (formStatus) {
+      formStatus.innerHTML = '<p class="status-sending">Sending your message to shrihari12012007@gmail.com...</p>';
+    }
 
     const cleanSubject = `[Portfolio Inquiry] ${subject} from ${name}`;
-    const smsMessage = encodeURIComponent(`Hi Shree Hari, this is ${name} (${email}, ${phone}): ${message}`);
-    const waMessage  = encodeURIComponent(`Hi Shree Hari,\n\n*Name:* ${name}\n*Email:* ${email}\n*Phone:* ${phone}\n*Subject:* ${subject}\n\n*Message:*\n${message}`);
+    const smsMessage   = encodeURIComponent(`Hi Shree Hari, this is ${name} (${email}, ${phone}): ${message}`);
+    const waMessage    = encodeURIComponent(`Hi Shree Hari,\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nSubject: ${subject}\n\n${message}`);
+    const mailtoHref   = `mailto:shrihari12012007@gmail.com?subject=${encodeURIComponent(cleanSubject)}&body=${encodeURIComponent(message)}`;
+
+    const renderChannels = (includeMailto) => `
+      <div class="dispatch-actions">
+        <a href="https://wa.me/918105403378?text=${waMessage}" target="_blank" rel="noopener noreferrer" class="ping-btn">WhatsApp</a>
+        <a href="sms:+918105403378?body=${smsMessage}" class="ping-btn">SMS</a>
+        ${includeMailto ? `<a href="${mailtoHref}" class="ping-btn">Open Email App</a>` : ''}
+      </div>
+    `;
 
     try {
       const response = await fetch('https://formsubmit.co/ajax/shrihari12012007@gmail.com', {
@@ -761,12 +599,12 @@ if (contactForm) {
           'Accept': 'application/json'
         },
         body: JSON.stringify({
-          name: name,
-          email: email,
-          phone: phone,
+          name,
+          email,
+          phone,
           subject: cleanSubject,
-          message: message,
-          _subject: `[Portfolio Alert] ${cleanSubject}`,
+          message,
+          _subject: cleanSubject,
           _template: 'table',
           _captcha: 'false'
         })
@@ -774,114 +612,62 @@ if (contactForm) {
 
       const result = await response.json().catch(() => ({}));
 
-      // Strictly verify actual delivery success
       if (result.success === 'true' || result.success === true) {
         if (formStatus) {
           formStatus.innerHTML = `
-            <div class="dispatch-success-box">
-              <div class="dispatch-check">✓</div>
-              <div class="dispatch-info">
-                <h4 class="dispatch-title">Message Delivered Successfully</h4>
-                <p class="dispatch-desc">
-                  Your message was sent directly to Shree Hari's primary inbox (<code>shrihari12012007@gmail.com</code>).
-                  Expect a prompt response within 24 hours.
-                </p>
-                <div class="mobile-ping-panel">
-                  <span class="mobile-ping-badge"><span class="radar-dot"></span> DIRECT REACHOUT</span>
-                  <p class="mobile-ping-text">Need an immediate answer? Reach Shree Hari directly via WhatsApp or SMS:</p>
-                  <div class="mobile-ping-buttons">
-                    <a href="https://wa.me/918105403378?text=${waMessage}" target="_blank" rel="noopener" class="ping-btn wa-ping-btn">
-                      <span>WhatsApp (+91 8105403378)</span>
-                    </a>
-                    <a href="sms:+918105403378?body=${smsMessage}" class="ping-btn sms-ping-btn">
-                      <span>Send SMS (+91 8105403378)</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
+            <div class="dispatch-box success">
+              <p class="dispatch-title">Message sent</p>
+              <p class="dispatch-desc">Your message was accepted for delivery to <code>shrihari12012007@gmail.com</code>. For a faster reply, you can also reach out directly:</p>
+              ${renderChannels(false)}
             </div>
           `;
         }
         contactForm.reset();
-        if (submitBtn) submitBtn.disabled = false;
-        if (btnText) btnText.textContent = 'Message Sent! Send Another';
-      } else if (result.message && result.message.includes('Activation')) {
-        // Truthful activation state feedback
+        if (btnText) btnText.textContent = 'Send Another Message';
+      } else if (typeof result.message === 'string' && result.message.includes('Activation')) {
         if (formStatus) {
           formStatus.innerHTML = `
-            <div class="dispatch-success-box" style="border-color: rgba(56, 189, 248, 0.4);">
-              <div class="dispatch-check" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; border-color: rgba(56, 189, 248, 0.3);">ℹ</div>
-              <div class="dispatch-info">
-                <h4 class="dispatch-title">Form Pending Initial Activation</h4>
-                <p class="dispatch-desc">
-                  FormSubmit has sent a one-time activation link to <code>shrihari12012007@gmail.com</code>.
-                  To ensure instant reachout, you can connect directly with Shree Hari right now via WhatsApp, SMS, or direct email:
-                </p>
-                <div class="mobile-ping-buttons" style="margin-top: 12px;">
-                  <a href="https://wa.me/918105403378?text=${waMessage}" target="_blank" rel="noopener" class="ping-btn wa-ping-btn">
-                    <span>WhatsApp (+91 8105403378)</span>
-                  </a>
-                  <a href="sms:+918105403378?body=${smsMessage}" class="ping-btn sms-ping-btn">
-                    <span>Send SMS (+91 8105403378)</span>
-                  </a>
-                  <a href="mailto:shrihari12012007@gmail.com?subject=${encodeURIComponent(cleanSubject)}&body=${encodeURIComponent(message)}" class="ping-btn sms-ping-btn">
-                    <span>Direct Email Client</span>
-                  </a>
-                </div>
-              </div>
+            <div class="dispatch-box info">
+              <p class="dispatch-title">Form awaiting activation</p>
+              <p class="dispatch-desc">FormSubmit sent a one-time activation link to <code>shrihari12012007@gmail.com</code>. Please send your note directly using one of the options below so it is not missed:</p>
+              ${renderChannels(true)}
             </div>
           `;
         }
-        if (submitBtn) submitBtn.disabled = false;
         if (btnText) btnText.textContent = 'Send Message';
       } else {
         throw new Error(result.message || 'Delivery confirmation failed');
       }
-
     } catch (err) {
-      console.warn('FormSubmit AJAX fallback:', err);
       if (formStatus) {
         formStatus.innerHTML = `
-          <div class="dispatch-success-box">
-            <div class="dispatch-check" style="background:rgba(239,68,68,0.15);color:#f87171;border-color:rgba(239,68,68,0.3);">!</div>
-            <div class="dispatch-info">
-              <h4 class="dispatch-title">Network Notice — Reach Shree Hari Directly</h4>
-              <p class="dispatch-desc">The direct form API had a connectivity hiccup. Please dispatch your drafted inquiry instantly via any channel below:</p>
-              <div class="mobile-ping-buttons" style="margin-top: 10px;">
-                <a href="https://wa.me/918105403378?text=${waMessage}" target="_blank" rel="noopener" class="ping-btn wa-ping-btn">
-                  <span>WhatsApp (+91 8105403378)</span>
-                </a>
-                <a href="sms:+918105403378?body=${smsMessage}" class="ping-btn sms-ping-btn">
-                  <span>Send SMS (+91 8105403378)</span>
-                </a>
-                <a href="mailto:shrihari12012007@gmail.com?subject=${encodeURIComponent(cleanSubject)}&body=${encodeURIComponent(message)}" class="ping-btn sms-ping-btn">
-                  <span>Direct Email Client</span>
-                </a>
-              </div>
-            </div>
+          <div class="dispatch-box error">
+            <p class="dispatch-title">Message could not be sent</p>
+            <p class="dispatch-desc">The form service could not complete delivery right now. Please send your drafted message directly via:</p>
+            ${renderChannels(true)}
           </div>
         `;
       }
-      if (submitBtn) submitBtn.disabled = false;
       if (btnText) btnText.textContent = 'Send Message';
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
     }
   });
 }
 
-// ── 18. BACK TO TOP BUTTON WITH SCROLL PROGRESS ────────────────
-const backToTopBtn    = document.getElementById('backToTop');
-const progressCircle  = document.getElementById('progressCircle');
-const CIRCLE_LENGTH   = 125.66; // 2 * PI * 20
+// ── 9. BACK TO TOP WITH SCROLL PROGRESS ───────────────────────
+const backToTopBtn   = document.getElementById('backToTop');
+const progressCircle = document.getElementById('progressCircle');
+const CIRCLE_LENGTH  = 2 * Math.PI * 19; // ~119.38
 
 function updateBackToTop() {
   if (!backToTopBtn || !progressCircle) return;
-  const currentY   = window.scrollY;
-  const docHeight  = document.documentElement.scrollHeight - window.innerHeight;
+  const currentY    = window.scrollY;
+  const docHeight   = document.documentElement.scrollHeight - window.innerHeight;
   const scrollRatio = docHeight > 0 ? Math.min(1, Math.max(0, currentY / docHeight)) : 0;
 
-  backToTopBtn.classList.toggle('show', currentY > 280);
-  const offset = CIRCLE_LENGTH - (scrollRatio * CIRCLE_LENGTH);
-  progressCircle.style.strokeDashoffset = offset;
+  backToTopBtn.classList.toggle('show', currentY > 320);
+  progressCircle.style.strokeDashoffset = String(CIRCLE_LENGTH - scrollRatio * CIRCLE_LENGTH);
 }
 
 window.addEventListener('scroll', updateBackToTop, { passive: true });
@@ -893,7 +679,7 @@ if (backToTopBtn) {
   });
 }
 
-// ── 19. WEBGL MODAL DISMISS WIREUP ────────────────────────────
+// ── 10. FALLBACK MODAL CLOSE (IDEMPOTENT) ─────────────────────
 const fallbackModal    = document.getElementById('webglFallbackModal');
 const closeFallbackBtn = document.getElementById('closeFallbackBtn');
 
