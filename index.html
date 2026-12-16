@@ -104,18 +104,28 @@
 
     <!-- ==================== DARK HERO (#02021A + Indigo Glow) ==================== -->
     <section class="dark-hero" id="home">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
       <div class="hero-glow-outer" aria-hidden="true"></div>
       <div class="hero-glow-inner" aria-hidden="true"></div>
 
       <div class="container hero-center">
-        <p class="hero-eyebrow hero-anim" style="--delay: 0ms;">Computer Science Engineering Student &bull; Jain Institute of Technology</p>
+        <p class="hero-eyebrow hero-anim" style="--delay: 0ms;">
+          <span class="hero-status-dot" aria-hidden="true"></span>
+          <span>Computer Science Engineering &bull; JIT Davangere</span>
+        </p>
+
         <h1 class="hero-title hero-anim" style="--delay: 90ms;">
-          Shree Hari, AI Developer<br>
-          Based in India
+          <span class="hero-line-main">Shree Hari, <span class="hero-accent">AI Developer</span></span>
+          <span class="hero-line-sub">Based in India</span>
         </h1>
 
         <div class="hero-cta-wrap hero-anim" style="--delay: 180ms;">
-          <a href="#projects" class="btn-indigo btn-hero">View selected work</a>
+          <a href="#projects" class="btn-indigo btn-hero">
+            <span>View selected work</span>
+            <span class="btn-hero-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </span>
+          </a>
         </div>
 
         <div class="hero-sub-actions hero-anim" style="--delay: 260ms;">
