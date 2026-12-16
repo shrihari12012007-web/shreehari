@@ -43,7 +43,7 @@ function moveLiquidIndicator(target) {
   if (!navLiquidIndicator || !navPillEl || !target || window.innerWidth <= 900) return;
   const pillRect = navPillEl.getBoundingClientRect();
   const linkRect = target.getBoundingClientRect();
-  const x = linkRect.left - pillRect.left;
+  const x = linkRect.left - pillRect.left - navPillEl.clientLeft;
   navLiquidIndicator.style.width = `${linkRect.width.toFixed(1)}px`;
   navLiquidIndicator.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
   navLiquidIndicator.classList.add('ready');
@@ -51,6 +51,10 @@ function moveLiquidIndicator(target) {
 
 if (navLinks.length > 0 && navLiquidIndicator && navPillEl) {
   const positionToActive = () => moveLiquidIndicator(activeNavLink || navLinks[0]);
+  navPillEl.addEventListener('pointermove', (e) => {
+    const r = navPillEl.getBoundingClientRect();
+    navPillEl.style.setProperty('--nav-spot-x', `${(e.clientX - r.left).toFixed(1)}px`);
+  });
   navLinks.forEach((link) => {
     link.addEventListener('mouseenter', () => moveLiquidIndicator(link));
     link.addEventListener('focus', () => moveLiquidIndicator(link));
