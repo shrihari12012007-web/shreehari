@@ -868,60 +868,72 @@ code {
 
 .mq-card {
   position: relative;
+  display: flex;
+  flex-direction: column;
   flex-shrink: 0;
-  width: 416px;
-  height: 262px;
-  border-radius: 28px;
+  width: 392px;
+  height: 312px;
+  border-radius: 22px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: #0c0a22;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(180deg, rgba(16, 14, 38, 0.92) 0%, rgba(10, 9, 26, 0.98) 100%);
+  box-shadow: 0 16px 36px -12px rgba(2, 2, 26, 0.65);
   text-align: left;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .mq-card:hover {
   transform: translateY(-6px);
   border-color: rgba(168, 156, 248, 0.65);
+  box-shadow: 0 22px 44px -12px rgba(81, 56, 242, 0.32);
 }
 
 .mq-card img {
   width: 100%;
-  height: 100%;
+  height: 232px;
   object-fit: cover;
+  object-position: center top;
+  flex-shrink: 0;
+  background: #070b14;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .mq-overlay {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  padding: 20px 24px;
-  background: linear-gradient(180deg, rgba(2, 2, 26, 0) 28%, rgba(2, 2, 26, 0.88) 66%, rgba(2, 2, 26, 0.97) 100%);
+  justify-content: center;
+  gap: 7px;
+  padding: 12px 18px 14px;
+  background: transparent;
 }
 
 .mq-title {
-  font-size: 18px;
+  font-size: 15.5px;
   font-weight: 600;
   color: #ffffff;
-  line-height: 1.3;
-  margin-bottom: 10px;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .mq-tags {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  flex-wrap: nowrap;
+  gap: 6px;
 }
 
 .mq-tags span {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.92);
-  padding: 4px 12px;
+  color: rgba(232, 230, 255, 0.9);
+  padding: 3px 10px;
   border-radius: 100px;
-  background: rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(8px);
+  background: rgba(168, 156, 248, 0.14);
+  border: 1px solid rgba(168, 156, 248, 0.22);
+  white-space: nowrap;
 }
 
 /* Tech Strip ("Join 100+ companies" rhythm, honest tech names) */
@@ -2490,12 +2502,19 @@ body.drive-mode-active .back-to-top { display: none !important; }
     height: 38px;
   }
   .mq-card {
-    width: 300px;
-    height: 192px;
-    border-radius: 22px;
+    width: 296px;
+    height: 250px;
+    border-radius: 18px;
+  }
+  .mq-card img {
+    height: 176px;
+  }
+  .mq-overlay {
+    padding: 10px 14px 12px;
+    gap: 6px;
   }
   .mq-title {
-    font-size: 16px;
+    font-size: 14px;
   }
   .hero-marquee-wrap {
     margin-bottom: 68px;
