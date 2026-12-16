@@ -853,7 +853,7 @@ code {
 
 .hero-marquee-track {
   display: flex;
-  gap: 28px;
+  gap: 22px;
   width: max-content;
   animation: scrollLeft 42s linear infinite;
 }
@@ -880,9 +880,9 @@ code {
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
-  width: 392px;
-  height: 312px;
-  border-radius: 22px;
+  width: 332px;
+  height: 264px;
+  border-radius: 18px;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.13);
   background: linear-gradient(180deg, rgba(16, 14, 38, 0.88) 0%, rgba(9, 8, 24, 0.98) 100%);
@@ -969,7 +969,7 @@ code {
 
 .mq-card img {
   width: 100%;
-  height: 232px;
+  height: 196px;
   object-fit: cover;
   object-position: center top;
   flex-shrink: 0;
@@ -989,8 +989,8 @@ code {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 7px;
-  padding: 12px 60px 14px 18px;
+  gap: 5px;
+  padding: 10px 50px 11px 15px;
   background: linear-gradient(180deg, rgba(16, 14, 36, 0.96) 0%, rgba(10, 8, 26, 0.99) 100%);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -1000,16 +1000,16 @@ code {
 .mq-overlay::after {
   content: '\2197';
   position: absolute;
-  right: 16px;
+  right: 12px;
   top: 50%;
-  width: 34px;
-  height: 34px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   transform: translateY(-50%);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 600;
   color: rgba(255, 255, 255, 0.82);
   background: rgba(255, 255, 255, 0.08);
@@ -1026,7 +1026,7 @@ code {
 }
 
 .mq-title {
-  font-size: 15.5px;
+  font-size: 14px;
   font-weight: 600;
   color: #ffffff;
   line-height: 1.25;
@@ -1038,17 +1038,17 @@ code {
 .mq-tags {
   display: flex;
   flex-wrap: nowrap;
-  gap: 6px;
+  gap: 5px;
 }
 
 .mq-tags span {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: 11px;
+  gap: 4px;
+  font-size: 10px;
   font-weight: 500;
   color: rgba(235, 234, 255, 0.92);
-  padding: 3px 10px;
+  padding: 2.5px 8px;
   border-radius: 100px;
   background: var(--card-chip-bg);
   border: 1px solid var(--card-chip-border);
@@ -2643,25 +2643,29 @@ body.drive-mode-active .back-to-top { display: none !important; }
     height: 38px;
   }
   .mq-card {
-    width: 296px;
-    height: 250px;
-    border-radius: 18px;
+    width: 254px;
+    height: 212px;
+    border-radius: 16px;
   }
   .mq-card img {
-    height: 176px;
+    height: 150px;
   }
   .mq-overlay {
-    padding: 10px 48px 12px 14px;
-    gap: 6px;
+    padding: 8px 42px 9px 12px;
+    gap: 4px;
   }
   .mq-overlay::after {
-    right: 12px;
-    width: 28px;
-    height: 28px;
-    font-size: 12px;
+    right: 10px;
+    width: 24px;
+    height: 24px;
+    font-size: 11px;
   }
   .mq-title {
-    font-size: 14px;
+    font-size: 12.5px;
+  }
+  .mq-tags span {
+    font-size: 9.5px;
+    padding: 2px 7px;
   }
   .hero-marquee-wrap {
     margin-bottom: 68px;
