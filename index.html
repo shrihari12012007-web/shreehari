@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="cobalt">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,7 +11,7 @@
   <meta name="keywords" content="Shree Hari S B, Portfolio, Computer Science Engineer, AI Developer, Software Engineer, Machine Learning, Computer Vision, Python Developer, Jain Institute of Technology, Davangere, Karnataka">
   <meta name="author" content="Shree Hari S B">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#ffffff" id="themeColorMeta">
+  <meta name="theme-color" content="#060919" id="themeColorMeta">
 
   <!-- Canonical & Favicon -->
   <link rel="canonical" href="https://shreehari.onrender.com/">
@@ -31,20 +31,21 @@
   <meta property="twitter:description" content="Explore AI, computer vision, web applications, and an interactive 3D BMW driving experience by Shree Hari S B.">
   <meta property="twitter:image" content="https://shreehari.onrender.com/photo.jpg">
 
-  <!-- Fonts -->
+  <!-- Fonts: Playfair Display (Atelier Editorial) + Plus Jakarta Sans + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-  <!-- Prevent theme flash before paint -->
+  <!-- Prevent theme flash before paint (defaults to Srinidhi Cobalt Atelier) -->
   <script>
     (function () {
       try {
-        var saved = localStorage.getItem('portfolio-theme');
-        if (saved === 'dark' || saved === 'light') {
+        var saved = localStorage.getItem('portfolio-interface-v2');
+        var colors = { cobalt: '#060919', dark: '#0c0e12', light: '#ffffff' };
+        if (saved === 'cobalt' || saved === 'dark' || saved === 'light') {
           document.documentElement.setAttribute('data-theme', saved);
           var meta = document.getElementById('themeColorMeta');
-          if (meta) meta.setAttribute('content', saved === 'dark' ? '#0c0e12' : '#ffffff');
+          if (meta) meta.setAttribute('content', colors[saved]);
         }
       } catch (e) {}
     })();
@@ -54,6 +55,48 @@
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- SRINIDHI-STYLE WELCOME INTRO OVERLAY (with 3D LayoutTextFlip) -->
+  <aside class="welcome-intro-screen" id="welcomeIntroScreen" role="dialog" aria-modal="true" aria-label="Welcome to Shree Hari S B Portfolio">
+    <div class="welcome-intro-glow" aria-hidden="true"></div>
+    <div class="welcome-intro-card">
+      <div class="welcome-brand-badge">
+        <span class="welcome-badge-dot" aria-hidden="true"></span>
+        <span>SHREE HARI S B &bull; ENGINEERING &amp; AI STUDIO</span>
+      </div>
+
+      <div class="welcome-flip-container">
+        <span class="welcome-prefix-text">Welcome to</span>
+        <div class="welcome-flip-box" id="welcomeFlipBox">
+          <span class="welcome-flip-word active" id="flipWordEl">Shree Hari S B</span>
+        </div>
+      </div>
+
+      <p class="welcome-subtitle">
+        Building practical AI systems, computer vision tools, and clean web interfaces with precision.
+      </p>
+
+      <div class="welcome-timer-track" aria-hidden="true">
+        <div class="welcome-timer-fill" id="welcomeTimerFill"></div>
+      </div>
+
+      <div class="welcome-footer-controls">
+        <span class="welcome-footer-loc">Davangere, Karnataka &bull; shrihari12012007@gmail.com</span>
+        <button type="button" class="btn-skip-intro" id="skipIntroBtn">
+          <span>Enter Portfolio &rarr;</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- SLIM TOP ATELIER STRIP -->
+  <div class="top-atelier-bar">
+    <div class="top-atelier-inner">
+      <span>B.E. Computer Science &amp; Engineering &bull; Jain Institute of Technology, Davangere</span>
+      <span class="atelier-sep" aria-hidden="true">&middot;</span>
+      <a href="#contact">Open to Software &amp; AI Roles</a>
+    </div>
+  </div>
 
   <!-- 3D DRIVE LOADING OVERLAY -->
   <div id="driveLoadingOverlay" class="drive-loading-overlay" aria-hidden="true">
@@ -93,7 +136,11 @@
   <header class="navbar" id="navbar">
     <div class="navbar-inner">
       <a href="#home" class="logo" aria-label="Shree Hari S B Home">
-        Shree Hari<span class="logo-dot">.</span>
+        <span class="brand-monogram" aria-hidden="true">SH</span>
+        <span class="brand-text">
+          <span class="brand-title">SHREE HARI</span>
+          <span class="brand-motto">CSE &amp; AI &bull; DAVANGERE</span>
+        </span>
       </a>
 
       <nav id="navMenu" class="nav-menu" aria-label="Primary Navigation">
@@ -105,9 +152,9 @@
       </nav>
 
       <div class="nav-actions">
-        <button id="themeToggle" type="button" class="icon-btn" aria-label="Switch to dark theme" title="Toggle light/dark theme">
-          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <button id="themeToggle" type="button" class="theme-cycle-btn" aria-label="Switch interface theme" title="Switch interface: Cobalt / Light / Dark">
+          <span class="theme-swatch" aria-hidden="true"></span>
+          <span id="themeToggleLabel">Cobalt</span>
         </button>
         <a href="https://github.com/shrihari12012007-web" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub Profile" title="GitHub">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
@@ -128,13 +175,16 @@
         <div class="hero-copy reveal">
           <p class="availability-line">
             <span class="status-dot" aria-hidden="true"></span>
-            Open to software &amp; AI opportunities &middot; Davangere, India
+            SOFTWARE &amp; AI ENGINEERING PORTFOLIO &bull; DAVANGERE, INDIA
           </p>
 
-          <h1 class="hero-title">Shree Hari S B</h1>
+          <h1 class="hero-title">
+            Shree Hari S B<br>
+            <em>Clarity &amp; Precision.</em>
+          </h1>
           <p class="hero-role">Computer Science Engineering Student &amp; AI Developer</p>
           <p class="hero-summary">
-            B.E. undergraduate at <strong>Jain Institute of Technology, Davangere</strong>. I build practical software across conversational AI, computer vision, and clean web applications.
+            B.E. undergraduate at <strong>Jain Institute of Technology, Davangere</strong>. Focused on conversational AI systems, real-time computer vision pipelines, and clean, responsive web applications.
           </p>
 
           <div class="hero-actions">
@@ -160,7 +210,26 @@
               <span>Launch Interactive 3D BMW Tour</span>
               <span class="arrow" aria-hidden="true">&rarr;</span>
             </button>
-            <span class="drive-launch-note">Optional WebGL experience</span>
+            <button type="button" class="replay-intro-btn" id="replayIntroBtn">Replay Intro</button>
+          </div>
+
+          <!-- Classic Srinidhi-style numbered highlights -->
+          <div class="hero-bullet-points">
+            <div class="bullet-item">
+              <span class="bullet-num">01</span>
+              <strong>AI &amp; Voice Systems</strong>
+              <span>Gemini API &amp; Python automation</span>
+            </div>
+            <div class="bullet-item">
+              <span class="bullet-num">02</span>
+              <strong>Computer Vision</strong>
+              <span>MediaPipe &amp; OpenCV tracking</span>
+            </div>
+            <div class="bullet-item">
+              <span class="bullet-num">03</span>
+              <strong>Web &amp; 3D Studio</strong>
+              <span>React, Vite, Three.js &amp; Render</span>
+            </div>
           </div>
 
           <div class="hero-links">
@@ -173,7 +242,13 @@
         </div>
 
         <figure class="hero-portrait reveal">
-          <img src="photo.jpg" alt="Portrait of Shree Hari S B" width="380" height="506" decoding="async" fetchpriority="high">
+          <div class="art-frame-header" aria-hidden="true">
+            <span class="signboard-badge">PORTRAIT &bull; B.E. CSE</span>
+            <span class="signboard-loc">DAVANGERE, IN</span>
+          </div>
+          <div class="art-frame-media">
+            <img src="photo.jpg" alt="Portrait of Shree Hari S B" width="380" height="506" decoding="async" fetchpriority="high">
+          </div>
         </figure>
       </div>
     </section>

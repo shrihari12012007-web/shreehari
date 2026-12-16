@@ -19,34 +19,143 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
-// ── 1. LIGHT / DARK THEME TOGGLE ──────────────────────────────
-const themeToggle = document.getElementById('themeToggle');
-const themeMeta   = document.getElementById('themeColorMeta');
+// ── 1. INTERFACE SWITCHER (COBALT / LIGHT / DARK) ─────────────
+const themeToggle      = document.getElementById('themeToggle');
+const themeToggleLabel = document.getElementById('themeToggleLabel');
+const themeMeta        = document.getElementById('themeColorMeta');
 
-function applyTheme(theme) {
-  const next = theme === 'dark' ? 'dark' : 'light';
-  document.documentElement.setAttribute('data-theme', next);
+const THEMES = [
+  { id: 'cobalt', label: 'Cobalt', color: '#060919' },
+  { id: 'light',  label: 'Light',  color: '#ffffff' },
+  { id: 'dark',   label: 'Dark',   color: '#0c0e12' }
+];
+
+function applyTheme(themeId) {
+  const match = THEMES.find((t) => t.id === themeId) || THEMES[0];
+  document.documentElement.setAttribute('data-theme', match.id);
   if (themeMeta) {
-    themeMeta.setAttribute('content', next === 'dark' ? '#0c0e12' : '#ffffff');
+    themeMeta.setAttribute('content', match.color);
   }
+  if (themeToggleLabel) {
+    themeToggleLabel.textContent = match.label;
+  }
+  const nextIdx = (THEMES.indexOf(match) + 1) % THEMES.length;
   if (themeToggle) {
-    themeToggle.setAttribute(
-      'aria-label',
-      next === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
-    );
+    themeToggle.setAttribute('aria-label', `Current interface: ${match.label}. Switch to ${THEMES[nextIdx].label}`);
   }
   try {
-    localStorage.setItem('portfolio-theme', next);
+    localStorage.setItem('portfolio-interface-v2', match.id);
   } catch (e) {}
 }
 
-applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+applyTheme(document.documentElement.getAttribute('data-theme') || 'cobalt');
 
 if (themeToggle) {
   themeToggle.addEventListener('click', () => {
-    const current = document.documentElement.getAttribute('data-theme') || 'light';
-    applyTheme(current === 'dark' ? 'light' : 'dark');
+    const current = document.documentElement.getAttribute('data-theme') || 'cobalt';
+    const curIdx = Math.max(0, THEMES.findIndex((t) => t.id === current));
+    applyTheme(THEMES[(curIdx + 1) % THEMES.length].id);
   });
+}
+
+// ── 1b. SRINIDHI-STYLE WELCOME INTRO (3D LayoutTextFlip) ──────
+const welcomeScreen    = document.getElementById('welcomeIntroScreen');
+const skipIntroBtn     = document.getElementById('skipIntroBtn');
+const replayIntroBtn   = document.getElementById('replayIntroBtn');
+const flipWordEl       = document.getElementById('flipWordEl');
+const welcomeTimerFill = document.getElementById('welcomeTimerFill');
+
+const FLIP_PHRASES = [
+  'Shree Hari S B',
+  'AI & Vision Systems',
+  'Software Engineering'
+];
+
+let introTimer = null;
+let flipInterval = null;
+let flipIdx = 0;
+
+function stopIntroTimers() {
+  if (introTimer) { clearTimeout(introTimer); introTimer = null; }
+  if (flipInterval) { clearInterval(flipInterval); flipInterval = null; }
+}
+
+function dismissWelcomeIntro() {
+  stopIntroTimers();
+  if (!welcomeScreen) return;
+  welcomeScreen.classList.add('fade-out');
+  welcomeScreen.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+  try {
+    sessionStorage.setItem('portfolio-intro-seen', '1');
+  } catch (e) {}
+}
+
+function runFlipCycle() {
+  if (!flipWordEl) return;
+  flipWordEl.classList.remove('active');
+  flipWordEl.classList.add('flipping-out');
+  setTimeout(() => {
+    flipIdx = (flipIdx + 1) % FLIP_PHRASES.length;
+    flipWordEl.textContent = FLIP_PHRASES[flipIdx];
+    flipWordEl.classList.remove('flipping-out');
+    flipWordEl.classList.add('flipping-in');
+    void flipWordEl.offsetWidth; // reflow for smooth 3D flip-in
+    flipWordEl.classList.remove('flipping-in');
+    flipWordEl.classList.add('active');
+  }, 320);
+}
+
+function startWelcomeIntro() {
+  if (!welcomeScreen) return;
+  stopIntroTimers();
+  flipIdx = 0;
+  if (flipWordEl) {
+    flipWordEl.textContent = FLIP_PHRASES[0];
+    flipWordEl.classList.remove('flipping-out', 'flipping-in');
+    flipWordEl.classList.add('active');
+  }
+  welcomeScreen.classList.remove('fade-out');
+  welcomeScreen.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+
+  if (welcomeTimerFill) {
+    welcomeTimerFill.classList.remove('running');
+    void welcomeTimerFill.offsetWidth;
+    welcomeTimerFill.classList.add('running');
+  }
+
+  flipInterval = setInterval(runFlipCycle, 1650);
+  introTimer = setTimeout(dismissWelcomeIntro, 4800);
+}
+
+const reduceMotionAtLoad = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let introSeen = false;
+try { introSeen = sessionStorage.getItem('portfolio-intro-seen') === '1'; } catch (e) {}
+
+if (welcomeScreen) {
+  if (reduceMotionAtLoad || introSeen) {
+    welcomeScreen.classList.add('fade-out');
+    welcomeScreen.setAttribute('aria-hidden', 'true');
+  } else {
+    startWelcomeIntro();
+  }
+
+  if (skipIntroBtn) {
+    skipIntroBtn.addEventListener('click', dismissWelcomeIntro);
+  }
+  welcomeScreen.addEventListener('click', (e) => {
+    if (e.target === welcomeScreen) dismissWelcomeIntro();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !welcomeScreen.classList.contains('fade-out')) {
+      dismissWelcomeIntro();
+    }
+  });
+}
+
+if (replayIntroBtn) {
+  replayIntroBtn.addEventListener('click', startWelcomeIntro);
 }
 
 // ── 2. STICKY NAVBAR & ACTIVE SECTION SPY ─────────────────────
