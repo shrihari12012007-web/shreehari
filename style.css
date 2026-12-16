@@ -119,8 +119,187 @@ code {
   font-size: 14px;
   font-weight: 500;
 }
-.skip-link:focus {
+  .skip-link:focus {
   top: 16px;
+}
+
+/* ── INTERACTIVE BLANK WHITE ZIPPER INTRO (Left -> Right Mouse Drag) ── */
+body.zip-locked {
+  overflow: hidden;
+}
+
+.zipper-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: opacity 0.42s ease;
+}
+
+.zipper-intro.done {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.zip-flap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: #ffffff;
+  will-change: clip-path, transform;
+}
+
+.zip-top {
+  top: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 48px;
+  border-bottom: 1px solid #e4e4ec;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%, 0 100%);
+}
+
+.zip-bottom {
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 28px 32px;
+  border-top: 1px solid #e4e4ec;
+  clip-path: polygon(0 0%, 0% 0%, 100% 0%, 100% 100%, 0 100%);
+}
+
+.zip-intro-copy {
+  text-align: center;
+  padding: 0 20px;
+  transition: opacity 0.25s ease;
+}
+
+.zip-kicker {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #5138f2;
+  margin-bottom: 8px;
+}
+
+.zip-hint {
+  font-size: 14px;
+  font-weight: 400;
+  color: #605f66;
+}
+
+.zip-skip-btn {
+  padding: 9px 18px;
+  border-radius: 100px;
+  border: 1px solid #dcdce5;
+  background: #ffffff;
+  color: #111022;
+  font-size: 13px;
+  font-weight: 500;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.zip-skip-btn:hover {
+  border-color: #5138f2;
+  background: #f1efff;
+  color: #3626a1;
+}
+
+.zip-track-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 16px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* Interlocking alternating metallic zipper teeth on closed right side */
+.zip-teeth {
+  position: absolute;
+  left: 36px;
+  right: 0;
+  top: 50%;
+  height: 12px;
+  transform: translateY(-50%);
+  background-image:
+    repeating-linear-gradient(90deg, #8f96a8 0 6px, transparent 6px 12px),
+    repeating-linear-gradient(90deg, transparent 0 6px, #b4bac8 6px 12px);
+  background-size: 12px 5px, 12px 5px;
+  background-position: 0 0, 0 7px;
+  background-repeat: repeat-x;
+  filter: drop-shadow(0 1px 1px rgba(2, 2, 26, 0.16));
+}
+
+.zip-slider {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translate3d(0, -50%, 0);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  padding: 6px;
+  outline: none;
+}
+
+.zip-slider:active,
+.zipper-intro.dragging .zip-slider {
+  cursor: grabbing;
+}
+
+.zip-head {
+  width: 34px;
+  height: 22px;
+  border-radius: 7px 9px 9px 7px;
+  background: linear-gradient(180deg, #f3f4f8 0%, #c4c9d6 48%, #8f96a6 100%);
+  border: 1px solid #757c8d;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 4px 12px rgba(2, 2, 26, 0.22);
+}
+
+.zip-tab {
+  position: relative;
+  margin-top: -3px;
+  width: 24px;
+  height: 44px;
+  border-radius: 6px 6px 12px 12px;
+  background: linear-gradient(180deg, #eef0f6 0%, #cfd4e0 50%, #99a0b2 100%);
+  border: 1px solid #788092;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 8px 18px rgba(2, 2, 26, 0.22);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 7px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.zip-slider:hover .zip-tab,
+.zip-slider:focus-visible .zip-tab {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 10px 22px rgba(81, 56, 242, 0.28);
+}
+
+.zip-tab-hole {
+  width: 8px;
+  height: 12px;
+  border-radius: 4px;
+  background: #ffffff;
+  border: 1px solid #8a91a2;
 }
 
 .container {
@@ -2780,6 +2959,9 @@ body.drive-mode-active .back-to-top { display: none !important; }
 /* ── REDUCED MOTION ── */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .zipper-intro {
+    display: none !important;
+  }
   .hero-marquee-track,
   .logo-marquee-track,
   .marquee-track,

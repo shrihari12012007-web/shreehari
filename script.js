@@ -22,6 +22,144 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
+// ── 0. INTERACTIVE BLANK WHITE ZIPPER INTRO (Left -> Right) ────
+(function initZipperIntro() {
+  const intro = document.getElementById('zipperIntro');
+  const topFlap = document.getElementById('zipTopFlap');
+  const bottomFlap = document.getElementById('zipBottomFlap');
+  const teeth = document.getElementById('zipTeeth');
+  const slider = document.getElementById('zipperSlider');
+  const skipBtn = document.getElementById('zipSkipBtn');
+  if (!intro || !topFlap || !bottomFlap || !slider) return;
+
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion) {
+    intro.style.display = 'none';
+    return;
+  }
+
+  document.body.classList.add('zip-locked');
+  let progress = 0;
+  let dragging = false;
+  let startClientX = 0;
+  let startProgress = 0;
+  let movedEnough = false;
+  let completed = false;
+  let animRaf = null;
+
+  function render(p) {
+    progress = Math.max(0, Math.min(1, p));
+    const vw = window.innerWidth || 1440;
+    const minX = 20;
+    const maxX = Math.max(minX + 100, vw - 66);
+    const curX = minX + progress * (maxX - minX);
+    const pct = (curX / vw) * 100;
+    const openLeftY = Math.max(0, 100 - progress * 165);
+
+    slider.style.transform = `translate3d(${(curX - minX).toFixed(1)}px, -50%, 0)`;
+    slider.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
+    if (teeth) teeth.style.left = `${(curX + 18).toFixed(1)}px`;
+
+    topFlap.style.clipPath = `polygon(0 0, 100% 0, 100% 100%, ${pct.toFixed(2)}% 100%, 0 ${openLeftY.toFixed(2)}%)`;
+    bottomFlap.style.clipPath = `polygon(0 ${(100 - openLeftY).toFixed(2)}%, ${pct.toFixed(2)}% 0%, 100% 0%, 100% 100%, 0 100%)`;
+
+    const copy = topFlap.querySelector('.zip-intro-copy');
+    if (copy) copy.style.opacity = String(Math.max(0, 1 - progress * 2.4));
+  }
+
+  function finishOpen() {
+    if (completed) return;
+    completed = true;
+    intro.classList.add('done');
+    document.body.classList.remove('zip-locked');
+    setTimeout(() => {
+      intro.style.display = 'none';
+    }, 440);
+  }
+
+  function animateTo(target, duration = 420, onDone) {
+    if (animRaf) cancelAnimationFrame(animRaf);
+    const from = progress;
+    const t0 = performance.now();
+    function step(now) {
+      const k = Math.min(1, (now - t0) / duration);
+      const eased = 1 - Math.pow(1 - k, 3);
+      render(from + (target - from) * eased);
+      if (k < 1) {
+        animRaf = requestAnimationFrame(step);
+      } else {
+        animRaf = null;
+        if (onDone) onDone();
+      }
+    }
+    animRaf = requestAnimationFrame(step);
+  }
+
+  slider.addEventListener('pointerdown', (e) => {
+    if (completed) return;
+    if (animRaf) { cancelAnimationFrame(animRaf); animRaf = null; }
+    dragging = true;
+    movedEnough = false;
+    startClientX = e.clientX;
+    startProgress = progress;
+    intro.classList.add('dragging');
+    if (slider.setPointerCapture) slider.setPointerCapture(e.pointerId);
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!dragging || completed) return;
+    const dx = e.clientX - startClientX;
+    if (Math.abs(dx) > 6) movedEnough = true;
+    const vw = window.innerWidth || 1440;
+    const span = Math.max(200, vw - 86);
+    const next = startProgress + dx / span;
+    render(next);
+    if (next >= 0.72) {
+      dragging = false;
+      intro.classList.remove('dragging');
+      animateTo(1, 280, finishOpen);
+    }
+  });
+
+  function endDrag() {
+    if (!dragging || completed) return;
+    dragging = false;
+    intro.classList.remove('dragging');
+    if (!movedEnough) {
+      // Single click on zipper unzips cleanly from left to right
+      animateTo(1, 680, finishOpen);
+    } else if (progress >= 0.42) {
+      animateTo(1, 340, finishOpen);
+    } else {
+      animateTo(0, 320);
+    }
+  }
+
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+
+  slider.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      render(progress + 0.15);
+      if (progress >= 0.72) animateTo(1, 260, finishOpen);
+    } else if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      animateTo(1, 620, finishOpen);
+    }
+  });
+
+  if (skipBtn) {
+    skipBtn.addEventListener('click', () => animateTo(1, 520, finishOpen));
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !completed) animateTo(1, 420, finishOpen);
+  });
+
+  render(0);
+})();
+
 // ── 1. NAVBAR SCROLL & ACTIVE SECTION SPY ─────────────────────
 const navbar      = document.getElementById('navbar');
 const navLinks    = document.querySelectorAll('.nav-pill .nav-link');

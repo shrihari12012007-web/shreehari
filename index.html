@@ -41,6 +41,27 @@
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
+  <!-- BLANK WHITE ZIPPER CURTAIN INTRO (Drag left -> right with mouse) -->
+  <div id="zipperIntro" class="zipper-intro" role="dialog" aria-modal="true" aria-label="Interactive zipper entrance">
+    <div class="zip-flap zip-top" id="zipTopFlap">
+      <div class="zip-intro-copy">
+        <span class="zip-kicker">Shree Hari S B</span>
+        <p class="zip-hint">Drag the zipper right with your mouse to open</p>
+      </div>
+    </div>
+    <div class="zip-flap zip-bottom" id="zipBottomFlap">
+      <button type="button" id="zipSkipBtn" class="zip-skip-btn">Skip &rarr;</button>
+    </div>
+
+    <div class="zip-track-wrap" id="zipTrackWrap">
+      <div class="zip-teeth" id="zipTeeth" aria-hidden="true"></div>
+      <button type="button" id="zipperSlider" class="zip-slider" aria-label="Drag right or press Enter to unzip portfolio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" role="slider">
+        <span class="zip-head"></span>
+        <span class="zip-tab"><span class="zip-tab-hole"></span></span>
+      </button>
+    </div>
+  </div>
+
   <!-- 3D DRIVE LOADING OVERLAY -->
   <div id="driveLoadingOverlay" class="drive-loading-overlay" aria-hidden="true">
     <div class="drive-loading-card">
