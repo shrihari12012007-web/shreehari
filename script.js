@@ -71,6 +71,19 @@ if (navLinks.length > 0 && navLiquidIndicator && navPillEl) {
   requestAnimationFrame(positionToActive);
 }
 
+// Gentle pointer tilt so the water inside "Get in Touch" sloshes toward the cursor
+const navCtaPill = document.querySelector('.nav-cta-pill');
+if (navCtaPill) {
+  navCtaPill.addEventListener('pointermove', (e) => {
+    const rect = navCtaPill.getBoundingClientRect();
+    const ratio = ((e.clientX - rect.left) / rect.width - 0.5) * 2; // -1 to 1
+    navCtaPill.style.setProperty('--water-tilt', `${(ratio * 5).toFixed(2)}deg`);
+  });
+  navCtaPill.addEventListener('pointerleave', () => {
+    navCtaPill.style.setProperty('--water-tilt', '0deg');
+  });
+}
+
 if ('IntersectionObserver' in window && navLinks.length > 0) {
   const spyObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
