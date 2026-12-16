@@ -27,7 +27,10 @@ function escapeHtml(str) {
   const intro = document.getElementById('zipperIntro');
   const topFlap = document.getElementById('zipTopFlap');
   const bottomFlap = document.getElementById('zipBottomFlap');
+  const tapeBand = document.getElementById('zipTapeBand');
   const teeth = document.getElementById('zipTeeth');
+  const edgeTop = document.getElementById('zipEdgeTop');
+  const edgeBottom = document.getElementById('zipEdgeBottom');
   const slider = document.getElementById('zipperSlider');
   const skipBtn = document.getElementById('zipSkipBtn');
   if (!intro || !topFlap || !bottomFlap || !slider) return;
@@ -50,18 +53,42 @@ function escapeHtml(str) {
   function render(p) {
     progress = Math.max(0, Math.min(1, p));
     const vw = window.innerWidth || 1440;
-    const minX = 20;
-    const maxX = Math.max(minX + 100, vw - 66);
+    const vh = window.innerHeight || 900;
+    const minX = 22;
+    const maxX = Math.max(minX + 100, vw - 84);
     const curX = minX + progress * (maxX - minX);
     const pct = (curX / vw) * 100;
     const openLeftY = Math.max(0, 100 - progress * 165);
 
     slider.style.transform = `translate3d(${(curX - minX).toFixed(1)}px, -50%, 0)`;
     slider.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
-    if (teeth) teeth.style.left = `${(curX + 18).toFixed(1)}px`;
+    if (tapeBand) tapeBand.style.left = `${(curX + 24).toFixed(1)}px`;
+    if (teeth) teeth.style.left = `${(curX + 24).toFixed(1)}px`;
 
     topFlap.style.clipPath = `polygon(0 0, 100% 0, 100% 100%, ${pct.toFixed(2)}% 100%, 0 ${openLeftY.toFixed(2)}%)`;
     bottomFlap.style.clipPath = `polygon(0 ${(100 - openLeftY).toFixed(2)}%, ${pct.toFixed(2)}% 0%, 100% 0%, 100% 100%, 0 100%)`;
+
+    // Position metallic teeth along the parted V-edges on the left of the slider
+    if (edgeTop && edgeBottom) {
+      if (progress > 0.015) {
+        const dropPx = ((100 - openLeftY) / 100) * (vh * 0.5);
+        const edgeLen = Math.hypot(curX, dropPx);
+        const angleDeg = (Math.atan2(dropPx, curX) * 180) / Math.PI;
+        const leftShift = 0;
+        edgeTop.style.opacity = '1';
+        edgeTop.style.top = `${(vh * 0.5 - dropPx - 7).toFixed(1)}px`;
+        edgeTop.style.width = `${edgeLen.toFixed(1)}px`;
+        edgeTop.style.transform = `rotate(${angleDeg.toFixed(2)}deg)`;
+
+        edgeBottom.style.opacity = '1';
+        edgeBottom.style.top = `${(vh * 0.5 + dropPx - 7).toFixed(1)}px`;
+        edgeBottom.style.width = `${edgeLen.toFixed(1)}px`;
+        edgeBottom.style.transform = `rotate(-${angleDeg.toFixed(2)}deg)`;
+      } else {
+        edgeTop.style.opacity = '0';
+        edgeBottom.style.opacity = '0';
+      }
+    }
 
     const copy = topFlap.querySelector('.zip-intro-copy');
     if (copy) copy.style.opacity = String(Math.max(0, 1 - progress * 2.4));

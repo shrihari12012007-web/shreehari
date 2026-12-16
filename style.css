@@ -157,8 +157,7 @@ body.zip-locked {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding-bottom: 48px;
-  border-bottom: 1px solid #e4e4ec;
+  padding-bottom: 58px;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%, 0 100%);
 }
 
@@ -168,8 +167,22 @@ body.zip-locked {
   align-items: flex-end;
   justify-content: flex-end;
   padding: 28px 32px;
-  border-top: 1px solid #e4e4ec;
   clip-path: polygon(0 0%, 0% 0%, 100% 0%, 100% 100%, 0 100%);
+}
+
+.zip-edge-tape {
+  position: fixed;
+  left: 0;
+  height: 14px;
+  width: 0;
+  pointer-events: none;
+  z-index: 3;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='14' viewBox='0 0 22 14'%3E%3Crect x='1' y='2' width='10' height='10' rx='3' fill='%23cbd5e1' stroke='%23475569' stroke-width='0.9'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: left center;
+  filter: drop-shadow(0 2px 3px rgba(2, 2, 26, 0.28));
+  transform-origin: left center;
+  opacity: 0;
 }
 
 .zip-intro-copy {
@@ -180,28 +193,29 @@ body.zip-locked {
 
 .zip-kicker {
   display: inline-block;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.22em;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   color: #5138f2;
   margin-bottom: 8px;
 }
 
 .zip-hint {
-  font-size: 14px;
-  font-weight: 400;
-  color: #605f66;
+  font-size: 15.5px;
+  font-weight: 500;
+  color: #1e1c36;
 }
 
 .zip-skip-btn {
-  padding: 9px 18px;
+  padding: 10px 20px;
   border-radius: 100px;
-  border: 1px solid #dcdce5;
+  border: 1px solid #d4d4e0;
   background: #ffffff;
   color: #111022;
   font-size: 13px;
   font-weight: 500;
+  box-shadow: 0 4px 12px rgba(2, 2, 26, 0.06);
   transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 .zip-skip-btn:hover {
@@ -215,40 +229,55 @@ body.zip-locked {
   left: 0;
   right: 0;
   top: 50%;
-  height: 16px;
+  height: 44px;
+  z-index: 4;
   transform: translateY(-50%);
   pointer-events: none;
 }
 
-/* Interlocking alternating metallic zipper teeth on closed right side */
-.zip-teeth {
+/* Woven zipper fabric tape + stitched seam lines */
+.zip-tape-band {
   position: absolute;
-  left: 36px;
+  left: 44px;
   right: 0;
   top: 50%;
-  height: 12px;
+  height: 38px;
   transform: translateY(-50%);
-  background-image:
-    repeating-linear-gradient(90deg, #8f96a8 0 6px, transparent 6px 12px),
-    repeating-linear-gradient(90deg, transparent 0 6px, #b4bac8 6px 12px);
-  background-size: 12px 5px, 12px 5px;
-  background-position: 0 0, 0 7px;
+  background:
+    repeating-linear-gradient(90deg, rgba(81, 56, 242, 0.28) 0 6px, transparent 6px 11px) 0 4px / 100% 1.5px no-repeat,
+    repeating-linear-gradient(90deg, rgba(81, 56, 242, 0.28) 0 6px, transparent 6px 11px) 0 calc(100% - 4px) / 100% 1.5px no-repeat,
+    linear-gradient(180deg, #f1f2f7 0%, #e4e6f0 50%, #f1f2f7 100%);
+  border-top: 1px solid #d6d9e6;
+  border-bottom: 1px solid #d6d9e6;
+  box-shadow: inset 0 2px 4px rgba(2, 2, 26, 0.08), inset 0 -2px 4px rgba(2, 2, 26, 0.08);
+}
+
+/* Realistic interlocking 3D brushed-chrome zipper teeth */
+.zip-teeth {
+  position: absolute;
+  left: 46px;
+  right: 0;
+  top: 50%;
+  height: 22px;
+  transform: translateY(-50%);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cdefs%3E%3ClinearGradient id='t1' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f8fafc'/%3E%3Cstop offset='50%25' stop-color='%23cbd5e1'/%3E%3Cstop offset='100%25' stop-color='%2364748b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='1' y='1' width='9' height='11' rx='3' fill='url(%23t1)' stroke='%23475569' stroke-width='0.9'/%3E%3Crect x='12' y='10' width='9' height='11' rx='3' fill='url(%23t1)' stroke='%23475569' stroke-width='0.9'/%3E%3C/svg%3E");
   background-repeat: repeat-x;
-  filter: drop-shadow(0 1px 1px rgba(2, 2, 26, 0.16));
+  background-position: left center;
+  filter: drop-shadow(0 2px 3px rgba(2, 2, 26, 0.28));
 }
 
 .zip-slider {
   position: absolute;
-  left: 20px;
+  left: 22px;
   top: 50%;
   transform: translate3d(0, -50%, 0);
-  display: flex;
-  flex-direction: column;
+  display: inline-flex;
   align-items: center;
+  gap: 8px;
   pointer-events: auto;
   cursor: grab;
   touch-action: none;
-  padding: 6px;
+  padding: 4px;
   outline: none;
 }
 
@@ -257,49 +286,36 @@ body.zip-locked {
   cursor: grabbing;
 }
 
-.zip-head {
-  width: 34px;
-  height: 22px;
-  border-radius: 7px 9px 9px 7px;
-  background: linear-gradient(180deg, #f3f4f8 0%, #c4c9d6 48%, #8f96a6 100%);
-  border: 1px solid #757c8d;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 4px 12px rgba(2, 2, 26, 0.22);
-}
-
-.zip-tab {
-  position: relative;
-  margin-top: -3px;
-  width: 24px;
+.zip-pulse-ring {
+  position: absolute;
+  left: 11px;
+  top: -12px;
+  width: 44px;
   height: 44px;
-  border-radius: 6px 6px 12px 12px;
-  background: linear-gradient(180deg, #eef0f6 0%, #cfd4e0 50%, #99a0b2 100%);
-  border: 1px solid #788092;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.85),
-    0 8px 18px rgba(2, 2, 26, 0.22);
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding-bottom: 7px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(81, 56, 242, 0.22) 0%, rgba(81, 56, 242, 0) 72%);
+  animation: zipRingPulse 2.2s ease-out infinite;
+  pointer-events: none;
 }
 
-.zip-slider:hover .zip-tab,
-.zip-slider:focus-visible .zip-tab {
-  transform: translateY(2px);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 10px 22px rgba(81, 56, 242, 0.28);
+@keyframes zipRingPulse {
+  0% { transform: scale(0.85); opacity: 0.9; }
+  70% { transform: scale(1.7); opacity: 0; }
+  100% { transform: scale(1.7); opacity: 0; }
 }
 
-.zip-tab-hole {
-  width: 8px;
-  height: 12px;
-  border-radius: 4px;
-  background: #ffffff;
-  border: 1px solid #8a91a2;
+.zip-slider-svg {
+  position: relative;
+  z-index: 2;
+  margin-top: 32px;
+  filter: drop-shadow(0 12px 20px rgba(2, 2, 26, 0.34));
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.zip-slider:hover .zip-slider-svg,
+.zip-slider:focus-visible .zip-slider-svg {
+  transform: scale(1.06);
+  filter: drop-shadow(0 16px 26px rgba(81, 56, 242, 0.36));
 }
 
 .container {

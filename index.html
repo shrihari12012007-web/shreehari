@@ -46,18 +46,56 @@
     <div class="zip-flap zip-top" id="zipTopFlap">
       <div class="zip-intro-copy">
         <span class="zip-kicker">Shree Hari S B</span>
-        <p class="zip-hint">Drag the zipper right with your mouse to open</p>
+        <p class="zip-hint">Grab and drag the zipper right &rarr; to open</p>
       </div>
     </div>
     <div class="zip-flap zip-bottom" id="zipBottomFlap">
       <button type="button" id="zipSkipBtn" class="zip-skip-btn">Skip &rarr;</button>
     </div>
 
+    <div class="zip-edge-tape top" id="zipEdgeTop" aria-hidden="true"></div>
+    <div class="zip-edge-tape bottom" id="zipEdgeBottom" aria-hidden="true"></div>
+
     <div class="zip-track-wrap" id="zipTrackWrap">
+      <div class="zip-tape-band" id="zipTapeBand" aria-hidden="true"></div>
       <div class="zip-teeth" id="zipTeeth" aria-hidden="true"></div>
       <button type="button" id="zipperSlider" class="zip-slider" aria-label="Drag right or press Enter to unzip portfolio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" role="slider">
-        <span class="zip-head"></span>
-        <span class="zip-tab"><span class="zip-tab-hole"></span></span>
+        <span class="zip-pulse-ring" aria-hidden="true"></span>
+        <svg class="zip-slider-svg" width="58" height="96" viewBox="0 0 58 96" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="zipMetalBody" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f8fafc"/>
+              <stop offset="35%" stop-color="#cbd5e1"/>
+              <stop offset="70%" stop-color="#94a3b8"/>
+              <stop offset="100%" stop-color="#64748b"/>
+            </linearGradient>
+            <linearGradient id="zipMetalTab" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="28%" stop-color="#dbe2ec"/>
+              <stop offset="68%" stop-color="#9aa4b5"/>
+              <stop offset="100%" stop-color="#6b7485"/>
+            </linearGradient>
+            <linearGradient id="zipMetalInner" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#475569"/>
+              <stop offset="100%" stop-color="#cbd5e1"/>
+            </linearGradient>
+          </defs>
+          <!-- Trapezoidal YKK-style slider housing -->
+          <path d="M6 12 C6 6 10 3 16 3 L42 3 C48 3 52 7 54 14 L55 24 C55 30 50 34 44 34 L14 34 C9 34 6 30 6 24 Z" fill="url(#zipMetalBody)" stroke="#475569" stroke-width="1.5"/>
+          <path d="M12 8 L45 8" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+          <!-- Central crown bridge -->
+          <rect x="20" y="13" width="18" height="14" rx="5" fill="url(#zipMetalInner)" stroke="#334155" stroke-width="1.2"/>
+          <!-- Ergonomic pull-tab -->
+          <path d="M18 26 L40 26 C42 26 43 28 43 32 L40 78 C39 87 35 92 29 92 C23 92 19 87 18 78 L15 32 C15 28 16 26 18 26 Z" fill="url(#zipMetalTab)" stroke="#475569" stroke-width="1.5"/>
+          <!-- Pull-tab specular bevel & grip ridges -->
+          <path d="M21 31 L37 31" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.9"/>
+          <line x1="21" y1="45" x2="37" y2="45" stroke="#64748b" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/>
+          <line x1="21" y1="50" x2="37" y2="50" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" opacity="0.75"/>
+          <line x1="21" y1="55" x2="37" y2="55" stroke="#64748b" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/>
+          <line x1="21" y1="60" x2="37" y2="60" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" opacity="0.75"/>
+          <!-- Pull-tab keyhole -->
+          <rect x="23" y="68" width="12" height="15" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+        </svg>
       </button>
     </div>
   </div>
