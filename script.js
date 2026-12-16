@@ -35,12 +35,53 @@ function updateNavbar() {
 window.addEventListener('scroll', updateNavbar, { passive: true });
 updateNavbar();
 
+const navLiquidIndicator = document.getElementById('navLiquidIndicator');
+const navPillEl = document.getElementById('navMenu');
+let activeNavLink = document.querySelector('.nav-pill .nav-link.active') || navLinks[0] || null;
+
+function moveLiquidIndicator(target) {
+  if (!navLiquidIndicator || !navPillEl || !target || window.innerWidth <= 900) return;
+  const pillRect = navPillEl.getBoundingClientRect();
+  const linkRect = target.getBoundingClientRect();
+  const x = linkRect.left - pillRect.left;
+  navLiquidIndicator.style.width = `${linkRect.width.toFixed(1)}px`;
+  navLiquidIndicator.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
+  navLiquidIndicator.classList.add('ready');
+}
+
+if (navLinks.length > 0 && navLiquidIndicator && navPillEl) {
+  const positionToActive = () => moveLiquidIndicator(activeNavLink || navLinks[0]);
+  navLinks.forEach((link) => {
+    link.addEventListener('mouseenter', () => moveLiquidIndicator(link));
+    link.addEventListener('focus', () => moveLiquidIndicator(link));
+    link.addEventListener('click', () => {
+      activeNavLink = link;
+      navLinks.forEach((l) => l.classList.toggle('active', l === link));
+      moveLiquidIndicator(link);
+    });
+  });
+  navPillEl.addEventListener('mouseleave', positionToActive);
+  navPillEl.addEventListener('focusout', (e) => {
+    if (!navPillEl.contains(e.relatedTarget)) positionToActive();
+  });
+  window.addEventListener('resize', positionToActive, { passive: true });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(positionToActive);
+  }
+  requestAnimationFrame(positionToActive);
+}
+
 if ('IntersectionObserver' in window && navLinks.length > 0) {
   const spyObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         navLinks.forEach((link) => {
-          link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
+          const isMatch = link.getAttribute('href') === `#${entry.target.id}`;
+          link.classList.toggle('active', isMatch);
+          if (isMatch) {
+            activeNavLink = link;
+            moveLiquidIndicator(link);
+          }
         });
       }
     });

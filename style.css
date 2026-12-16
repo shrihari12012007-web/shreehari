@@ -203,29 +203,80 @@ code {
 }
 
 .nav-pill {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 2px;
   height: 52px;
-  padding: 0 32px;
+  padding: 6px;
   border-radius: 100px;
-  background: rgba(255, 255, 255, 0.07);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(168, 156, 248, 0.08) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 12px 32px rgba(2, 2, 26, 0.38);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+}
+
+/* Sliding liquid-glass droplet inside the center nav pill */
+.nav-liquid-indicator {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  height: 38px;
+  width: 96px;
+  border-radius: 100px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(138, 120, 255, 0.86) 0%, rgba(81, 56, 242, 0.94) 68%, rgba(62, 42, 196, 0.98) 100%);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.56),
+    inset 0 -2px 6px rgba(15, 8, 60, 0.45),
+    0 4px 18px rgba(81, 56, 242, 0.52);
+  transition:
+    transform 0.48s cubic-bezier(0.32, 1.32, 0.5, 1),
+    width 0.42s cubic-bezier(0.32, 1.24, 0.5, 1),
+    opacity 0.22s ease;
+}
+
+.nav-liquid-indicator::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 10px;
+  right: 10px;
+  height: 44%;
+  border-radius: 100px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.02) 100%);
+}
+
+.nav-liquid-indicator.ready {
+  opacity: 1;
 }
 
 .nav-link {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 100px;
   font-size: 14px;
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.84);
   white-space: nowrap;
-  transition: color 0.2s ease;
+  transition: color 0.22s ease;
 }
 
 .nav-link:hover,
 .nav-link.active {
   color: #ffffff;
-  font-weight: 500;
 }
 
 .nav-mobile-cta {
@@ -239,25 +290,100 @@ code {
   gap: 10px;
 }
 
+/* Liquid-filled glass button ("Get in Touch") */
 .nav-cta-pill {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   height: 46px;
-  padding: 0 26px;
+  padding: 0 28px;
   border-radius: 100px;
-  border: 1px solid rgba(255, 255, 255, 0.42);
+  overflow: hidden;
+  border: 1px solid rgba(196, 188, 255, 0.46);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(168, 156, 248, 0.06) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    inset 0 -1px 0 rgba(168, 156, 248, 0.18),
+    0 8px 24px rgba(2, 2, 26, 0.35);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
   color: #ffffff;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   white-space: nowrap;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.25s ease;
+}
+
+.nav-cta-pill::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 14px;
+  right: 14px;
+  height: 40%;
+  border-radius: 100px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cta-liquid-wave {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 240px;
+  height: 240px;
+  margin-left: -120px;
+  pointer-events: none;
+  z-index: 1;
+  transition: top 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cta-liquid-wave::before,
+.cta-liquid-wave::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 42% 46% 40% 44%;
+  animation: liquidSlosh 6.5s linear infinite;
+}
+
+.cta-liquid-wave::before {
+  background: linear-gradient(135deg, #5c44ff 0%, #482fe0 62%, #8e7ef7 100%);
+  opacity: 0.92;
+}
+
+.cta-liquid-wave::after {
+  border-radius: 45% 40% 44% 41%;
+  background: rgba(168, 156, 248, 0.28);
+  animation-duration: 9s;
+  animation-direction: reverse;
+  top: -5px;
+}
+
+.nav-cta-pill:hover .cta-liquid-wave,
+.nav-cta-pill:focus-visible .cta-liquid-wave {
+  top: -115%;
 }
 
 .nav-cta-pill:hover {
-  background: #ffffff;
-  color: var(--dark-bg);
-  border-color: #ffffff;
+  border-color: rgba(214, 208, 255, 0.78);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.52),
+    0 12px 30px rgba(81, 56, 242, 0.5);
+  transform: translateY(-1px);
+}
+
+.cta-label {
+  position: relative;
+  z-index: 3;
+  text-shadow: 0 1px 6px rgba(10, 6, 40, 0.45);
+}
+
+@keyframes liquidSlosh {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 .menu-btn {
@@ -2116,7 +2242,11 @@ body.drive-mode-active .back-to-top { display: none !important; }
     visibility: visible;
     transform: translateY(0);
   }
+  .nav-liquid-indicator {
+    display: none;
+  }
   .nav-link {
+    height: auto;
     padding: 12px 14px;
     font-size: 16px;
     border-radius: 14px;
@@ -2317,6 +2447,14 @@ body.drive-mode-active .back-to-top { display: none !important; }
   }
   .btn-hero::after {
     display: none;
+  }
+  .cta-liquid-wave::before,
+  .cta-liquid-wave::after {
+    animation: none !important;
+  }
+  .nav-liquid-indicator,
+  .cta-liquid-wave {
+    transition: none !important;
   }
   .skills-marquee-viewport {
     -webkit-mask-image: none;

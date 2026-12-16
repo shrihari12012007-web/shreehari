@@ -83,7 +83,8 @@
       </a>
 
       <nav id="navMenu" class="nav-pill" aria-label="Primary Navigation">
-        <a href="#about" class="nav-link">About Me</a>
+        <span class="nav-liquid-indicator" id="navLiquidIndicator" aria-hidden="true"></span>
+        <a href="#about" class="nav-link active">About Me</a>
         <a href="#projects" class="nav-link">Projects</a>
         <a href="#education" class="nav-link">Education</a>
         <a href="#opensource" class="nav-link">Open Source</a>
@@ -92,7 +93,10 @@
       </nav>
 
       <div class="nav-right">
-        <a href="#contact" class="nav-cta-pill">Get in Touch</a>
+        <a href="#contact" class="nav-cta-pill">
+          <span class="cta-liquid-wave" aria-hidden="true"></span>
+          <span class="cta-label">Get in Touch</span>
+        </a>
         <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navMenu">
           <span></span><span></span><span></span>
         </button>
