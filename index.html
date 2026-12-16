@@ -296,31 +296,47 @@
             </div>
           </div>
 
-          <!-- 2. SKILLS PILL CHIPS (Exact live site layout!) -->
-          <div class="skills-block scroll-fade" id="skills">
-            <h3 class="section-h3">Skills</h3>
-            <ul class="skills-chips" aria-label="Technical skills">
-              <li>Python</li>
-              <li>Java</li>
-              <li>JavaScript</li>
-              <li>C</li>
-              <li>HTML5</li>
-              <li>CSS3</li>
-              <li>React</li>
-              <li>Vite</li>
-              <li>Machine Learning</li>
-              <li>Computer Vision</li>
-              <li>NumPy</li>
-              <li>Gemini API</li>
-              <li>MediaPipe</li>
-              <li>OpenCV</li>
-              <li>Three.js</li>
-              <li>Git &amp; GitHub</li>
-              <li>Android Studio</li>
-              <li>Render &amp; Vercel</li>
-            </ul>
-          </div>
+        </div><!-- /.container -->
 
+        <!-- 2. SKILLS PILL CHIPS (Scroll-linked opposing sliding rows!) -->
+        <div class="skills-block scroll-fade" id="skills">
+          <div class="container">
+            <h3 class="section-h3">Skills</h3>
+          </div>
+          <div class="skills-marquee-viewport" aria-label="Technical skills">
+            <!-- Row 1: slides LEFT on scroll down -->
+            <div class="skills-marquee-row" data-dir="-1">
+              <div class="skills-track">
+                <ul class="skills-chips-group skills-dup" aria-hidden="true">
+                  <li>Python</li><li>Java</li><li>JavaScript</li><li>C</li><li>HTML5</li><li>CSS3</li><li>React</li><li>Vite</li><li>Machine Learning</li>
+                </ul>
+                <ul class="skills-chips-group">
+                  <li>Python</li><li>Java</li><li>JavaScript</li><li>C</li><li>HTML5</li><li>CSS3</li><li>React</li><li>Vite</li><li>Machine Learning</li>
+                </ul>
+                <ul class="skills-chips-group skills-dup" aria-hidden="true">
+                  <li>Python</li><li>Java</li><li>JavaScript</li><li>C</li><li>HTML5</li><li>CSS3</li><li>React</li><li>Vite</li><li>Machine Learning</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Row 2: slides RIGHT on scroll down -->
+            <div class="skills-marquee-row" data-dir="1">
+              <div class="skills-track">
+                <ul class="skills-chips-group skills-dup" aria-hidden="true">
+                  <li>Computer Vision</li><li>NumPy</li><li>Gemini API</li><li>MediaPipe</li><li>OpenCV</li><li>Three.js</li><li>Git &amp; GitHub</li><li>Android Studio</li><li>Render &amp; Vercel</li>
+                </ul>
+                <ul class="skills-chips-group">
+                  <li>Computer Vision</li><li>NumPy</li><li>Gemini API</li><li>MediaPipe</li><li>OpenCV</li><li>Three.js</li><li>Git &amp; GitHub</li><li>Android Studio</li><li>Render &amp; Vercel</li>
+                </ul>
+                <ul class="skills-chips-group skills-dup" aria-hidden="true">
+                  <li>Computer Vision</li><li>NumPy</li><li>Gemini API</li><li>MediaPipe</li><li>OpenCV</li><li>Three.js</li><li>Git &amp; GitHub</li><li>Android Studio</li><li>Render &amp; Vercel</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="container">
           <!-- 3. HOW DO I WORK (Exact live site interactive 4-step section!) -->
           <div class="workflow-block scroll-fade" id="workflow">
             <h3 class="section-h3">How do I work</h3>

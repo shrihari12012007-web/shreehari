@@ -786,7 +786,69 @@ if (backToTopBtn) {
   backToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 }
 
-// ── 12. WEBGL FALLBACK MODAL CLOSE ────────────────────────────
+// ── 12. SCROLL-LINKED SLIDING SKILLS ROWS ─────────────────────
+(function initSkillsScrollSlide() {
+  const skillsSection = document.getElementById('skills');
+  const rows = Array.from(document.querySelectorAll('.skills-marquee-row'));
+  if (!skillsSection || rows.length === 0) return;
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduceMotion.matches) return;
+
+  const tracks = rows.map((row) => ({
+    el: row.querySelector('.skills-track'),
+    dir: Number(row.getAttribute('data-dir')) || 1,
+    current: 0,
+    target: 0
+  })).filter((item) => item.el);
+
+  let rafId = null;
+
+  function computeTargets() {
+    const rect = skillsSection.getBoundingClientRect();
+    const vh = window.innerHeight || 900;
+    const sectionCenter = rect.top + rect.height * 0.5;
+    const travel = vh * 0.65 + rect.height * 0.5;
+    const raw = (vh * 0.5 - sectionCenter) / travel;
+    const progress = Math.max(-1, Math.min(1, raw));
+    const maxShift = window.innerWidth <= 600 ? 190 : 340;
+    tracks.forEach((t) => {
+      t.target = progress * maxShift * t.dir;
+    });
+  }
+
+  function tick() {
+    let moving = false;
+    tracks.forEach((t) => {
+      const diff = t.target - t.current;
+      if (Math.abs(diff) > 0.25) {
+        t.current += diff * 0.14;
+        moving = true;
+      } else {
+        t.current = t.target;
+      }
+      t.el.style.transform = `translate3d(${t.current.toFixed(2)}px, 0, 0)`;
+    });
+    rafId = moving ? requestAnimationFrame(tick) : null;
+  }
+
+  function onScroll() {
+    computeTargets();
+    if (!rafId) rafId = requestAnimationFrame(tick);
+  }
+
+  // Initial snap to exact scroll position
+  computeTargets();
+  tracks.forEach((t) => {
+    t.current = t.target;
+    t.el.style.transform = `translate3d(${t.current.toFixed(2)}px, 0, 0)`;
+  });
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+})();
+
+// ── 13. WEBGL FALLBACK MODAL CLOSE ────────────────────────────
 const fallbackModal    = document.getElementById('webglFallbackModal');
 const closeFallbackBtn = document.getElementById('closeFallbackBtn');
 if (closeFallbackBtn && fallbackModal) {

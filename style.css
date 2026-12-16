@@ -707,7 +707,7 @@ code {
   text-decoration-color: var(--indigo);
 }
 
-/* Skills Giant Pill Chips (Exact live site layout!) */
+/* Skills Scroll-Linked Sliding Pill Rows */
 .skills-block {
   margin-bottom: 108px;
 }
@@ -716,13 +716,41 @@ code {
   margin-bottom: 36px;
 }
 
-.skills-chips {
+.skills-marquee-viewport {
   display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  overflow: hidden;
+  padding: 6px 0;
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, #000 7%, #000 93%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, #000 7%, #000 93%, rgba(0, 0, 0, 0) 100%);
 }
 
-.skills-chips li {
+.skills-marquee-row {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  overflow: hidden;
+}
+
+.skills-track {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: max-content;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+.skills-chips-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.skills-chips-group li {
   font-size: 17px;
   font-weight: 400;
   color: var(--ink-dark);
@@ -730,10 +758,12 @@ code {
   border-radius: 100px;
   border: 1px solid var(--border-chip);
   background: var(--white);
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
-.skills-chips li:hover {
+.skills-chips-group li:hover {
   border-color: var(--indigo);
   background: var(--lavender-soft);
   color: var(--indigo-deep);
@@ -2064,9 +2094,18 @@ body.drive-mode-active .back-to-top { display: none !important; }
   .skills-block {
     margin-bottom: 68px;
   }
-  .skills-chips li {
+  .skills-marquee-viewport {
+    gap: 12px;
+    -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, #000 5%, #000 95%, rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, #000 5%, #000 95%, rgba(0, 0, 0, 0) 100%);
+  }
+  .skills-track,
+  .skills-chips-group {
+    gap: 10px;
+  }
+  .skills-chips-group li {
     font-size: 14.5px;
-    padding: 10px 18px;
+    padding: 11px 20px;
   }
   .workflow-card {
     padding: 24px;
@@ -2157,5 +2196,22 @@ body.drive-mode-active .back-to-top { display: none !important; }
     transform: none !important;
     animation: none !important;
     transition: none !important;
+  }
+  .skills-marquee-viewport {
+    -webkit-mask-image: none;
+    mask-image: none;
+    padding: 0 16px;
+  }
+  .skills-dup {
+    display: none;
+  }
+  .skills-track {
+    width: 100%;
+    justify-content: center;
+    transform: none !important;
+  }
+  .skills-chips-group {
+    flex-wrap: wrap;
+    justify-content: center;
   }
 }
