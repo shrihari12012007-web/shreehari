@@ -202,14 +202,6 @@ code {
   white-space: nowrap;
 }
 
-/* Geometric split-ring emblem matching Juan Pablo icon (transparent center gap) */
-.brand-ring-svg {
-  width: 30px;
-  height: 30px;
-  flex-shrink: 0;
-  display: block;
-}
-
 .nav-pill {
   display: flex;
   align-items: center;
