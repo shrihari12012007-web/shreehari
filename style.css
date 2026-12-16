@@ -1542,9 +1542,9 @@ code {
   inset: 28px 36px 48px;
   padding: 52px 68px;
   border-radius: 40px;
-  background: var(--white);
-  border: 1px solid var(--border-card);
-  box-shadow: var(--shadow-stack);
+  background: linear-gradient(135deg, #f6f4ff 0%, #ede8ff 100%);
+  border: 1px solid #ddd6fe;
+  box-shadow: 0 12px 36px rgba(81, 56, 242, 0.08);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1554,6 +1554,38 @@ code {
   transform: translateX(48px) scale(0.96);
   pointer-events: none;
   transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Soft pastel theme per Open Source slide */
+.repo-slide:nth-child(6n+1) {
+  background: linear-gradient(135deg, #f6f4ff 0%, #ece7ff 100%);
+  border-color: #dcd4fe;
+  box-shadow: 0 14px 38px rgba(81, 56, 242, 0.09);
+}
+.repo-slide:nth-child(6n+2) {
+  background: linear-gradient(135deg, #f2f8ff 0%, #e3efff 100%);
+  border-color: #cbe1ff;
+  box-shadow: 0 14px 38px rgba(37, 99, 235, 0.09);
+}
+.repo-slide:nth-child(6n+3) {
+  background: linear-gradient(135deg, #effbf9 0%, #ddf5ef 100%);
+  border-color: #bbead9;
+  box-shadow: 0 14px 38px rgba(13, 148, 136, 0.09);
+}
+.repo-slide:nth-child(6n+4) {
+  background: linear-gradient(135deg, #f4f5ff 0%, #e5e8ff 100%);
+  border-color: #ced5fe;
+  box-shadow: 0 14px 38px rgba(79, 70, 229, 0.09);
+}
+.repo-slide:nth-child(6n+5) {
+  background: linear-gradient(135deg, #fff8f2 0%, #ffedde 100%);
+  border-color: #f6d5b8;
+  box-shadow: 0 14px 38px rgba(234, 88, 12, 0.08);
+}
+.repo-slide:nth-child(6n+6) {
+  background: linear-gradient(135deg, #fff3f8 0%, #fce5f0 100%);
+  border-color: #f4cbe0;
+  box-shadow: 0 14px 38px rgba(219, 39, 119, 0.08);
 }
 
 .repo-slide.active {
