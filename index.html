@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="cobalt">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shree Hari S B — Computer Science Student &amp; AI Developer</title>
+  <title>Shree Hari S B — AI Developer &amp; Computer Science Engineer</title>
 
   <!-- Primary Meta Tags -->
-  <meta name="title" content="Shree Hari S B — Computer Science Student &amp; AI Developer">
-  <meta name="description" content="Portfolio of Shree Hari S B, a Computer Science Engineering student at Jain Institute of Technology, Davangere, building AI assistants, computer vision tools, and web applications.">
-  <meta name="keywords" content="Shree Hari S B, Portfolio, Computer Science Engineer, AI Developer, Software Engineer, Machine Learning, Computer Vision, Python Developer, Jain Institute of Technology, Davangere, Karnataka">
+  <meta name="title" content="Shree Hari S B — AI Developer &amp; Computer Science Engineer">
+  <meta name="description" content="Portfolio of Shree Hari S B, Computer Science Engineering student at Jain Institute of Technology, Davangere, building AI assistants, computer vision pipelines, and modern web applications.">
+  <meta name="keywords" content="Shree Hari S B, Portfolio, AI Developer, Software Engineer, Computer Science, Computer Vision, Python, React, Jain Institute of Technology, Davangere">
   <meta name="author" content="Shree Hari S B">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#060919" id="themeColorMeta">
+  <meta name="theme-color" content="#02021A">
 
   <!-- Canonical & Favicon -->
   <link rel="canonical" href="https://shreehari.onrender.com/">
@@ -20,101 +20,44 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://shreehari.onrender.com/">
-  <meta property="og:title" content="Shree Hari S B — Computer Science Student &amp; AI Developer">
+  <meta property="og:title" content="Shree Hari S B — AI Developer &amp; Computer Science Engineer">
   <meta property="og:description" content="Explore AI, computer vision, web applications, and an interactive 3D BMW driving experience by Shree Hari S B.">
   <meta property="og:image" content="https://shreehari.onrender.com/photo.jpg">
 
   <!-- Twitter Card -->
   <meta property="twitter:card" content="summary_large_image">
   <meta property="twitter:url" content="https://shreehari.onrender.com/">
-  <meta property="twitter:title" content="Shree Hari S B — Computer Science Student &amp; AI Developer">
+  <meta property="twitter:title" content="Shree Hari S B — AI Developer &amp; Computer Science Engineer">
   <meta property="twitter:description" content="Explore AI, computer vision, web applications, and an interactive 3D BMW driving experience by Shree Hari S B.">
   <meta property="twitter:image" content="https://shreehari.onrender.com/photo.jpg">
 
-  <!-- Fonts: Playfair Display (Atelier Editorial) + Plus Jakarta Sans + JetBrains Mono -->
+  <!-- Google Fonts: Poppins (Exact primary font from juanpablo.framer.website) + Inter fallback -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-  <!-- Prevent theme flash before paint (defaults to Srinidhi Cobalt Atelier) -->
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem('portfolio-interface-v2');
-        var colors = { cobalt: '#060919', dark: '#0c0e12', light: '#ffffff' };
-        if (saved === 'cobalt' || saved === 'dark' || saved === 'light') {
-          document.documentElement.setAttribute('data-theme', saved);
-          var meta = document.getElementById('themeColorMeta');
-          if (meta) meta.setAttribute('content', colors[saved]);
-        }
-      } catch (e) {}
-    })();
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- SRINIDHI-STYLE WELCOME INTRO OVERLAY (with 3D LayoutTextFlip) -->
-  <aside class="welcome-intro-screen" id="welcomeIntroScreen" role="dialog" aria-modal="true" aria-label="Welcome to Shree Hari S B Portfolio">
-    <div class="welcome-intro-glow" aria-hidden="true"></div>
-    <div class="welcome-intro-card">
-      <div class="welcome-brand-badge">
-        <span class="welcome-badge-dot" aria-hidden="true"></span>
-        <span>SHREE HARI S B &bull; ENGINEERING &amp; AI STUDIO</span>
-      </div>
-
-      <div class="welcome-flip-container">
-        <span class="welcome-prefix-text">Welcome to</span>
-        <div class="welcome-flip-box" id="welcomeFlipBox">
-          <span class="welcome-flip-word active" id="flipWordEl">Shree Hari S B</span>
-        </div>
-      </div>
-
-      <p class="welcome-subtitle">
-        Building practical AI systems, computer vision tools, and clean web interfaces with precision.
-      </p>
-
-      <div class="welcome-timer-track" aria-hidden="true">
-        <div class="welcome-timer-fill" id="welcomeTimerFill"></div>
-      </div>
-
-      <div class="welcome-footer-controls">
-        <span class="welcome-footer-loc">Davangere, Karnataka &bull; shrihari12012007@gmail.com</span>
-        <button type="button" class="btn-skip-intro" id="skipIntroBtn">
-          <span>Enter Portfolio &rarr;</span>
-        </button>
-      </div>
-    </div>
-  </aside>
-
-  <!-- SLIM TOP ATELIER STRIP -->
-  <div class="top-atelier-bar">
-    <div class="top-atelier-inner">
-      <span>B.E. Computer Science &amp; Engineering &bull; Jain Institute of Technology, Davangere</span>
-      <span class="atelier-sep" aria-hidden="true">&middot;</span>
-      <a href="#contact">Open to Software &amp; AI Roles</a>
-    </div>
-  </div>
-
   <!-- 3D DRIVE LOADING OVERLAY -->
   <div id="driveLoadingOverlay" class="drive-loading-overlay" aria-hidden="true">
     <div class="drive-loading-card">
       <div class="bmw-roundel-spin" aria-hidden="true">
         <svg viewBox="0 0 100 100" width="44" height="44">
-          <circle cx="50" cy="50" r="46" fill="#0f172a" stroke="#e2e8f0" stroke-width="2.5"/>
-          <circle cx="50" cy="50" r="28" fill="#000" stroke="#94a3b8" stroke-width="1.5"/>
+          <circle cx="50" cy="50" r="46" fill="#0d0b22" stroke="#e2e8f0" stroke-width="2.5"/>
+          <circle cx="50" cy="50" r="28" fill="#02021a" stroke="#94a3b8" stroke-width="1.5"/>
           <path d="M 50 50 L 50 22 A 28 28 0 0 0 22 50 Z" fill="#0066b1"/>
           <path d="M 50 50 L 78 50 A 28 28 0 0 0 50 22 Z" fill="#ffffff"/>
           <path d="M 50 50 L 50 78 A 28 28 0 0 0 78 50 Z" fill="#0066b1"/>
           <path d="M 50 50 L 22 50 A 28 28 0 0 0 50 78 Z" fill="#ffffff"/>
         </svg>
       </div>
-      <h3>Loading 3D Drive Mode</h3>
+      <h3>Launching 3D BMW Tour</h3>
       <p class="drive-loading-sub">Preparing WebGL scene and vehicle controls...</p>
       <div class="drive-loading-bar"><div class="drive-loading-progress" id="driveLoadProgress"></div></div>
-      <p class="drive-loading-tips">Use <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or touch controls &middot; Press <kbd>ESC</kbd> to exit</p>
+      <p class="drive-loading-tips">Use <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or touch &middot; Press <kbd>ESC</kbd> to exit</p>
     </div>
   </div>
 
@@ -122,44 +65,38 @@
   <div id="webglFallbackModal" class="webgl-fallback-modal" role="dialog" aria-modal="true" aria-labelledby="fallbackTitle" aria-hidden="true">
     <div class="fallback-modal-card">
       <h3 id="fallbackTitle">3D Mode Unavailable</h3>
-      <p>WebGL graphics acceleration is disabled or unsupported in this browser. All projects, skills, GitHub links, and contact details remain fully available on the page.</p>
-      <button id="closeFallbackBtn" type="button" class="btn btn-primary">Continue to Portfolio</button>
+      <p>WebGL graphics acceleration is disabled or unsupported in this browser. All projects, skills, GitHub repositories, and contact options remain fully available below.</p>
+      <button id="closeFallbackBtn" type="button" class="btn-indigo">Continue to Portfolio</button>
     </div>
   </div>
 
-  <!-- 3D DRIVE WORLD OVERLAY (Active only when launched) -->
+  <!-- 3D DRIVE WORLD OVERLAY -->
   <div id="hero3dContainer" class="drive-world-overlay" aria-hidden="true">
     <canvas id="driveCanvas"></canvas>
   </div>
 
-  <!-- SITE HEADER -->
+  <!-- STICKY HEADER (Exact Juan Pablo structure) -->
   <header class="navbar" id="navbar">
     <div class="navbar-inner">
-      <a href="#home" class="logo" aria-label="Shree Hari S B Home">
-        <span class="brand-monogram" aria-hidden="true">SH</span>
-        <span class="brand-text">
-          <span class="brand-title">SHREE HARI</span>
-          <span class="brand-motto">CSE &amp; AI &bull; DAVANGERE</span>
-        </span>
+      <a href="#home" class="brand" aria-label="Shree Hari S B Home">
+        <svg class="brand-ring-svg" width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M12.6 5.5 A11 11 0 0 0 12.6 26.5" stroke="#ffffff" stroke-width="5.6" stroke-linecap="butt"/>
+          <path d="M19.4 5.5 A11 11 0 0 1 19.4 26.5" stroke="#ffffff" stroke-width="5.6" stroke-linecap="butt"/>
+        </svg>
+        <span class="brand-name">Shree Hari</span>
       </a>
 
-      <nav id="navMenu" class="nav-menu" aria-label="Primary Navigation">
-        <a href="#about" class="nav-link">About</a>
-        <a href="#skills" class="nav-link">Skills</a>
+      <nav id="navMenu" class="nav-pill" aria-label="Primary Navigation">
+        <a href="#about" class="nav-link">About Me</a>
         <a href="#projects" class="nav-link">Projects</a>
         <a href="#education" class="nav-link">Education</a>
-        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#opensource" class="nav-link">Open Source</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <button type="button" class="nav-mobile-cta" data-open-contact>Get in Touch</button>
       </nav>
 
-      <div class="nav-actions">
-        <button id="themeToggle" type="button" class="theme-cycle-btn" aria-label="Switch interface theme" title="Switch interface: Cobalt / Light / Dark">
-          <span class="theme-swatch" aria-hidden="true"></span>
-          <span id="themeToggleLabel">Cobalt</span>
-        </button>
-        <a href="https://github.com/shrihari12012007-web" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub Profile" title="GitHub">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
-        </a>
-        <a href="resume.pdf" download="Shree_Hari_SB_Resume.pdf" class="nav-resume-btn">Resume</a>
+      <div class="nav-right">
+        <a href="#contact" class="nav-cta-pill">Get in Touch</a>
         <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navMenu">
           <span></span><span></span><span></span>
         </button>
@@ -169,698 +106,696 @@
 
   <main id="main-content">
 
-    <!-- ==================== HERO ==================== -->
-    <section class="hero" id="home">
-      <div class="container hero-grid">
-        <div class="hero-copy reveal">
-          <p class="availability-line">
-            <span class="status-dot" aria-hidden="true"></span>
-            SOFTWARE &amp; AI ENGINEERING PORTFOLIO &bull; DAVANGERE, INDIA
-          </p>
+    <!-- ==================== DARK HERO (#02021A + Indigo Glow) ==================== -->
+    <section class="dark-hero" id="home">
+      <div class="hero-glow-outer" aria-hidden="true"></div>
+      <div class="hero-glow-inner" aria-hidden="true"></div>
 
-          <h1 class="hero-title">
-            Shree Hari S B<br>
-            <em>Clarity &amp; Precision.</em>
-          </h1>
-          <p class="hero-role">Computer Science Engineering Student &amp; AI Developer</p>
-          <p class="hero-summary">
-            B.E. undergraduate at <strong>Jain Institute of Technology, Davangere</strong>. Focused on conversational AI systems, real-time computer vision pipelines, and clean, responsive web applications.
-          </p>
+      <div class="container hero-center">
+        <p class="hero-eyebrow hero-anim" style="--delay: 0ms;">Computer Science Engineering Student &bull; Jain Institute of Technology</p>
+        <h1 class="hero-title hero-anim" style="--delay: 90ms;">
+          Shree Hari, AI Developer<br>
+          Based in India
+        </h1>
 
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">View Projects</a>
-            <a href="#contact" class="btn btn-secondary">Contact Me</a>
-            <a href="resume.pdf" download="Shree_Hari_SB_Resume.pdf" class="btn btn-ghost">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Download CV
-            </a>
-          </div>
-
-          <!-- Optional signature 3D experience -->
-          <div class="hero-drive-row">
-            <button id="enterDriveBtn" type="button" class="drive-launch-btn" aria-label="Launch interactive 3D BMW driving tour">
-              <svg class="bmw-roundel" viewBox="0 0 100 100" width="22" height="22" aria-hidden="true">
-                <circle cx="50" cy="50" r="47" fill="#111318" stroke="#9ca3af" stroke-width="3"/>
-                <circle cx="50" cy="50" r="28" fill="#111318" stroke="#d1d5db" stroke-width="2"/>
-                <path d="M 50 50 L 50 22 A 28 28 0 0 0 22 50 Z" fill="#0066b1"/>
-                <path d="M 50 50 L 78 50 A 28 28 0 0 0 50 22 Z" fill="#ffffff"/>
-                <path d="M 50 50 L 50 78 A 28 28 0 0 0 78 50 Z" fill="#0066b1"/>
-                <path d="M 50 50 L 22 50 A 28 28 0 0 0 50 78 Z" fill="#ffffff"/>
-              </svg>
-              <span>Launch Interactive 3D BMW Tour</span>
-              <span class="arrow" aria-hidden="true">&rarr;</span>
-            </button>
-            <button type="button" class="replay-intro-btn" id="replayIntroBtn">Replay Intro</button>
-          </div>
-
-          <!-- Classic Srinidhi-style numbered highlights -->
-          <div class="hero-bullet-points">
-            <div class="bullet-item">
-              <span class="bullet-num">01</span>
-              <strong>AI &amp; Voice Systems</strong>
-              <span>Gemini API &amp; Python automation</span>
-            </div>
-            <div class="bullet-item">
-              <span class="bullet-num">02</span>
-              <strong>Computer Vision</strong>
-              <span>MediaPipe &amp; OpenCV tracking</span>
-            </div>
-            <div class="bullet-item">
-              <span class="bullet-num">03</span>
-              <strong>Web &amp; 3D Studio</strong>
-              <span>React, Vite, Three.js &amp; Render</span>
-            </div>
-          </div>
-
-          <div class="hero-links">
-            <a href="https://github.com/shrihari12012007-web" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <span class="link-sep" aria-hidden="true">&middot;</span>
-            <a href="https://www.linkedin.com/in/shreehari-s-b-580a66440/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <span class="link-sep" aria-hidden="true">&middot;</span>
-            <a href="mailto:shrihari12012007@gmail.com">shrihari12012007@gmail.com</a>
-          </div>
+        <div class="hero-cta-wrap hero-anim" style="--delay: 180ms;">
+          <a href="#projects" class="btn-indigo btn-hero">View selected work</a>
         </div>
 
-        <figure class="hero-portrait reveal">
-          <div class="art-frame-header" aria-hidden="true">
-            <span class="signboard-badge">PORTRAIT &bull; B.E. CSE</span>
-            <span class="signboard-loc">DAVANGERE, IN</span>
+        <div class="hero-sub-actions hero-anim" style="--delay: 260ms;">
+          <a href="resume.pdf" download="Shree_Hari_SB_Resume.pdf" class="hero-text-link">Download CV</a>
+          <span class="sub-dot" aria-hidden="true">&middot;</span>
+          <button id="enterDriveBtn" type="button" class="hero-drive-link" aria-label="Launch interactive 3D BMW driving tour">
+            <svg viewBox="0 0 100 100" width="16" height="16" aria-hidden="true">
+              <circle cx="50" cy="50" r="47" fill="#0d0b22" stroke="#cbd5e1" stroke-width="5"/>
+              <path d="M 50 50 L 50 20 A 30 30 0 0 0 20 50 Z" fill="#0066b1"/>
+              <path d="M 50 50 L 80 50 A 30 30 0 0 0 50 20 Z" fill="#ffffff"/>
+              <path d="M 50 50 L 50 80 A 30 30 0 0 0 80 50 Z" fill="#0066b1"/>
+              <path d="M 50 50 L 20 50 A 30 30 0 0 0 50 80 Z" fill="#ffffff"/>
+            </svg>
+            <span>Launch 3D BMW Tour</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Continuous Edge-Faded Hero Card Marquee (exact Juan Pablo live site!) -->
+      <div class="hero-marquee-wrap hero-anim" style="--delay: 340ms;">
+        <div class="hero-marquee-track">
+          <!-- Set 1 -->
+          <button type="button" class="mq-card btn-open-modal" data-project-id="nova-cuts" aria-label="Open Nova Cuts case study">
+            <img src="img/projects/nova-cuts.svg" alt="Nova Cuts web application preview" width="600" height="360">
+            <div class="mq-overlay">
+              <span class="mq-title">Nova Cuts — Salon Booking App</span>
+              <div class="mq-tags"><span>Web App</span><span>Live</span></div>
+            </div>
+          </button>
+          <button type="button" class="mq-card btn-open-modal" data-project-id="panda-ai" aria-label="Open Panda AI case study">
+            <img src="img/projects/panda-ai.svg" alt="Panda AI Voice Assistant preview" width="600" height="360">
+            <div class="mq-overlay">
+              <span class="mq-title">Panda — AI Voice Assistant</span>
+              <div class="mq-tags"><span>AI &amp; Voice</span><span>Gemini API</span></div>
+            </div>
+          </button>
+          <button type="button" class="mq-card btn-open-modal" data-project-id="hand-gesture" aria-label="Open Hand Gesture Camera case study">
+            <img src="img/projects/hand-gesture.svg" alt="Hand Gesture Camera preview" width="600" height="360">
+            <div class="mq-overlay">
+              <span class="mq-title">Hand Gesture Camera Controller</span>
+              <div class="mq-tags"><span>Computer Vision</span><span>MediaPipe</span></div>
+            </div>
+          </button>
+          <button type="button" class="mq-card btn-open-modal" data-project-id="srinidhi-eye-care" aria-label="Open Srinidhi Eye Care case study">
+            <img src="img/projects/srinidhi-eye-care.svg" alt="Srinidhi Eye Care portal preview" width="600" height="360">
+            <div class="mq-overlay">
+              <span class="mq-title">Srinidhi Eye Care Portal</span>
+              <div class="mq-tags"><span>Healthcare</span><span>Live</span></div>
+            </div>
+          </button>
+          <button type="button" class="mq-card btn-open-modal" data-project-id="strategy-tracker" aria-label="Open Strategy Tracker case study">
+            <img src="img/projects/strategy-tracker.svg" alt="Strategy Tracker preview" width="600" height="360">
+            <div class="mq-overlay">
+              <span class="mq-title">Strategy Tracker</span>
+              <div class="mq-tags"><span>Productivity</span><span>Vercel</span></div>
+            </div>
+          </button>
+          <button type="button" class="mq-card btn-open-modal" data-project-id="study-hub" aria-label="Open STUDY Hub case study">
+            <img src="img/projects/study-hub.svg" alt="STUDY Resource Hub preview" width="600" height="360">
+            <div class="mq-overlay">
+              <span class="mq-title">STUDY Resource Hub</span>
+              <div class="mq-tags"><span>Education</span><span>GitHub Pages</span></div>
+            </div>
+          </button>
+
+          <!-- Set 2 (seamless loop) -->
+          <button type="button" class="mq-card btn-open-modal" data-project-id="nova-cuts" aria-hidden="true" tabindex="-1">
+            <img src="img/projects/nova-cuts.svg" alt="" width="600" height="360">
+            <div class="mq-overlay">
+              <span class="mq-title">Nova Cuts — Salon Booking App</span>
+              <div class="mq-tags"><span>Web App</span><span>Live</span></div>
+            </div>
+          </button>
+          <button type="button" class="mq-card btn-open-modal" data-project-id="panda-ai" aria-hidden="true" tabindex="-1">
+            <img src="img/projects/panda-ai.svg" alt="" width="600" height="360">
+            <div class="mq-overlay">
+              <span class="mq-title">Panda — AI Voice Assistant</span>
+              <div class="mq-tags"><span>AI &amp; Voice</span><span>Gemini API</span></div>
+            </div>
+          </button>
+          <button type="button" class="mq-card btn-open-modal" data-project-id="hand-gesture" aria-hidden="true" tabindex="-1">
+            <img src="img/projects/hand-gesture.svg" alt="" width="600" height="360">
+            <div class="mq-overlay">
+              <span class="mq-title">Hand Gesture Camera Controller</span>
+              <div class="mq-tags"><span>Computer Vision</span><span>MediaPipe</span></div>
+            </div>
+          </button>
+          <button type="button" class="mq-card btn-open-modal" data-project-id="srinidhi-eye-care" aria-hidden="true" tabindex="-1">
+            <img src="img/projects/srinidhi-eye-care.svg" alt="" width="600" height="360">
+            <div class="mq-overlay">
+              <span class="mq-title">Srinidhi Eye Care Portal</span>
+              <div class="mq-tags"><span>Healthcare</span><span>Live</span></div>
+            </div>
+          </button>
+          <button type="button" class="mq-card btn-open-modal" data-project-id="strategy-tracker" aria-hidden="true" tabindex="-1">
+            <img src="img/projects/strategy-tracker.svg" alt="" width="600" height="360">
+            <div class="mq-overlay">
+              <span class="mq-title">Strategy Tracker</span>
+              <div class="mq-tags"><span>Productivity</span><span>Vercel</span></div>
+            </div>
+          </button>
+          <button type="button" class="mq-card btn-open-modal" data-project-id="study-hub" aria-hidden="true" tabindex="-1">
+            <img src="img/projects/study-hub.svg" alt="" width="600" height="360">
+            <div class="mq-overlay">
+              <span class="mq-title">STUDY Resource Hub</span>
+              <div class="mq-tags"><span>Education</span><span>GitHub Pages</span></div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Monochrome Logo Marquee Strip (matching "Join 100+ companies" rhythm honestly with technologies!) -->
+      <div class="hero-logo-strip scroll-fade">
+        <p class="logo-strip-label">Core technologies &amp; platforms<br>I build with</p>
+        <div class="logo-marquee-wrap">
+          <div class="logo-marquee-track" aria-label="Core technologies">
+            <span class="tech-mark">Python</span>
+            <span class="tech-mark">JavaScript</span>
+            <span class="tech-mark">React</span>
+            <span class="tech-mark">OpenCV</span>
+            <span class="tech-mark">MediaPipe</span>
+            <span class="tech-mark">Gemini API</span>
+            <span class="tech-mark">Three.js</span>
+            <span class="tech-mark">Render</span>
+            <span class="tech-mark">Vercel</span>
+            <span class="tech-mark" aria-hidden="true">Python</span>
+            <span class="tech-mark" aria-hidden="true">JavaScript</span>
+            <span class="tech-mark" aria-hidden="true">React</span>
+            <span class="tech-mark" aria-hidden="true">OpenCV</span>
+            <span class="tech-mark" aria-hidden="true">MediaPipe</span>
+            <span class="tech-mark" aria-hidden="true">Gemini API</span>
+            <span class="tech-mark" aria-hidden="true">Three.js</span>
+            <span class="tech-mark" aria-hidden="true">Render</span>
+            <span class="tech-mark" aria-hidden="true">Vercel</span>
           </div>
-          <div class="art-frame-media">
-            <img src="photo.jpg" alt="Portrait of Shree Hari S B" width="380" height="506" decoding="async" fetchpriority="high">
-          </div>
-        </figure>
+        </div>
       </div>
     </section>
 
-    <!-- ==================== ABOUT ==================== -->
-    <section class="section" id="about">
-      <div class="container">
-        <div class="section-heading reveal">
-          <span class="section-index">01</span>
-          <div>
-            <h2>About</h2>
-            <p class="section-lead">Focused on clear architecture, fundamentals, and shipping useful software.</p>
-          </div>
-        </div>
+    <!-- ==================== ROUNDED WHITE SHEET (Exact 72px radii!) ==================== -->
+    <div class="light-sheet">
 
-        <div class="about-layout">
-          <div class="about-bio reveal">
-            <p>
-              I am <strong>Shree Hari S B</strong>, a Computer Science Engineering student at <strong>Jain Institute of Technology, Davangere</strong> (2025–2029). My work focuses on artificial intelligence, computer vision, Python development, and responsive web applications.
-            </p>
-            <p>
-              I prefer understanding how systems work from first principles, keeping code readable and modular, and deploying real projects that visitors can inspect and try directly.
-            </p>
-
-            <dl class="quick-facts">
-              <div>
-                <dt>Projects</dt>
-                <dd>6 Featured</dd>
-              </div>
-              <div>
-                <dt>HackerRank</dt>
-                <dd>5-Star Python</dd>
-              </div>
-              <div>
-                <dt>Degree</dt>
-                <dd>B.E. CSE (2025–29)</dd>
-              </div>
-            </dl>
-          </div>
-
-          <div class="focus-list reveal">
-            <div class="focus-item">
-              <span class="focus-num">01</span>
-              <div>
-                <h3>AI &amp; Voice Systems</h3>
-                <p>Building conversational desktop tools and prompt workflows with Python, SpeechRecognition, Google Gemini API, and edge text-to-speech.</p>
-              </div>
+      <!-- 1. ABOUT SECTION -->
+      <section class="about-section" id="about">
+        <div class="container">
+          <div class="about-grid">
+            <div class="about-left scroll-fade">
+              <h2 class="about-headline">
+                Building practical<br>
+                software products<br>
+                <span class="muted-word">professionally</span>
+              </h2>
             </div>
-            <div class="focus-item">
-              <span class="focus-num">02</span>
-              <div>
-                <h3>Computer Vision</h3>
-                <p>Developing real-time 21-landmark hand tracking and gesture-triggered camera controls using OpenCV and MediaPipe.</p>
+
+            <div class="about-right scroll-fade">
+              <div class="about-portrait-row">
+                <img src="photo.jpg" alt="Portrait of Shree Hari S B" class="about-avatar" width="84" height="84" loading="lazy">
+                <div>
+                  <strong>Shree Hari S B</strong>
+                  <span>B.E. Computer Science &amp; Engineering &middot; JIT Davangere (2025–2029)</span>
+                </div>
               </div>
-            </div>
-            <div class="focus-item">
-              <span class="focus-num">03</span>
-              <div>
-                <h3>Web &amp; Interactive 3D</h3>
-                <p>Shipping responsive frontends with HTML, CSS, JavaScript, and React/Vite alongside a Three.js WebGL driving portfolio experience.</p>
+              <p>
+                I am a Computer Science Engineering undergraduate based in Davangere, Karnataka, India. My work spans conversational AI systems, real-time computer vision pipelines, Python automation, and responsive web applications built from first principles.
+              </p>
+              <p>
+                I enjoy translating real-world problems into clean, reliable software — from voice assistants powered by the Google Gemini API and touchless MediaPipe hand-tracking controllers to live web applications deployed on Render, Vercel, and GitHub Pages. Alongside project building, I continuously practice algorithmic problem solving (5-Star Python badge on HackerRank) and Data Structures.
+              </p>
+              <div class="about-inline-links">
+                <a href="https://github.com/shrihari12012007-web" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+                <a href="https://www.linkedin.com/in/shreehari-s-b-580a66440/" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
+                <a href="resume.pdf" download="Shree_Hari_SB_Resume.pdf">Download CV &darr;</a>
               </div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- ==================== SKILLS ==================== -->
-    <section class="section" id="skills">
-      <div class="container">
-        <div class="section-heading reveal">
-          <span class="section-index">02</span>
-          <div>
-            <h2>Skills</h2>
-            <p class="section-lead">Technologies used across coursework, deployed apps, and active practice.</p>
-          </div>
-        </div>
-
-        <div class="skills-table reveal">
-          <div class="skill-row">
-            <h3 class="skill-label">Programming</h3>
-            <ul class="skill-items">
+          <!-- 2. SKILLS PILL CHIPS (Exact live site layout!) -->
+          <div class="skills-block scroll-fade" id="skills">
+            <h3 class="section-h3">Skills</h3>
+            <ul class="skills-chips" aria-label="Technical skills">
               <li>Python</li>
               <li>Java</li>
               <li>JavaScript</li>
               <li>C</li>
-            </ul>
-          </div>
-          <div class="skill-row">
-            <h3 class="skill-label">Web Development</h3>
-            <ul class="skill-items">
               <li>HTML5</li>
               <li>CSS3</li>
-              <li>JavaScript (ES6+)</li>
               <li>React</li>
               <li>Vite</li>
-            </ul>
-          </div>
-          <div class="skill-row">
-            <h3 class="skill-label">AI &amp; Computer Vision</h3>
-            <ul class="skill-items">
               <li>Machine Learning</li>
               <li>Computer Vision</li>
               <li>NumPy</li>
               <li>Gemini API</li>
               <li>MediaPipe</li>
               <li>OpenCV</li>
-            </ul>
-          </div>
-          <div class="skill-row">
-            <h3 class="skill-label">Tools &amp; Deployment</h3>
-            <ul class="skill-items">
-              <li>Git</li>
-              <li>GitHub</li>
-              <li>VS Code</li>
+              <li>Three.js</li>
+              <li>Git &amp; GitHub</li>
               <li>Android Studio</li>
-              <li>Render</li>
-              <li>Vercel</li>
+              <li>Render &amp; Vercel</li>
             </ul>
           </div>
-          <div class="skill-row">
-            <h3 class="skill-label">DSA <span class="subtle-note">Active learning</span></h3>
-            <ul class="skill-items">
-              <li>Arrays &amp; Strings</li>
-              <li>Stacks &amp; Queues</li>
-              <li>Linked Lists</li>
-              <li>Sorting &amp; Searching</li>
-              <li>Recursion</li>
-              <li>OOP Fundamentals</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- ==================== PROJECTS ==================== -->
-    <section class="section" id="projects">
-      <div class="container">
-        <div class="section-heading reveal">
-          <span class="section-index">03</span>
-          <div>
-            <h2>Projects</h2>
-            <p class="section-lead">Selected web applications, AI tools, and computer vision work. Select any project for full case study details.</p>
-          </div>
-        </div>
-
-        <div class="projects-filter-bar reveal" role="tablist" aria-label="Filter projects by category">
-          <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All (6)</button>
-          <button type="button" class="filter-tab" data-filter="ai" role="tab" aria-selected="false">AI &amp; Vision (2)</button>
-          <button type="button" class="filter-tab" data-filter="web" role="tab" aria-selected="false">Web Apps (2)</button>
-          <button type="button" class="filter-tab" data-filter="tools" role="tab" aria-selected="false">Productivity &amp; Study (2)</button>
-        </div>
-
-        <div class="projects-grid">
-
-          <!-- 1. Nova Cuts -->
-          <article class="project-card reveal" data-category="web" data-project-id="nova-cuts">
-            <button type="button" class="project-preview-wrap" data-project-id="nova-cuts" aria-label="Open case study for Nova Cuts">
-              <img src="img/projects/nova-cuts.svg" alt="Nova Cuts web application preview" class="project-preview-img" width="600" height="360" loading="lazy">
-            </button>
-            <div class="project-content">
-              <div class="project-meta-line">
-                <span>Web Application</span>
-                <span class="status-tag live">Live on Render</span>
-              </div>
-              <h3 class="project-title">Nova Cuts — Salon &amp; Barbershop</h3>
-              <p class="project-description">Grooming and appointment web platform with service catalog selection, booking flow, and responsive layout deployed on Render.</p>
-              <p class="project-stack">HTML5 &middot; CSS3 &middot; JavaScript &middot; Render</p>
-              <div class="project-actions">
-                <button type="button" class="action-link btn-open-modal" data-project-id="nova-cuts">Case Study</button>
-                <a href="https://nova-cuts.onrender.com/" target="_blank" rel="noopener noreferrer" class="action-link action-primary">Live Demo &nearr;</a>
-                <a href="https://github.com/shrihari12012007-web/nova-cuts" target="_blank" rel="noopener noreferrer" class="action-link">GitHub &nearr;</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 2. Panda AI -->
-          <article class="project-card reveal" data-category="ai" data-project-id="panda-ai">
-            <button type="button" class="project-preview-wrap" data-project-id="panda-ai" aria-label="Open case study for Panda AI Voice Assistant">
-              <img src="img/projects/panda-ai.svg" alt="Panda AI Voice Assistant interface preview" class="project-preview-img" width="600" height="360" loading="lazy">
-            </button>
-            <div class="project-content">
-              <div class="project-meta-line">
-                <span>AI &amp; Voice</span>
-                <span class="status-tag">Desktop Python</span>
-              </div>
-              <h3 class="project-title">Panda — AI Voice Assistant</h3>
-              <p class="project-description">Modular Python assistant combining speech recognition, Google Gemini API reasoning, edge speech synthesis, and OS command automation.</p>
-              <p class="project-stack">Python &middot; Gemini API &middot; PyAudio &middot; Edge TTS &middot; Pygame</p>
-              <div class="project-actions">
-                <button type="button" class="action-link btn-open-modal" data-project-id="panda-ai">Case Study</button>
-                <a href="https://github.com/shrihari12012007-web" target="_blank" rel="noopener noreferrer" class="action-link">GitHub Profile &nearr;</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 3. Hand Gesture Camera -->
-          <article class="project-card reveal" data-category="ai" data-project-id="hand-gesture">
-            <button type="button" class="project-preview-wrap" data-project-id="hand-gesture" aria-label="Open case study for Hand Gesture Camera Controller">
-              <img src="img/projects/hand-gesture.svg" alt="Hand Gesture Camera tracking preview" class="project-preview-img" width="600" height="360" loading="lazy">
-            </button>
-            <div class="project-content">
-              <div class="project-meta-line">
-                <span>Computer Vision</span>
-                <span class="status-tag">Open Source</span>
-              </div>
-              <h3 class="project-title">Hand Gesture Camera Controller</h3>
-              <p class="project-description">Touchless camera controller powered by MediaPipe 21-landmark hand tracking and OpenCV angle math for contactless photo capture.</p>
-              <p class="project-stack">Python &middot; MediaPipe &middot; OpenCV &middot; Android Studio</p>
-              <div class="project-actions">
-                <button type="button" class="action-link btn-open-modal" data-project-id="hand-gesture">Case Study</button>
-                <a href="https://github.com/shrihari12012007-web/Hand_Gesture_Camera." target="_blank" rel="noopener noreferrer" class="action-link action-primary">GitHub Repo &nearr;</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 4. Srinidhi Eye Care -->
-          <article class="project-card reveal" data-category="web" data-project-id="srinidhi-eye-care">
-            <button type="button" class="project-preview-wrap" data-project-id="srinidhi-eye-care" aria-label="Open case study for Srinidhi Eye Care">
-              <img src="img/projects/srinidhi-eye-care.svg" alt="Srinidhi Eye Care portal preview" class="project-preview-img" width="600" height="360" loading="lazy">
-            </button>
-            <div class="project-content">
-              <div class="project-meta-line">
-                <span>Healthcare Web App</span>
-                <span class="status-tag live">Live on GitHub Pages</span>
-              </div>
-              <h3 class="project-title">Srinidhi Eye Care — Web Portal</h3>
-              <p class="project-description">Responsive React and Vite portal for an eye care clinic featuring specialties, doctor information, and accessible patient inquiry flows.</p>
-              <p class="project-stack">React &middot; Vite &middot; CSS3 &middot; GitHub Pages</p>
-              <div class="project-actions">
-                <button type="button" class="action-link btn-open-modal" data-project-id="srinidhi-eye-care">Case Study</button>
-                <a href="https://shrihari12012007-web.github.io/srinidhi-eye-care/" target="_blank" rel="noopener noreferrer" class="action-link action-primary">Live Demo &nearr;</a>
-                <a href="https://github.com/shrihari12012007-web/srinidhi-eye-care" target="_blank" rel="noopener noreferrer" class="action-link">GitHub &nearr;</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 5. Strategy Tracker -->
-          <article class="project-card reveal" data-category="tools" data-project-id="strategy-tracker">
-            <button type="button" class="project-preview-wrap" data-project-id="strategy-tracker" aria-label="Open case study for Strategy Tracker">
-              <img src="img/projects/strategy-tracker.svg" alt="Strategy Tracker dashboard preview" class="project-preview-img" width="600" height="360" loading="lazy">
-            </button>
-            <div class="project-content">
-              <div class="project-meta-line">
-                <span>Productivity Tool</span>
-                <span class="status-tag live">Live on Vercel</span>
-              </div>
-              <h3 class="project-title">Strategy Tracker</h3>
-              <p class="project-description">Lightweight goal and sprint tracking web app with real-time SVG completion rings, priority checklists, and offline local storage.</p>
-              <p class="project-stack">HTML5 &middot; CSS3 &middot; JavaScript &middot; Vercel</p>
-              <div class="project-actions">
-                <button type="button" class="action-link btn-open-modal" data-project-id="strategy-tracker">Case Study</button>
-                <a href="https://strategy-tracker-nine.vercel.app/" target="_blank" rel="noopener noreferrer" class="action-link action-primary">Live App &nearr;</a>
-                <a href="https://github.com/shrihari12012007-web/Strategy-Tracker" target="_blank" rel="noopener noreferrer" class="action-link">GitHub &nearr;</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 6. STUDY Resource Hub -->
-          <article class="project-card reveal" data-category="tools" data-project-id="study-hub">
-            <button type="button" class="project-preview-wrap" data-project-id="study-hub" aria-label="Open case study for STUDY Resource Hub">
-              <img src="img/projects/study-hub.svg" alt="STUDY Resource Hub interface preview" class="project-preview-img" width="600" height="360" loading="lazy">
-            </button>
-            <div class="project-content">
-              <div class="project-meta-line">
-                <span>Education</span>
-                <span class="status-tag live">Live on GitHub Pages</span>
-              </div>
-              <h3 class="project-title">STUDY Resource Hub</h3>
-              <p class="project-description">Organized revision repository for Computer Science engineering coursework with clean subject navigation and fast static delivery.</p>
-              <p class="project-stack">HTML5 &middot; CSS3 &middot; JavaScript &middot; GitHub Pages</p>
-              <div class="project-actions">
-                <button type="button" class="action-link btn-open-modal" data-project-id="study-hub">Case Study</button>
-                <a href="https://shrihari12012007-web.github.io/STUDY/" target="_blank" rel="noopener noreferrer" class="action-link action-primary">Live Hub &nearr;</a>
-                <a href="https://github.com/shrihari12012007-web/STUDY" target="_blank" rel="noopener noreferrer" class="action-link">GitHub &nearr;</a>
-              </div>
-            </div>
-          </article>
-
-        </div>
-
-        <!-- ==================== GITHUB ACTIVITY ==================== -->
-        <aside class="github-panel reveal" aria-labelledby="githubHeading">
-          <div class="github-topbar">
-            <div>
-              <h3 id="githubHeading">GitHub Activity</h3>
-              <p class="github-sub">@shrihari12012007-web &middot; <span id="ghSyncStatus" aria-live="polite">Loading live data&hellip;</span></p>
-            </div>
-            <a href="https://github.com/shrihari12012007-web" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">View Profile &nearr;</a>
-          </div>
-
-          <div class="github-metrics">
-            <div class="metric-item">
-              <span class="metric-val" id="ghRepoCount">23</span>
-              <span class="metric-lbl">Public repositories</span>
-            </div>
-            <div class="metric-item">
-              <span class="metric-val" id="ghFollowersCount">2</span>
-              <span class="metric-lbl">Followers</span>
-            </div>
-            <div class="metric-item">
-              <span class="metric-val metric-langs" id="ghTopLanguages">JavaScript, HTML, CSS</span>
-              <span class="metric-lbl">Top repo languages</span>
-            </div>
-          </div>
-
-          <div class="gh-langs-block">
-            <div class="gh-langs-bar" id="ghLangBar" aria-label="Repository language distribution">
-              <span class="lang-seg seg-js" style="width: 40%" title="JavaScript"></span>
-              <span class="lang-seg seg-html" style="width: 30%" title="HTML"></span>
-              <span class="lang-seg seg-css" style="width: 20%" title="CSS"></span>
-              <span class="lang-seg seg-ts" style="width: 10%" title="TypeScript"></span>
-            </div>
-            <div class="gh-langs-legend" id="ghLangLegend">
-              <span><i class="lang-dot dot-js"></i>JavaScript</span>
-              <span><i class="lang-dot dot-html"></i>HTML</span>
-              <span><i class="lang-dot dot-css"></i>CSS</span>
-              <span><i class="lang-dot dot-ts"></i>TypeScript</span>
-            </div>
-          </div>
-
-          <div class="gh-repos-grid" id="ghRecentRepos">
-            <article class="gh-repo-item">
-              <div class="gh-repo-top">
-                <a href="https://github.com/shrihari12012007-web/nova-cuts" target="_blank" rel="noopener noreferrer" class="gh-repo-name">nova-cuts</a>
-                <span class="gh-repo-star">&#9733; 0</span>
-              </div>
-              <p class="gh-repo-desc">Premium barbershop web platform and booking experience, live on Render.</p>
-              <div class="gh-repo-meta">
-                <span><i class="lang-dot dot-html"></i>HTML</span>
-                <span>Public</span>
-              </div>
-            </article>
-            <article class="gh-repo-item">
-              <div class="gh-repo-top">
-                <a href="https://github.com/shrihari12012007-web/Strategy-Tracker" target="_blank" rel="noopener noreferrer" class="gh-repo-name">Strategy-Tracker</a>
-                <span class="gh-repo-star">&#9733; 0</span>
-              </div>
-              <p class="gh-repo-desc">Productivity web app with real-time SVG progress visualization, live on Vercel.</p>
-              <div class="gh-repo-meta">
-                <span><i class="lang-dot dot-js"></i>JavaScript</span>
-                <span>Public</span>
-              </div>
-            </article>
-            <article class="gh-repo-item">
-              <div class="gh-repo-top">
-                <a href="https://github.com/shrihari12012007-web/srinidhi-eye-care" target="_blank" rel="noopener noreferrer" class="gh-repo-name">srinidhi-eye-care</a>
-                <span class="gh-repo-star">&#9733; 1</span>
-              </div>
-              <p class="gh-repo-desc">Srinidhi Eye Care &amp; Opticals web portal in Gangavathi, Karnataka.</p>
-              <div class="gh-repo-meta">
-                <span><i class="lang-dot dot-js"></i>JavaScript</span>
-                <span>Public</span>
-              </div>
-            </article>
-            <article class="gh-repo-item">
-              <div class="gh-repo-top">
-                <a href="https://github.com/shrihari12012007-web/Hand_Gesture_Camera." target="_blank" rel="noopener noreferrer" class="gh-repo-name">Hand_Gesture_Camera.</a>
-                <span class="gh-repo-star">&#9733; 0</span>
-              </div>
-              <p class="gh-repo-desc">Touchless hand gesture camera controller built with MediaPipe and OpenCV.</p>
-              <div class="gh-repo-meta">
-                <span><i class="lang-dot dot-html"></i>HTML</span>
-                <span>Public</span>
-              </div>
-            </article>
-            <article class="gh-repo-item">
-              <div class="gh-repo-top">
-                <a href="https://github.com/shrihari12012007-web/STUDY" target="_blank" rel="noopener noreferrer" class="gh-repo-name">STUDY</a>
-                <span class="gh-repo-star">&#9733; 0</span>
-              </div>
-              <p class="gh-repo-desc">Interactive student hub and Computer Science resource portal on GitHub Pages.</p>
-              <div class="gh-repo-meta">
-                <span><i class="lang-dot dot-css"></i>CSS</span>
-                <span>Public</span>
-              </div>
-            </article>
-            <article class="gh-repo-item">
-              <div class="gh-repo-top">
-                <a href="https://github.com/shrihari12012007-web/shreehari" target="_blank" rel="noopener noreferrer" class="gh-repo-name">shreehari</a>
-                <span class="gh-repo-star">&#9733; 1</span>
-              </div>
-              <p class="gh-repo-desc">Personal developer portfolio with interactive Three.js 3D driving experience.</p>
-              <div class="gh-repo-meta">
-                <span><i class="lang-dot dot-js"></i>JavaScript</span>
-                <span>Public</span>
-              </div>
-            </article>
-          </div>
-          <p class="github-footnote">Contribution calendar graphs require GitHub authentication and are not shown here to avoid estimated or fabricated data.</p>
-        </aside>
-      </div>
-    </section>
-
-    <!-- ==================== EDUCATION ==================== -->
-    <section class="section" id="education">
-      <div class="container">
-        <div class="section-heading reveal">
-          <span class="section-index">04</span>
-          <div>
-            <h2>Education</h2>
-            <p class="section-lead">Formal undergraduate studies alongside verified practice and ongoing learning.</p>
-          </div>
-        </div>
-
-        <div class="timeline reveal">
-          <div class="timeline-item">
-            <span class="timeline-dot" aria-hidden="true"></span>
-            <p class="timeline-date">2025 – 2029 &middot; In progress</p>
-            <h3>Bachelor of Engineering — Computer Science and Engineering</h3>
-            <p class="timeline-org">Jain Institute of Technology, Davangere</p>
-            <p class="timeline-body">
-              Full-time undergraduate program covering object-oriented programming, data structures, operating systems, computer networks, database management systems, and artificial intelligence.
-            </p>
-          </div>
-        </div>
-
-        <div class="cert-section reveal">
-          <h3 class="sub-heading">Competencies &amp; Ongoing Learning</h3>
-          <ul class="cert-list">
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <div>
-                <strong>HackerRank Python (5-Star Badge)</strong>
-                <span>Algorithmic problem solving in Python</span>
-              </div>
-              <span class="cert-status">Verified</span>
-            </li>
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <div>
-                <strong>Applied AI &amp; Google Gemini API</strong>
-                <span>Voice assistants, prompt orchestration, and multimodal integration</span>
-              </div>
-              <span class="cert-status">Applied</span>
-            </li>
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <div>
-                <strong>Git, GitHub &amp; Cloud Deployment</strong>
-                <span>Version control and static/web deployments on Render, Vercel, and GitHub Pages</span>
-              </div>
-              <span class="cert-status">Applied</span>
-            </li>
-            <li class="is-learning">
-              <span class="learning-dot" aria-hidden="true"></span>
-              <div>
-                <strong>Data Structures &amp; Algorithms</strong>
-                <span>Core data structures, trees, graphs, sorting, and dynamic programming</span>
-              </div>
-              <span class="cert-status learning">Learning</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== CONTACT ==================== -->
-    <section class="section" id="contact">
-      <div class="container">
-        <div class="section-heading reveal">
-          <span class="section-index">05</span>
-          <div>
-            <h2>Contact</h2>
-            <p class="section-lead">Open to internships, collaborations, freelance work, and technical conversations.</p>
-          </div>
-        </div>
-
-        <div class="contact-grid reveal">
-          <div class="contact-info">
-            <p class="contact-desc">
-              Feel free to reach out through email, phone, WhatsApp, or the form. Every inquiry goes directly to my primary inbox.
+          <!-- 3. HOW DO I WORK (Exact live site interactive 4-step section!) -->
+          <div class="workflow-block scroll-fade" id="workflow">
+            <h3 class="section-h3">How do I work</h3>
+            <p class="workflow-lead">
+              I break every engineering project into clear, repeatable stages — keeping architecture simple, code readable, and execution verifiable.
             </p>
 
-            <ul class="contact-list">
-              <li>
-                <a href="mailto:shrihari12012007@gmail.com" class="contact-row">
-                  <span class="contact-label">Email</span>
-                  <span class="contact-value">shrihari12012007@gmail.com</span>
-                </a>
-              </li>
-              <li>
-                <a href="tel:+918105403378" class="contact-row">
-                  <span class="contact-label">Phone</span>
-                  <span class="contact-value">+91 8105403378</span>
-                </a>
-              </li>
-              <li>
-                <a href="https://wa.me/918105403378" target="_blank" rel="noopener noreferrer" class="contact-row">
-                  <span class="contact-label">WhatsApp</span>
-                  <span class="contact-value">+91 8105403378 &nearr;</span>
-                </a>
-              </li>
-              <li>
-                <a href="https://github.com/shrihari12012007-web" target="_blank" rel="noopener noreferrer" class="contact-row">
-                  <span class="contact-label">GitHub</span>
-                  <span class="contact-value">shrihari12012007-web &nearr;</span>
-                </a>
-              </li>
-              <li>
-                <a href="https://www.linkedin.com/in/shreehari-s-b-580a66440/" target="_blank" rel="noopener noreferrer" class="contact-row">
-                  <span class="contact-label">LinkedIn</span>
-                  <span class="contact-value">Shree Hari S B &nearr;</span>
-                </a>
-              </li>
-              <li class="contact-row static-row">
-                <span class="contact-label">Location</span>
-                <span class="contact-value">Davangere, Karnataka, India</span>
-              </li>
-            </ul>
+            <div class="workflow-card">
+              <div class="workflow-steps" role="tablist" aria-label="Development process steps">
+                <button type="button" class="step-pill active" data-step="0" role="tab" aria-selected="true">1</button>
+                <button type="button" class="step-pill" data-step="1" role="tab" aria-selected="false">2</button>
+                <button type="button" class="step-pill" data-step="2" role="tab" aria-selected="false">3</button>
+                <button type="button" class="step-pill" data-step="3" role="tab" aria-selected="false">4</button>
+              </div>
+              <div class="workflow-panel" aria-live="polite">
+                <h4 id="wfStepTitle">Step 1 : Problem Brief</h4>
+                <p id="wfStepDesc">Define the real user problem, constraints, core flows, and what success looks like before writing code or choosing libraries.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. PROJECTS — STICKY STACKING CARDS (#F8F8FE canvas, 40px radius!) -->
+      <section class="projects-section" id="projects">
+        <div class="container">
+          <div class="projects-header scroll-fade">
+            <h2 class="section-h2">Collaboration &amp;<br>Success is the Key</h2>
+            <p class="projects-header-sub">
+              Clear engineering and thoughtful design are my priority on every project I build. Select any card for the full case study.
+            </p>
           </div>
 
-          <div class="contact-form-card">
-            <h3 class="form-title">Send a message</h3>
-            <p class="form-subtitle">Messages are sent to <code>shrihari12012007@gmail.com</code> via FormSubmit.</p>
+          <div class="projects-filter-bar scroll-fade" role="tablist" aria-label="Filter projects">
+            <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All (6)</button>
+            <button type="button" class="filter-tab" data-filter="ai" role="tab" aria-selected="false">AI &amp; Vision (2)</button>
+            <button type="button" class="filter-tab" data-filter="web" role="tab" aria-selected="false">Web Apps (2)</button>
+            <button type="button" class="filter-tab" data-filter="tools" role="tab" aria-selected="false">Tools &amp; Study (2)</button>
+          </div>
 
-            <form id="contactForm" class="contact-form" novalidate>
-              <!-- Anti-spam honeypot -->
-              <input type="text" name="_gotcha_honey" id="gotchaHoney" class="honeypot-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="stack-cards" id="projectsStack">
 
-              <div class="form-group">
-                <label for="name">Full name <span class="req">*</span></label>
-                <input type="text" id="name" name="name" required autocomplete="name" placeholder="Your name">
-                <span class="field-error" id="nameError" role="alert"></span>
-              </div>
-
-              <div class="form-row-2col">
-                <div class="form-group">
-                  <label for="email">Email address <span class="req">*</span></label>
-                  <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@company.com">
-                  <span class="field-error" id="emailError" role="alert"></span>
-                </div>
-                <div class="form-group">
-                  <label for="phone">Phone <span class="optional">(optional)</span></label>
-                  <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+91 98765 43210">
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label for="subject">Subject <span class="req">*</span></label>
-                <input type="text" id="subject" name="subject" required placeholder="Internship / Collaboration / Project inquiry">
-                <span class="field-error" id="subjectError" role="alert"></span>
-              </div>
-
-              <div class="form-group">
-                <label for="message">Message <span class="req">*</span></label>
-                <textarea id="message" name="message" rows="4" required placeholder="Write a short note about how we can work together..."></textarea>
-                <span class="field-error" id="messageError" role="alert"></span>
-              </div>
-
-              <button type="submit" id="submitBtn" class="btn btn-primary form-submit-btn">
-                <span id="btnText">Send Message</span>
+            <article class="stack-card project-card" data-category="web" style="--stack-index: 0;">
+              <button type="button" class="stack-thumb btn-open-modal" data-project-id="nova-cuts" aria-label="Open Nova Cuts case study">
+                <img src="img/projects/nova-cuts.svg" alt="Nova Cuts web application preview" width="600" height="360" loading="lazy">
               </button>
+              <div class="stack-body">
+                <div class="stack-pills">
+                  <span class="outline-pill">Web Application</span>
+                  <span class="live-pill">Live on Render</span>
+                </div>
+                <h3 class="stack-title">Nova Cuts — Salon &amp; Barbershop</h3>
+                <p class="stack-desc">A modern grooming and appointment web platform featuring interactive service catalog selection, booking validation, and responsive dark UI deployed on Render.</p>
+                <div class="stack-actions">
+                  <button type="button" class="btn-outline-sm btn-open-modal" data-project-id="nova-cuts">Case Study</button>
+                  <a href="https://nova-cuts.onrender.com/" target="_blank" rel="noopener noreferrer" class="btn-link-indigo">Live Demo &nearr;</a>
+                  <a href="https://github.com/shrihari12012007-web/nova-cuts" target="_blank" rel="noopener noreferrer" class="btn-link-muted">GitHub &nearr;</a>
+                </div>
+              </div>
+            </article>
 
-              <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
-            </form>
+            <article class="stack-card project-card" data-category="ai" style="--stack-index: 1;">
+              <button type="button" class="stack-thumb btn-open-modal" data-project-id="panda-ai" aria-label="Open Panda AI case study">
+                <img src="img/projects/panda-ai.svg" alt="Panda AI Voice Assistant preview" width="600" height="360" loading="lazy">
+              </button>
+              <div class="stack-body">
+                <div class="stack-pills">
+                  <span class="outline-pill">AI &amp; Voice</span>
+                  <span class="outline-pill">Python</span>
+                </div>
+                <h3 class="stack-title">Panda — AI Voice Assistant</h3>
+                <p class="stack-desc">Modular Python desktop assistant combining SpeechRecognition, Google Gemini API reasoning, edge text-to-speech synthesis, and OS command automation.</p>
+                <div class="stack-actions">
+                  <button type="button" class="btn-outline-sm btn-open-modal" data-project-id="panda-ai">Case Study</button>
+                  <a href="https://github.com/shrihari12012007-web" target="_blank" rel="noopener noreferrer" class="btn-link-indigo">GitHub Profile &nearr;</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="stack-card project-card" data-category="ai" style="--stack-index: 2;">
+              <button type="button" class="stack-thumb btn-open-modal" data-project-id="hand-gesture" aria-label="Open Hand Gesture Camera case study">
+                <img src="img/projects/hand-gesture.svg" alt="Hand Gesture Camera tracking preview" width="600" height="360" loading="lazy">
+              </button>
+              <div class="stack-body">
+                <div class="stack-pills">
+                  <span class="outline-pill">Computer Vision</span>
+                  <span class="outline-pill">MediaPipe</span>
+                </div>
+                <h3 class="stack-title">Hand Gesture Camera Controller</h3>
+                <p class="stack-desc">Touchless camera control pipeline using MediaPipe 21-landmark hand tracking and OpenCV angle math for contactless photo capture.</p>
+                <div class="stack-actions">
+                  <button type="button" class="btn-outline-sm btn-open-modal" data-project-id="hand-gesture">Case Study</button>
+                  <a href="https://github.com/shrihari12012007-web/Hand_Gesture_Camera." target="_blank" rel="noopener noreferrer" class="btn-link-indigo">GitHub Repo &nearr;</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="stack-card project-card" data-category="web" style="--stack-index: 3;">
+              <button type="button" class="stack-thumb btn-open-modal" data-project-id="srinidhi-eye-care" aria-label="Open Srinidhi Eye Care case study">
+                <img src="img/projects/srinidhi-eye-care.svg" alt="Srinidhi Eye Care portal preview" width="600" height="360" loading="lazy">
+              </button>
+              <div class="stack-body">
+                <div class="stack-pills">
+                  <span class="outline-pill">Healthcare Web App</span>
+                  <span class="live-pill">Live on GitHub Pages</span>
+                </div>
+                <h3 class="stack-title">Srinidhi Eye Care — Web Portal</h3>
+                <p class="stack-desc">Responsive clinic portal presenting eye care specialties, eyewear studio collections, doctor information, and accessible patient inquiry flows.</p>
+                <div class="stack-actions">
+                  <button type="button" class="btn-outline-sm btn-open-modal" data-project-id="srinidhi-eye-care">Case Study</button>
+                  <a href="https://shrihari12012007-web.github.io/srinidhi-eye-care/" target="_blank" rel="noopener noreferrer" class="btn-link-indigo">Live Demo &nearr;</a>
+                  <a href="https://github.com/shrihari12012007-web/srinidhi-eye-care" target="_blank" rel="noopener noreferrer" class="btn-link-muted">GitHub &nearr;</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="stack-card project-card" data-category="tools" style="--stack-index: 4;">
+              <button type="button" class="stack-thumb btn-open-modal" data-project-id="strategy-tracker" aria-label="Open Strategy Tracker case study">
+                <img src="img/projects/strategy-tracker.svg" alt="Strategy Tracker dashboard preview" width="600" height="360" loading="lazy">
+              </button>
+              <div class="stack-body">
+                <div class="stack-pills">
+                  <span class="outline-pill">Productivity Tool</span>
+                  <span class="live-pill">Live on Vercel</span>
+                </div>
+                <h3 class="stack-title">Strategy Tracker</h3>
+                <p class="stack-desc">Lightweight goal and sprint tracking progressive web app with real-time SVG completion rings, priority tasks, and offline local storage.</p>
+                <div class="stack-actions">
+                  <button type="button" class="btn-outline-sm btn-open-modal" data-project-id="strategy-tracker">Case Study</button>
+                  <a href="https://strategy-tracker-nine.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-link-indigo">Live App &nearr;</a>
+                  <a href="https://github.com/shrihari12012007-web/Strategy-Tracker" target="_blank" rel="noopener noreferrer" class="btn-link-muted">GitHub &nearr;</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="stack-card project-card" data-category="tools" style="--stack-index: 5;">
+              <button type="button" class="stack-thumb btn-open-modal" data-project-id="study-hub" aria-label="Open STUDY Resource Hub case study">
+                <img src="img/projects/study-hub.svg" alt="STUDY Resource Hub interface preview" width="600" height="360" loading="lazy">
+              </button>
+              <div class="stack-body">
+                <div class="stack-pills">
+                  <span class="outline-pill">Education</span>
+                  <span class="live-pill">Live on GitHub Pages</span>
+                </div>
+                <h3 class="stack-title">STUDY Resource Hub</h3>
+                <p class="stack-desc">Structured academic revision repository for Computer Science coursework with clean subject navigation and fast static delivery.</p>
+                <div class="stack-actions">
+                  <button type="button" class="btn-outline-sm btn-open-modal" data-project-id="study-hub">Case Study</button>
+                  <a href="https://shrihari12012007-web.github.io/STUDY/" target="_blank" rel="noopener noreferrer" class="btn-link-indigo">Live Hub &nearr;</a>
+                  <a href="https://github.com/shrihari12012007-web/STUDY" target="_blank" rel="noopener noreferrer" class="btn-link-muted">GitHub &nearr;</a>
+                </div>
+              </div>
+            </article>
+
+          </div>
+
+          <div class="see-more-wrap scroll-fade">
+            <a href="https://github.com/shrihari12012007-web?tab=repositories" target="_blank" rel="noopener noreferrer" class="see-more-pill">See More</a>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- PROJECT DETAIL MODAL -->
-    <div id="projectModal" class="project-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
-      <div class="project-modal-backdrop" id="projectModalBackdrop"></div>
-      <div class="project-modal-dialog">
-        <div class="project-modal-card">
-          <button id="projectModalCloseBtn" type="button" class="project-modal-close" aria-label="Close project details">&times;</button>
+      <!-- 5. EDUCATION & FOCUS (Exact "Experience" #FFFFFF 40px radius cards with sequential fade) -->
+      <section class="experience-section" id="education">
+        <div class="container">
+          <h2 class="section-h3 exp-heading scroll-fade">Education &amp; Journey</h2>
 
-          <div class="modal-header">
-            <div class="modal-meta-row">
-              <span id="modalCategory" class="modal-category">Category</span>
-              <span id="modalBadge" class="status-tag">Status</span>
+          <div class="exp-list">
+            <article class="exp-card scroll-seq">
+              <div class="exp-left">
+                <span class="exp-eyebrow">Jain Institute of Technology, Davangere</span>
+                <h3>B.E. Computer Science</h3>
+              </div>
+              <div class="exp-right">
+                <p>Full-time Bachelor of Engineering program spanning Object-Oriented Programming, Data Structures, Operating Systems, Computer Networks, DBMS, and Artificial Intelligence.</p>
+                <span class="exp-date">2025 – 2029</span>
+              </div>
+            </article>
+
+            <article class="exp-card scroll-seq">
+              <div class="exp-left">
+                <span class="exp-eyebrow">HackerRank Verified</span>
+                <h3>5-Star Python Coder</h3>
+              </div>
+              <div class="exp-right">
+                <p>Consistent algorithmic problem solving in Python covering arrays, strings, recursion, data structures, and clean computational logic.</p>
+                <span class="exp-date">Verified Badge</span>
+              </div>
+            </article>
+
+            <article class="exp-card scroll-seq">
+              <div class="exp-left">
+                <span class="exp-eyebrow">Applied AI &amp; Vision</span>
+                <h3>Gemini &amp; MediaPipe</h3>
+              </div>
+              <div class="exp-right">
+                <p>Building voice-controlled assistants with Google Gemini API and real-time 21-landmark gesture recognition pipelines with OpenCV and MediaPipe.</p>
+                <span class="exp-date">Hands-on Projects</span>
+              </div>
+            </article>
+
+            <article class="exp-card scroll-seq">
+              <div class="exp-left">
+                <span class="exp-eyebrow">Ongoing Foundations</span>
+                <h3>DSA &amp; Cloud Hosting</h3>
+              </div>
+              <div class="exp-right">
+                <p>Actively mastering core Data Structures &amp; Algorithms alongside Git workflows and live web deployments across Render, Vercel, and GitHub Pages.</p>
+                <span class="exp-date">Active Learning</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. OPEN SOURCE CAROUSEL (Exact "Testimonials" layout with #A89CF8 80px circular arrows!) -->
+      <section class="carousel-section" id="opensource">
+        <div class="container">
+          <div class="carousel-header scroll-fade">
+            <h2 class="section-h3">Open Source</h2>
+            <p class="carousel-sub">
+              @shrihari12012007-web &middot;
+              <strong id="ghRepoCount">23</strong> public repositories &middot;
+              <strong id="ghFollowersCount">2</strong> followers &middot;
+              <span id="ghSyncStatus" aria-live="polite">Loading live data&hellip;</span>
+            </p>
+            <div class="lang-bar-wrap">
+              <div class="gh-langs-bar" id="ghLangBar" aria-label="GitHub repository language distribution">
+                <span class="lang-seg seg-js" style="width: 40%" title="JavaScript"></span>
+                <span class="lang-seg seg-html" style="width: 30%" title="HTML"></span>
+                <span class="lang-seg seg-css" style="width: 20%" title="CSS"></span>
+                <span class="lang-seg seg-ts" style="width: 10%" title="TypeScript"></span>
+              </div>
+              <div class="gh-langs-legend" id="ghLangLegend">
+                <span><i class="lang-dot dot-js"></i>JavaScript</span>
+                <span><i class="lang-dot dot-html"></i>HTML</span>
+                <span><i class="lang-dot dot-css"></i>CSS</span>
+                <span><i class="lang-dot dot-ts"></i>TypeScript</span>
+              </div>
             </div>
-            <h3 id="modalTitle" class="modal-title">Project Title</h3>
           </div>
 
-          <div class="modal-preview">
-            <img id="modalImg" src="img/projects/nova-cuts.svg" alt="Project preview" width="700" height="420">
+          <div class="repo-carousel scroll-fade" aria-roledescription="carousel" aria-label="GitHub Repositories">
+            <button type="button" class="carousel-arrow prev" id="repoPrevBtn" aria-label="Previous repository">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+
+            <div class="carousel-viewport" id="repoCarouselTrack"></div>
+
+            <button type="button" class="carousel-arrow next" id="repoNextBtn" aria-label="Next repository">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
           </div>
 
-          <div class="modal-body">
-            <section class="modal-section">
-              <h4>Problem</h4>
-              <p id="modalProblem"></p>
-            </section>
-            <section class="modal-section">
-              <h4>Solution</h4>
-              <p id="modalSolution"></p>
-            </section>
-            <section class="modal-section">
-              <h4>Key Functionality</h4>
-              <ul id="modalFeatures" class="modal-list"></ul>
-            </section>
-            <section class="modal-section">
-              <h4>My Contribution</h4>
-              <p id="modalContribution"></p>
-            </section>
-            <section class="modal-section">
-              <h4>Technologies</h4>
-              <div id="modalTechStack" class="modal-tech-pills"></div>
-            </section>
-          </div>
+          <div class="carousel-dots" id="repoCarouselDots" aria-label="Repository slide indicators"></div>
+        </div>
+      </section>
 
-          <div class="modal-actions">
-            <a id="modalLiveBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Live Demo &nearr;</a>
-            <a id="modalRepoBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub Repo &nearr;</a>
+      <!-- 7. FAQ ACCORDION (Exact 64px circle outlined chevron buttons, closing white sheet!) -->
+      <section class="faq-section" id="faq">
+        <div class="container">
+          <h2 class="section-h3 faq-heading scroll-fade">
+            Frequently<br>Asked Questions
+          </h2>
+
+          <div class="faq-list scroll-fade">
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a1">
+                <span>What roles and opportunities are you currently open to?</span>
+                <span class="faq-circle" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </span>
+              </button>
+              <div class="faq-answer" id="faq-a1" hidden>
+                <p>I am open to software engineering internships, AI/ML and computer vision collaborations, hackathons, and freelance web projects alongside my B.E. Computer Science &amp; Engineering degree (2025–2029).</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a2">
+                <span>What technologies do you focus on most?</span>
+                <span class="faq-circle" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </span>
+              </button>
+              <div class="faq-answer" id="faq-a2" hidden>
+                <p>My core stack includes Python (Gemini API, OpenCV, MediaPipe, NumPy), JavaScript (HTML5, CSS3, React, Vite, Three.js), Java, and C, deployed via Git, GitHub, Render, Vercel, and GitHub Pages.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a3">
+                <span>Can I explore your projects live or inspect the source code?</span>
+                <span class="faq-circle" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </span>
+              </button>
+              <div class="faq-answer" id="faq-a3" hidden>
+                <p>Yes. Nova Cuts (Render), Strategy Tracker (Vercel), Srinidhi Eye Care (GitHub Pages), and STUDY Resource Hub (GitHub Pages) are live right now, and public repositories are on GitHub at @shrihari12012007-web.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a4">
+                <span>How does the interactive 3D BMW driving tour work?</span>
+                <span class="faq-circle" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </span>
+              </button>
+              <div class="faq-answer" id="faq-a4" hidden>
+                <p>Select "Launch 3D BMW Tour" in the hero section to enter the optional Three.js WebGL world. Drive with W/A/S/D (or touch buttons on mobile) and press ESC anytime to return to the portfolio.</p>
+              </div>
+            </div>
           </div>
         </div>
+      </section>
+
+    </div><!-- /.light-sheet -->
+  </main>
+
+  <!-- ==================== DARK FOOTER (#02021A + 140px Marquee + Pill Input!) ==================== -->
+  <footer class="dark-footer" id="contact">
+    <div class="footer-glow" aria-hidden="true"></div>
+
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Contact Me &bull;&nbsp;Contact Me &bull;&nbsp;Contact Me &bull;&nbsp;</span>
+        <span>Contact Me &bull;&nbsp;Contact Me &bull;&nbsp;Contact Me &bull;&nbsp;</span>
       </div>
     </div>
 
-  </main>
+    <div class="container footer-main">
+      <div class="footer-contact-pair">
+        <div class="footer-col">
+          <span class="footer-label">Email</span>
+          <a href="mailto:shrihari12012007@gmail.com" class="footer-contact-val">shrihari12012007@gmail.com</a>
+        </div>
+        <div class="footer-col">
+          <span class="footer-label">Phone Number</span>
+          <a href="tel:+918105403378" class="footer-contact-val">+91 8105403378</a>
+        </div>
+      </div>
+
+      <div class="footer-col-form">
+        <label for="quickEmailInput" class="footer-label-bright">Send me your email to discuss new project</label>
+        <form id="quickEmailForm" class="footer-email-pill" novalidate>
+          <input type="email" id="quickEmailInput" placeholder="Enter your mail" autocomplete="email" required>
+          <button type="submit" class="footer-submit-pill">Send</button>
+        </form>
+        <button type="button" class="footer-full-form-link" data-open-contact>Open full contact form &nearr;</button>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="footer-divider"></div>
+      <div class="footer-bottom">
+        <p class="copyright">&copy; 2026 Shree Hari S B. All rights reserved</p>
+        <div class="social-circles">
+          <a href="https://github.com/shrihari12012007-web" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          </a>
+          <a href="https://wa.me/918105403378" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/shreehari-s-b-580a66440/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.64 1.64 0 1 0 0-3.28 1.64 1.64 0 0 0 0 3.28m1.39 9.74v-8.37H5.07v8.37h2.78z"/></svg>
+          </a>
+          <a href="mailto:shrihari12012007@gmail.com" aria-label="Email" title="Email">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PROJECT CASE STUDY MODAL ==================== -->
+  <div id="projectModal" class="ui-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="ui-modal-backdrop" id="projectModalBackdrop"></div>
+    <div class="ui-modal-dialog">
+      <div class="ui-modal-card">
+        <button id="projectModalCloseBtn" type="button" class="ui-modal-close" aria-label="Close project details">&times;</button>
+
+        <div class="modal-meta-row">
+          <span id="modalCategory" class="outline-pill">Category</span>
+          <span id="modalBadge" class="outline-pill">Status</span>
+        </div>
+        <h3 id="modalTitle" class="modal-title">Project Title</h3>
+
+        <div class="modal-preview">
+          <img id="modalImg" src="img/projects/nova-cuts.svg" alt="Project preview" width="700" height="420">
+        </div>
+
+        <div class="modal-body">
+          <section class="modal-section">
+            <h4>Problem</h4>
+            <p id="modalProblem"></p>
+          </section>
+          <section class="modal-section">
+            <h4>Solution</h4>
+            <p id="modalSolution"></p>
+          </section>
+          <section class="modal-section">
+            <h4>Key Functionality</h4>
+            <ul id="modalFeatures" class="modal-list"></ul>
+          </section>
+          <section class="modal-section">
+            <h4>My Contribution</h4>
+            <p id="modalContribution"></p>
+          </section>
+          <section class="modal-section">
+            <h4>Technologies</h4>
+            <div id="modalTechStack" class="modal-tech-pills"></div>
+          </section>
+        </div>
+
+        <div class="modal-actions">
+          <a id="modalLiveBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-indigo">Live Demo &nearr;</a>
+          <a id="modalRepoBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-outline-sm">GitHub Repo &nearr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FULL CONTACT FORM MODAL ==================== -->
+  <div id="contactModal" class="ui-modal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle" aria-hidden="true">
+    <div class="ui-modal-backdrop" id="contactModalBackdrop"></div>
+    <div class="ui-modal-dialog ui-modal-sm">
+      <div class="ui-modal-card">
+        <button id="contactModalCloseBtn" type="button" class="ui-modal-close" aria-label="Close contact form">&times;</button>
+
+        <h3 id="contactModalTitle" class="modal-title">Send a Message</h3>
+        <p class="contact-modal-sub">Messages go to <code>shrihari12012007@gmail.com</code> via FormSubmit.</p>
+
+        <form id="contactForm" class="contact-form" novalidate>
+          <input type="text" name="_gotcha_honey" id="gotchaHoney" class="honeypot-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="form-group">
+            <label for="name">Full name <span class="req">*</span></label>
+            <input type="text" id="name" name="name" required autocomplete="name" placeholder="Your name">
+            <span class="field-error" id="nameError" role="alert"></span>
+          </div>
+
+          <div class="form-row-2col">
+            <div class="form-group">
+              <label for="email">Email address <span class="req">*</span></label>
+              <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@company.com">
+              <span class="field-error" id="emailError" role="alert"></span>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone <span class="optional">(optional)</span></label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+91 98765 43210">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject <span class="req">*</span></label>
+            <input type="text" id="subject" name="subject" required placeholder="Internship / Collaboration / Project inquiry">
+            <span class="field-error" id="subjectError" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message <span class="req">*</span></label>
+            <textarea id="message" name="message" rows="4" required placeholder="Write a short note about your project or opportunity..."></textarea>
+            <span class="field-error" id="messageError" role="alert"></span>
+          </div>
+
+          <button type="submit" id="submitBtn" class="btn-indigo form-submit-btn">
+            <span id="btnText">Send Message</span>
+          </button>
+
+          <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </div>
 
   <!-- BACK TO TOP -->
   <button id="backToTop" type="button" class="back-to-top" aria-label="Back to top">
@@ -871,26 +806,7 @@
     <svg class="arrow-up" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
   </button>
 
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div class="footer-left">
-        <span class="footer-name">Shree Hari S B</span>
-        <span class="footer-role">Computer Science Engineering &middot; JIT Davangere</span>
-      </div>
-      <nav class="footer-links" aria-label="Footer Navigation">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#education">Education</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <p class="footer-copy">&copy; 2026 Shree Hari S B. Built with HTML, CSS, JavaScript &amp; Three.js.</p>
-    </div>
-  </footer>
-
-  <!-- 3D BMW INTERACTIVE HUD (Dark theme overlay over 3D world canvas) -->
+  <!-- ==================== 3D BMW INTERACTIVE HUD ==================== -->
   <div id="driveHud" class="drive-hud" aria-hidden="true">
     <div class="hud-top">
       <div class="hud-brand">
@@ -901,48 +817,42 @@
       <nav class="hud-nav-bar" aria-label="3D World Checkpoints">
         <button type="button" class="hud-teleport-btn active" data-zone="home">Start</button>
         <button type="button" class="hud-teleport-btn" data-zone="about">About</button>
-        <button type="button" class="hud-teleport-btn" data-zone="skills">Skills</button>
         <button type="button" class="hud-teleport-btn" data-zone="projects">Projects</button>
         <button type="button" class="hud-teleport-btn" data-zone="education">Education</button>
+        <button type="button" class="hud-teleport-btn" data-zone="opensource">GitHub</button>
         <button type="button" class="hud-teleport-btn" data-zone="contact">Contact</button>
       </nav>
 
       <div class="hud-top-actions">
-        <button id="toggleDayNightBtn" type="button" class="hud-btn" aria-label="Toggle Day and Night" title="Day/Night Cycle (N)">
-          <span id="dayNightIcon">DAY</span>
-          <span class="hud-key-tag">N</span>
+        <button id="toggleDayNightBtn" type="button" class="hud-btn" aria-label="Toggle Day and Night" title="Day/Night (N)">
+          <span id="dayNightIcon">DAY</span><span class="hud-key-tag">N</span>
         </button>
-        <button id="raceModeBtn" type="button" class="hud-btn" aria-label="Start Race" title="Race Against Rival BMW">
+        <button id="raceModeBtn" type="button" class="hud-btn" aria-label="Start Race" title="Race Rival BMW">
           <span id="raceIcon">RACE</span>
         </button>
-        <button id="spinCamBtn" type="button" class="hud-btn" aria-label="360 Camera Spin" title="360 Orbit Spin">
+        <button id="spinCamBtn" type="button" class="hud-btn" aria-label="360 Camera Spin" title="360 Spin">
           <span>360&deg;</span>
         </button>
         <button id="hornBtn" type="button" class="hud-btn" aria-label="Sound Horn" title="Horn (H)">
           <span>HORN</span>
         </button>
-        <button id="toggleCamBtn" type="button" class="hud-btn" aria-label="Switch Camera Angle" title="Camera Angle (C)">
-          <span id="camIcon">CAM</span>
-          <span class="hud-key-tag">C</span>
+        <button id="toggleCamBtn" type="button" class="hud-btn" aria-label="Switch Camera Angle" title="Camera (C)">
+          <span id="camIcon">CAM</span><span class="hud-key-tag">C</span>
         </button>
         <button id="toggleSoundBtn" type="button" class="hud-btn" aria-label="Toggle Sound" title="Mute (M)">
-          <span id="soundIcon">SFX</span>
-          <span class="hud-key-tag">M</span>
+          <span id="soundIcon">SFX</span><span class="hud-key-tag">M</span>
         </button>
         <button id="exitDriveBtn" type="button" class="hud-exit-btn" aria-label="Exit 3D Drive Mode" title="Exit (ESC)">
-          <span>Exit</span>
-          <span class="hud-key-tag">ESC</span>
+          <span>Exit</span><span class="hud-key-tag">ESC</span>
         </button>
       </div>
     </div>
 
-    <!-- Race Countdown Banner (matches driveMode.js IDs) -->
     <div id="raceBanner" class="race-banner" style="display:none;">
       <div id="raceCountdownText" class="race-countdown">3</div>
       <div id="raceStatusText" class="race-status">GET READY</div>
     </div>
 
-    <!-- 3D Checkpoint Modal (matches driveMode.js IDs) -->
     <div id="checkpointModal" class="checkpoint-modal" role="dialog" aria-modal="true" aria-hidden="true">
       <button id="cpModalCloseBtn" type="button" class="cp-modal-close" aria-label="Close checkpoint">&times;</button>
       <div class="cp-modal-badge" id="cpModalNumber">CHECKPOINT</div>
@@ -956,7 +866,6 @@
       </div>
     </div>
 
-    <!-- Bottom Telemetry -->
     <div class="hud-bottom">
       <div class="hud-controls-guide">
         <div class="guide-item"><span class="key">W</span> Accel</div>
@@ -995,7 +904,6 @@
       </div>
     </div>
 
-    <!-- Mobile Touch Controls -->
     <div id="mobileDriveControls" class="mobile-drive-controls">
       <div class="mobile-dpad">
         <button id="touchLeft" type="button" class="mobile-touch-btn" aria-label="Steer Left">&#x25C0;</button>

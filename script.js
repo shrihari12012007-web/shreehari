@@ -1,13 +1,16 @@
 /* ============================================================
-   SHREE HARI S B — MINIMALIST PORTFOLIO SCRIPT
-   • Light / Dark theme toggle (persisted in localStorage)
-   • Sticky header border & active section tracking
+   SHREE HARI S B — PORTFOLIO INTERACTION SCRIPT
+   • Navbar scroll state & active section spy
    • Accessible mobile navigation drawer
-   • One-shot subtle scroll reveals (respects reduced motion)
-   • Project category filtering & accessible case study modal
-   • Live GitHub API metrics, language breakdown & recent repos
-   • Validated FormSubmit contact form with honest status states
-   • Circular back-to-top scroll progress indicator
+   • Scroll fade & sequential Experience card reveal
+   • Interactive "How do I work" 4-step switcher
+   • Sticky project stacking + category filtering
+   • Accessible Project Case Study modal
+   • Live GitHub API sync + interactive Repository Carousel
+   • FAQ accordion
+   • Footer quick email pill -> pre-filled Contact Form modal
+   • Validated FormSubmit delivery with honeypot & honest states
+   • Back-to-top circular progress button
    ============================================================ */
 
 function escapeHtml(str) {
@@ -19,160 +22,21 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
-// ── 1. INTERFACE SWITCHER (COBALT / LIGHT / DARK) ─────────────
-const themeToggle      = document.getElementById('themeToggle');
-const themeToggleLabel = document.getElementById('themeToggleLabel');
-const themeMeta        = document.getElementById('themeColorMeta');
-
-const THEMES = [
-  { id: 'cobalt', label: 'Cobalt', color: '#060919' },
-  { id: 'light',  label: 'Light',  color: '#ffffff' },
-  { id: 'dark',   label: 'Dark',   color: '#0c0e12' }
-];
-
-function applyTheme(themeId) {
-  const match = THEMES.find((t) => t.id === themeId) || THEMES[0];
-  document.documentElement.setAttribute('data-theme', match.id);
-  if (themeMeta) {
-    themeMeta.setAttribute('content', match.color);
-  }
-  if (themeToggleLabel) {
-    themeToggleLabel.textContent = match.label;
-  }
-  const nextIdx = (THEMES.indexOf(match) + 1) % THEMES.length;
-  if (themeToggle) {
-    themeToggle.setAttribute('aria-label', `Current interface: ${match.label}. Switch to ${THEMES[nextIdx].label}`);
-  }
-  try {
-    localStorage.setItem('portfolio-interface-v2', match.id);
-  } catch (e) {}
-}
-
-applyTheme(document.documentElement.getAttribute('data-theme') || 'cobalt');
-
-if (themeToggle) {
-  themeToggle.addEventListener('click', () => {
-    const current = document.documentElement.getAttribute('data-theme') || 'cobalt';
-    const curIdx = Math.max(0, THEMES.findIndex((t) => t.id === current));
-    applyTheme(THEMES[(curIdx + 1) % THEMES.length].id);
-  });
-}
-
-// ── 1b. SRINIDHI-STYLE WELCOME INTRO (3D LayoutTextFlip) ──────
-const welcomeScreen    = document.getElementById('welcomeIntroScreen');
-const skipIntroBtn     = document.getElementById('skipIntroBtn');
-const replayIntroBtn   = document.getElementById('replayIntroBtn');
-const flipWordEl       = document.getElementById('flipWordEl');
-const welcomeTimerFill = document.getElementById('welcomeTimerFill');
-
-const FLIP_PHRASES = [
-  'Shree Hari S B',
-  'AI & Vision Systems',
-  'Software Engineering'
-];
-
-let introTimer = null;
-let flipInterval = null;
-let flipIdx = 0;
-
-function stopIntroTimers() {
-  if (introTimer) { clearTimeout(introTimer); introTimer = null; }
-  if (flipInterval) { clearInterval(flipInterval); flipInterval = null; }
-}
-
-function dismissWelcomeIntro() {
-  stopIntroTimers();
-  if (!welcomeScreen) return;
-  welcomeScreen.classList.add('fade-out');
-  welcomeScreen.setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = '';
-  try {
-    sessionStorage.setItem('portfolio-intro-seen', '1');
-  } catch (e) {}
-}
-
-function runFlipCycle() {
-  if (!flipWordEl) return;
-  flipWordEl.classList.remove('active');
-  flipWordEl.classList.add('flipping-out');
-  setTimeout(() => {
-    flipIdx = (flipIdx + 1) % FLIP_PHRASES.length;
-    flipWordEl.textContent = FLIP_PHRASES[flipIdx];
-    flipWordEl.classList.remove('flipping-out');
-    flipWordEl.classList.add('flipping-in');
-    void flipWordEl.offsetWidth; // reflow for smooth 3D flip-in
-    flipWordEl.classList.remove('flipping-in');
-    flipWordEl.classList.add('active');
-  }, 320);
-}
-
-function startWelcomeIntro() {
-  if (!welcomeScreen) return;
-  stopIntroTimers();
-  flipIdx = 0;
-  if (flipWordEl) {
-    flipWordEl.textContent = FLIP_PHRASES[0];
-    flipWordEl.classList.remove('flipping-out', 'flipping-in');
-    flipWordEl.classList.add('active');
-  }
-  welcomeScreen.classList.remove('fade-out');
-  welcomeScreen.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
-
-  if (welcomeTimerFill) {
-    welcomeTimerFill.classList.remove('running');
-    void welcomeTimerFill.offsetWidth;
-    welcomeTimerFill.classList.add('running');
-  }
-
-  flipInterval = setInterval(runFlipCycle, 1650);
-  introTimer = setTimeout(dismissWelcomeIntro, 4800);
-}
-
-const reduceMotionAtLoad = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-let introSeen = false;
-try { introSeen = sessionStorage.getItem('portfolio-intro-seen') === '1'; } catch (e) {}
-
-if (welcomeScreen) {
-  if (reduceMotionAtLoad || introSeen) {
-    welcomeScreen.classList.add('fade-out');
-    welcomeScreen.setAttribute('aria-hidden', 'true');
-  } else {
-    startWelcomeIntro();
-  }
-
-  if (skipIntroBtn) {
-    skipIntroBtn.addEventListener('click', dismissWelcomeIntro);
-  }
-  welcomeScreen.addEventListener('click', (e) => {
-    if (e.target === welcomeScreen) dismissWelcomeIntro();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !welcomeScreen.classList.contains('fade-out')) {
-      dismissWelcomeIntro();
-    }
-  });
-}
-
-if (replayIntroBtn) {
-  replayIntroBtn.addEventListener('click', startWelcomeIntro);
-}
-
-// ── 2. STICKY NAVBAR & ACTIVE SECTION SPY ─────────────────────
+// ── 1. NAVBAR SCROLL & ACTIVE SECTION SPY ─────────────────────
 const navbar      = document.getElementById('navbar');
-const navLinks    = document.querySelectorAll('.nav-link');
-const allSections = document.querySelectorAll('section[id]');
+const navLinks    = document.querySelectorAll('.nav-pill .nav-link');
+const spySections = document.querySelectorAll('#about, #projects, #education, #opensource, #faq');
 
-function updateNavbarBorder() {
+function updateNavbar() {
   if (navbar) {
-    navbar.classList.toggle('scrolled', window.scrollY > 12);
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
   }
 }
-window.addEventListener('scroll', updateNavbarBorder, { passive: true });
-updateNavbarBorder();
+window.addEventListener('scroll', updateNavbar, { passive: true });
+updateNavbar();
 
 if ('IntersectionObserver' in window && navLinks.length > 0) {
-  const navObserver = new IntersectionObserver((entries) => {
+  const spyObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         navLinks.forEach((link) => {
@@ -180,11 +44,11 @@ if ('IntersectionObserver' in window && navLinks.length > 0) {
         });
       }
     });
-  }, { rootMargin: '-30% 0px -55% 0px', threshold: 0 });
-  allSections.forEach((section) => navObserver.observe(section));
+  }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+  spySections.forEach((sec) => spyObserver.observe(sec));
 }
 
-// ── 3. MOBILE NAVIGATION DRAWER ───────────────────────────────
+// ── 2. MOBILE NAVIGATION DRAWER ───────────────────────────────
 const menuBtn = document.getElementById('menuBtn');
 const navMenu = document.getElementById('navMenu');
 
@@ -206,8 +70,8 @@ if (menuBtn && navMenu) {
     menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
   });
 
-  navMenu.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', closeMobileMenu);
+  navMenu.querySelectorAll('a, button').forEach((item) => {
+    item.addEventListener('click', closeMobileMenu);
   });
 
   document.addEventListener('click', (e) => {
@@ -223,12 +87,12 @@ if (menuBtn && navMenu) {
   });
 }
 
-// ── 4. SUBTLE ONE-SHOT SCROLL REVEALS ─────────────────────────
-const reveals = document.querySelectorAll('.reveal');
+// ── 3. SCROLL FADE & SEQUENTIAL CARD REVEALS ──────────────────
+const fadeEls = document.querySelectorAll('.scroll-fade, .scroll-seq');
 const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-  reveals.forEach((el) => el.classList.add('visible'));
+  fadeEls.forEach((el) => el.classList.add('visible'));
 } else {
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach((entry) => {
@@ -237,32 +101,83 @@ if (prefersReducedMotion || !('IntersectionObserver' in window)) {
         observer.unobserve(entry.target);
       }
     });
-  }, { rootMargin: '0px 0px -32px 0px', threshold: 0.05 });
+  }, { rootMargin: '0px 0px -40px 0px', threshold: 0.08 });
 
-  reveals.forEach((el) => revealObserver.observe(el));
+  fadeEls.forEach((el) => revealObserver.observe(el));
 }
 
-// ── 5. PROJECT CATEGORY FILTER TABS ───────────────────────────
-const filterTabs   = document.querySelectorAll('.filter-tab');
-const projectCards = document.querySelectorAll('.projects-grid .project-card');
+// ── 4. "HOW DO I WORK" INTERACTIVE 4-STEP SWITCHER ────────────
+const WORKFLOW_STEPS = [
+  {
+    title: 'Step 1 : Problem Brief',
+    desc: 'Define the real user problem, constraints, core flows, and what success looks like before writing code or choosing libraries.'
+  },
+  {
+    title: 'Step 2 : Architecture & Interface',
+    desc: 'Plan clean data flow, modular files, and responsive layouts so every screen stays fast, intuitive, and easy to maintain.'
+  },
+  {
+    title: 'Step 3 : Build & Verify',
+    desc: 'Implement features with Python, JavaScript, React, or MediaPipe/OpenCV, then test edge cases across desktop and mobile browsers.'
+  },
+  {
+    title: 'Step 4 : Deploy & Refine',
+    desc: 'Ship live to Render, Vercel, or GitHub Pages, verify real URLs and performance, and iterate cleanly based on feedback.'
+  }
+];
+
+const stepPills   = document.querySelectorAll('.step-pill');
+const wfStepTitle = document.getElementById('wfStepTitle');
+const wfStepDesc  = document.getElementById('wfStepDesc');
+
+if (stepPills.length > 0 && wfStepTitle && wfStepDesc) {
+  stepPills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      const idx = Number(pill.getAttribute('data-step') || 0);
+      const data = WORKFLOW_STEPS[idx];
+      if (!data) return;
+      stepPills.forEach((p) => {
+        const active = p === pill;
+        p.classList.toggle('active', active);
+        p.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      wfStepTitle.textContent = data.title;
+      wfStepDesc.textContent = data.desc;
+    });
+  });
+}
+
+// ── 5. STICKY STACKING PROJECTS & CATEGORY FILTER ─────────────
+const projectsStack = document.getElementById('projectsStack');
+const filterTabs    = document.querySelectorAll('.filter-tab');
+const projectCards  = document.querySelectorAll('.project-card');
+let activeFilter    = 'all';
+
+function updateStackingState() {
+  if (!projectsStack) return;
+  const allowStack = activeFilter === 'all' && window.innerWidth > 900;
+  projectsStack.classList.toggle('stacking-enabled', allowStack);
+}
+window.addEventListener('resize', updateStackingState);
+updateStackingState();
 
 if (filterTabs.length > 0 && projectCards.length > 0) {
   filterTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
+      activeFilter = tab.getAttribute('data-filter') || 'all';
       filterTabs.forEach((t) => {
-        t.classList.remove('active');
-        t.setAttribute('aria-selected', 'false');
+        const isActive = t === tab;
+        t.classList.toggle('active', isActive);
+        t.setAttribute('aria-selected', isActive ? 'true' : 'false');
       });
-      tab.classList.add('active');
-      tab.setAttribute('aria-selected', 'true');
 
-      const filterValue = tab.getAttribute('data-filter') || 'all';
       projectCards.forEach((card) => {
-        const category = card.getAttribute('data-category') || '';
-        const matches = filterValue === 'all' || category === filterValue;
-        card.style.display = matches ? 'flex' : 'none';
-        if (matches) card.classList.add('visible');
+        const cat = card.getAttribute('data-category') || '';
+        const show = activeFilter === 'all' || cat === activeFilter;
+        card.style.display = show ? 'grid' : 'none';
       });
+
+      updateStackingState();
     });
   });
 }
@@ -270,14 +185,14 @@ if (filterTabs.length > 0 && projectCards.length > 0) {
 // ── 6. PROJECT CASE STUDY MODAL ───────────────────────────────
 const PROJECT_DETAILS = {
   'nova-cuts': {
-    title: 'Nova Cuts — Luxury Salon & Barbershop',
+    title: 'Nova Cuts — Salon & Barbershop',
     category: 'Web Application',
     badge: 'Live on Render',
     isLive: true,
     img: 'img/projects/nova-cuts.svg',
     liveUrl: 'https://nova-cuts.onrender.com/',
     githubUrl: 'https://github.com/shrihari12012007-web/nova-cuts',
-    problem: 'Traditional barbershops and grooming salons often rely on manual phone scheduling, which leads to peak-hour bottlenecks and unclear service pricing.',
+    problem: 'Traditional barbershops and grooming salons often rely on manual phone scheduling, leading to peak-hour bottlenecks and unclear service pricing.',
     solution: 'Built a web portal with an interactive service catalog, time-slot selection, transparent pricing summaries, and a responsive layout deployed on Render.',
     features: [
       'Interactive service catalog covering haircuts, beard sculpting, and facial treatments.',
@@ -285,7 +200,7 @@ const PROJECT_DETAILS = {
       'Responsive layout tailored for both mobile and desktop visitors.',
       'Hosted live on Render.'
     ],
-    contribution: 'Designed and implemented the frontend interface with HTML5, CSS3, and JavaScript, built scheduling state logic, and deployed the site on Render.',
+    contribution: 'Designed and implemented the frontend interface with HTML5, CSS3, and JavaScript, built scheduling state logic, and deployed on Render.',
     technologies: ['HTML5', 'CSS3', 'JavaScript', 'Render']
   },
   'panda-ai': {
@@ -335,15 +250,15 @@ const PROJECT_DETAILS = {
     liveUrl: 'https://shrihari12012007-web.github.io/srinidhi-eye-care/',
     githubUrl: 'https://github.com/shrihari12012007-web/srinidhi-eye-care',
     problem: 'Patients searching for eye care services and optical details need clear, readable clinic information on mobile devices.',
-    solution: 'Built a responsive React and Vite portal presenting specialties, doctor details, clinic hours, and direct inquiry actions.',
+    solution: 'Built a responsive clinic portal presenting specialties, eyewear studio collections, clinic hours, and direct inquiry actions.',
     features: [
       'Clear directory of eye care specialties and optical services.',
-      'Readable typography and high-contrast layout for accessibility.',
-      'Mobile-friendly navigation and direct contact actions.',
+      'Readable typography and mobile-first navigation.',
+      'Direct contact and booking inquiry options.',
       'Deployed publicly on GitHub Pages.'
     ],
     contribution: 'Designed the clinic layout, structured content hierarchy, built the responsive frontend, and deployed on GitHub Pages.',
-    technologies: ['React', 'Vite', 'CSS3', 'JavaScript', 'GitHub Pages']
+    technologies: ['HTML5', 'CSS3', 'JavaScript', 'GitHub Pages']
   },
   'strategy-tracker': {
     title: 'Strategy Tracker',
@@ -384,91 +299,92 @@ const PROJECT_DETAILS = {
   }
 };
 
-const projectModal         = document.getElementById('projectModal');
-const projectModalBackdrop = document.getElementById('projectModalBackdrop');
-const projectModalCloseBtn = document.getElementById('projectModalCloseBtn');
-let lastFocusedElement     = null;
+function setupModal(modalEl, closeBtn, backdropEl) {
+  let lastFocus = null;
+  const open = (trigger) => {
+    if (!modalEl) return;
+    lastFocus = trigger || document.activeElement;
+    modalEl.classList.add('visible', 'open');
+    modalEl.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (closeBtn) closeBtn.focus();
+  };
+  const close = () => {
+    if (!modalEl) return;
+    modalEl.classList.remove('visible', 'open');
+    modalEl.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastFocus && typeof lastFocus.focus === 'function') {
+      lastFocus.focus();
+      lastFocus = null;
+    }
+  };
+  if (closeBtn) closeBtn.addEventListener('click', close);
+  if (backdropEl) backdropEl.addEventListener('click', close);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modalEl && modalEl.classList.contains('visible')) close();
+  });
+  return { open, close };
+}
+
+const projectModalApi = setupModal(
+  document.getElementById('projectModal'),
+  document.getElementById('projectModalCloseBtn'),
+  document.getElementById('projectModalBackdrop')
+);
+
+const contactModalApi = setupModal(
+  document.getElementById('contactModal'),
+  document.getElementById('contactModalCloseBtn'),
+  document.getElementById('contactModalBackdrop')
+);
 
 function openProjectModal(projectId, triggerEl) {
   const data = PROJECT_DETAILS[projectId];
-  if (!data || !projectModal) return;
+  if (!data) return;
 
-  lastFocusedElement = triggerEl || document.activeElement;
+  const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  setTxt('modalCategory', data.category);
+  const badge = document.getElementById('modalBadge');
+  if (badge) {
+    badge.textContent = data.badge;
+    badge.classList.toggle('live-pill', Boolean(data.isLive));
+    badge.classList.toggle('outline-pill', !data.isLive);
+  }
+  setTxt('modalTitle', data.title);
+  setTxt('modalProblem', data.problem);
+  setTxt('modalSolution', data.solution);
+  setTxt('modalContribution', data.contribution);
 
-  const modalCategory     = document.getElementById('modalCategory');
-  const modalBadge        = document.getElementById('modalBadge');
-  const modalTitle        = document.getElementById('modalTitle');
-  const modalImg          = document.getElementById('modalImg');
-  const modalProblem      = document.getElementById('modalProblem');
-  const modalSolution     = document.getElementById('modalSolution');
-  const modalFeatures     = document.getElementById('modalFeatures');
-  const modalContribution = document.getElementById('modalContribution');
-  const modalTechStack    = document.getElementById('modalTechStack');
-  const modalLiveBtn      = document.getElementById('modalLiveBtn');
-  const modalRepoBtn      = document.getElementById('modalRepoBtn');
-
-  if (modalCategory) modalCategory.textContent = data.category;
-  if (modalBadge) {
-    modalBadge.textContent = data.badge;
-    modalBadge.classList.toggle('live', Boolean(data.isLive));
+  const img = document.getElementById('modalImg');
+  if (img) {
+    img.src = data.img;
+    img.alt = `${data.title} preview`;
   }
-  if (modalTitle) modalTitle.textContent = data.title;
-  if (modalImg) {
-    modalImg.src = data.img;
-    modalImg.alt = `${data.title} preview`;
+  const features = document.getElementById('modalFeatures');
+  if (features) {
+    features.innerHTML = data.features.map((f) => `<li>${escapeHtml(f)}</li>`).join('');
   }
-  if (modalProblem) modalProblem.textContent = data.problem;
-  if (modalSolution) modalSolution.textContent = data.solution;
-  if (modalContribution) modalContribution.textContent = data.contribution;
-
-  if (modalFeatures) {
-    modalFeatures.innerHTML = data.features.map((f) => `<li>${escapeHtml(f)}</li>`).join('');
+  const stack = document.getElementById('modalTechStack');
+  if (stack) {
+    stack.innerHTML = data.technologies.map((t) => `<span>${escapeHtml(t)}</span>`).join('');
   }
-  if (modalTechStack) {
-    modalTechStack.innerHTML = data.technologies.map((t) => `<span>${escapeHtml(t)}</span>`).join('');
-  }
-  if (modalLiveBtn) {
+  const liveBtn = document.getElementById('modalLiveBtn');
+  if (liveBtn) {
     if (data.liveUrl) {
-      modalLiveBtn.href = data.liveUrl;
-      modalLiveBtn.style.display = 'inline-flex';
+      liveBtn.href = data.liveUrl;
+      liveBtn.style.display = 'inline-flex';
     } else {
-      modalLiveBtn.style.display = 'none';
+      liveBtn.style.display = 'none';
     }
   }
-  if (modalRepoBtn) {
-    modalRepoBtn.href = data.githubUrl;
-  }
+  const repoBtn = document.getElementById('modalRepoBtn');
+  if (repoBtn) repoBtn.href = data.githubUrl;
 
-  projectModal.classList.add('visible', 'open');
-  projectModal.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
-
-  if (projectModalCloseBtn) {
-    projectModalCloseBtn.focus();
-  }
+  projectModalApi.open(triggerEl);
 }
 
-function closeProjectModal() {
-  if (!projectModal) return;
-  projectModal.classList.remove('visible', 'open');
-  projectModal.setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = '';
-  if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
-    lastFocusedElement.focus();
-    lastFocusedElement = null;
-  }
-}
-
-if (projectModalCloseBtn) projectModalCloseBtn.addEventListener('click', closeProjectModal);
-if (projectModalBackdrop) projectModalBackdrop.addEventListener('click', closeProjectModal);
-
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && projectModal && projectModal.classList.contains('visible')) {
-    closeProjectModal();
-  }
-});
-
-document.querySelectorAll('.btn-open-modal, .project-preview-wrap').forEach((el) => {
+document.querySelectorAll('.btn-open-modal').forEach((el) => {
   el.addEventListener('click', (e) => {
     const pid = el.getAttribute('data-project-id');
     if (pid) {
@@ -478,51 +394,166 @@ document.querySelectorAll('.btn-open-modal, .project-preview-wrap').forEach((el)
   });
 });
 
-// ── 7. LIVE GITHUB API INTEGRATION ────────────────────────────
+document.querySelectorAll('[data-open-contact]').forEach((el) => {
+  el.addEventListener('click', (e) => {
+    e.preventDefault();
+    contactModalApi.open(el);
+  });
+});
+
+// ── 7. LIVE GITHUB API & REPOSITORY CAROUSEL ──────────────────
+const FALLBACK_REPOS = [
+  {
+    name: 'nova-cuts',
+    description: 'NOVA CUTS — Premium barbershop web platform and booking experience, deployed live on Render.',
+    language: 'HTML',
+    stargazers_count: 0,
+    html_url: 'https://github.com/shrihari12012007-web/nova-cuts'
+  },
+  {
+    name: 'Strategy-Tracker',
+    description: 'Strategy Tracker — Progressive web app with real-time SVG productivity visualization, live on Vercel.',
+    language: 'JavaScript',
+    stargazers_count: 0,
+    html_url: 'https://github.com/shrihari12012007-web/Strategy-Tracker'
+  },
+  {
+    name: 'srinidhi-eye-care',
+    description: 'Srinidhi Eye Care & Opticals portal in Gangavathi, Karnataka — live on GitHub Pages.',
+    language: 'JavaScript',
+    stargazers_count: 1,
+    html_url: 'https://github.com/shrihari12012007-web/srinidhi-eye-care'
+  },
+  {
+    name: 'Hand_Gesture_Camera.',
+    description: 'Touchless computer vision hand gesture controller and camera system using MediaPipe and OpenCV.',
+    language: 'HTML',
+    stargazers_count: 0,
+    html_url: 'https://github.com/shrihari12012007-web/Hand_Gesture_Camera.'
+  },
+  {
+    name: 'STUDY',
+    description: 'Panda Vault Elite — Interactive student hub and Computer Science resource portal on GitHub Pages.',
+    language: 'CSS',
+    stargazers_count: 0,
+    html_url: 'https://github.com/shrihari12012007-web/STUDY'
+  },
+  {
+    name: 'shreehari',
+    description: 'Official personal developer portfolio featuring an optional Three.js 3D BMW driving experience.',
+    language: 'JavaScript',
+    stargazers_count: 1,
+    html_url: 'https://github.com/shrihari12012007-web/shreehari'
+  }
+];
+
+const repoTrack   = document.getElementById('repoCarouselTrack');
+const repoDotsEl  = document.getElementById('repoCarouselDots');
+const repoPrevBtn = document.getElementById('repoPrevBtn');
+const repoNextBtn = document.getElementById('repoNextBtn');
+let carouselRepos = FALLBACK_REPOS.slice();
+let activeSlide   = 0;
+
+const LANG_CLASS = {
+  JavaScript: { seg: 'seg-js', dot: 'dot-js' },
+  HTML: { seg: 'seg-html', dot: 'dot-html' },
+  CSS: { seg: 'seg-css', dot: 'dot-css' },
+  TypeScript: { seg: 'seg-ts', dot: 'dot-ts' },
+  Python: { seg: 'seg-python', dot: 'dot-python' }
+};
+
+function renderCarousel(repos) {
+  carouselRepos = repos;
+  activeSlide = 0;
+  if (!repoTrack || !repoDotsEl) return;
+
+  repoTrack.innerHTML = repos.map((r, i) => {
+    const lang = r.language || 'Code';
+    const dotCls = (LANG_CLASS[lang] && LANG_CLASS[lang].dot) || 'dot-other';
+    const desc = r.description || 'Public engineering repository by Shree Hari S B.';
+    const stars = typeof r.stargazers_count === 'number' ? r.stargazers_count : 0;
+    const url = typeof r.html_url === 'string' && r.html_url.startsWith('https://')
+      ? r.html_url
+      : 'https://github.com/shrihari12012007-web';
+
+    return `
+      <article class="repo-slide${i === 0 ? ' active' : ''}" data-slide="${i}">
+        <p class="repo-slide-desc">&ldquo;${escapeHtml(desc)}&rdquo;</p>
+        <div class="repo-slide-meta">
+          <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="repo-slide-name">${escapeHtml(r.name)} &nearr;</a>
+          <div class="repo-slide-stats">
+            <span class="repo-lang-badge"><i class="lang-dot ${dotCls}"></i>${escapeHtml(lang)}</span>
+            <span>&#9733; ${stars}</span>
+            <span>Public Repository</span>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  repoDotsEl.innerHTML = repos.map((r, i) => (
+    `<button type="button" class="carousel-dot${i === 0 ? ' active' : ''}" data-dot="${i}" aria-label="Show ${escapeHtml(r.name)}"></button>`
+  )).join('');
+
+  repoDotsEl.querySelectorAll('.carousel-dot').forEach((dot) => {
+    dot.addEventListener('click', () => goToSlide(Number(dot.getAttribute('data-dot') || 0)));
+  });
+}
+
+function goToSlide(index) {
+  if (!repoTrack || carouselRepos.length === 0) return;
+  const total = carouselRepos.length;
+  const prevIdx = activeSlide;
+  activeSlide = ((index % total) + total) % total;
+
+  const slides = repoTrack.querySelectorAll('.repo-slide');
+  slides.forEach((s, i) => {
+    s.classList.remove('active', 'prev-exit');
+    if (i === activeSlide) s.classList.add('active');
+    else if (i === prevIdx) s.classList.add('prev-exit');
+  });
+
+  if (repoDotsEl) {
+    repoDotsEl.querySelectorAll('.carousel-dot').forEach((d, i) => {
+      d.classList.toggle('active', i === activeSlide);
+    });
+  }
+}
+
+if (repoPrevBtn) repoPrevBtn.addEventListener('click', () => goToSlide(activeSlide - 1));
+if (repoNextBtn) repoNextBtn.addEventListener('click', () => goToSlide(activeSlide + 1));
+
+// Render verified fallback immediately so the carousel is never blank
+renderCarousel(FALLBACK_REPOS);
+
 async function syncGitHubData() {
   const repoEl       = document.getElementById('ghRepoCount');
   const followersEl  = document.getElementById('ghFollowersCount');
-  const topLangsEl   = document.getElementById('ghTopLanguages');
   const langBarEl    = document.getElementById('ghLangBar');
   const langLegendEl = document.getElementById('ghLangLegend');
-  const reposGridEl  = document.getElementById('ghRecentRepos');
   const syncStatusEl = document.getElementById('ghSyncStatus');
-
-  const segClasses = {
-    JavaScript: { seg: 'seg-js', dot: 'dot-js' },
-    HTML: { seg: 'seg-html', dot: 'dot-html' },
-    CSS: { seg: 'seg-css', dot: 'dot-css' },
-    TypeScript: { seg: 'seg-ts', dot: 'dot-ts' },
-    Python: { seg: 'seg-python', dot: 'dot-python' }
-  };
 
   let profileOk = false;
   let reposOk   = false;
 
   try {
-    const profileRes = await fetch('https://api.github.com/users/shrihari12012007-web');
-    if (profileRes.ok) {
-      const profile = await profileRes.json();
-      if (repoEl && typeof profile.public_repos === 'number') {
-        repoEl.textContent = String(profile.public_repos);
-      }
-      if (followersEl && typeof profile.followers === 'number') {
-        followersEl.textContent = String(profile.followers);
-      }
+    const res = await fetch('https://api.github.com/users/shrihari12012007-web');
+    if (res.ok) {
+      const profile = await res.json();
+      if (repoEl && typeof profile.public_repos === 'number') repoEl.textContent = String(profile.public_repos);
+      if (followersEl && typeof profile.followers === 'number') followersEl.textContent = String(profile.followers);
       profileOk = true;
     }
-  } catch (err) {
-    // Keep cached values
-  }
+  } catch (e) {}
 
   try {
-    const reposRes = await fetch('https://api.github.com/users/shrihari12012007-web/repos?sort=updated&per_page=100');
-    if (reposRes.ok) {
-      const allRepos = await reposRes.json();
+    const res = await fetch('https://api.github.com/users/shrihari12012007-web/repos?sort=updated&per_page=100');
+    if (res.ok) {
+      const allRepos = await res.json();
       if (Array.isArray(allRepos) && allRepos.length > 0) {
         reposOk = true;
 
-        // Real language distribution across public repos with detected languages
+        // Compute real language percentages across public repos
         const counts = {};
         let total = 0;
         allRepos.forEach((r) => {
@@ -531,86 +562,83 @@ async function syncGitHubData() {
             total += 1;
           }
         });
-
-        const sortedLangs = Object.entries(counts).sort((a, b) => b[1] - a[1]);
-        if (sortedLangs.length > 0 && total > 0) {
-          if (topLangsEl) {
-            topLangsEl.textContent = sortedLangs.slice(0, 3).map(([l]) => l).join(', ');
-          }
+        const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+        if (sorted.length > 0 && total > 0) {
           if (langBarEl) {
-            langBarEl.innerHTML = sortedLangs.slice(0, 5).map(([lang, count]) => {
-              const cls = (segClasses[lang] && segClasses[lang].seg) || 'seg-other';
-              const pct = ((count / total) * 100).toFixed(1);
-              return `<span class="lang-seg ${cls}" style="width:${pct}%" title="${escapeHtml(lang)}: ${count} repos (${pct}%)"></span>`;
+            langBarEl.innerHTML = sorted.slice(0, 5).map(([lang, c]) => {
+              const cls = (LANG_CLASS[lang] && LANG_CLASS[lang].seg) || 'seg-other';
+              const pct = ((c / total) * 100).toFixed(1);
+              return `<span class="lang-seg ${cls}" style="width:${pct}%" title="${escapeHtml(lang)}: ${c} repos"></span>`;
             }).join('');
           }
           if (langLegendEl) {
-            langLegendEl.innerHTML = sortedLangs.slice(0, 5).map(([lang, count]) => {
-              const cls = (segClasses[lang] && segClasses[lang].dot) || 'dot-other';
-              const pct = Math.round((count / total) * 100);
+            langLegendEl.innerHTML = sorted.slice(0, 5).map(([lang, c]) => {
+              const cls = (LANG_CLASS[lang] && LANG_CLASS[lang].dot) || 'dot-other';
+              const pct = Math.round((c / total) * 100);
               return `<span><i class="lang-dot ${cls}"></i>${escapeHtml(lang)} (${pct}%)</span>`;
             }).join('');
           }
         }
 
-        // Prioritize flagship project repos so visitors see real work first
-        const featuredOrder = [
-          'nova-cuts',
-          'Strategy-Tracker',
-          'srinidhi-eye-care',
-          'Hand_Gesture_Camera.',
-          'STUDY',
-          'shreehari'
-        ];
+        // Prioritize flagship project repositories
+        const order = ['nova-cuts', 'Strategy-Tracker', 'srinidhi-eye-care', 'Hand_Gesture_Camera.', 'STUDY', 'shreehari'];
         const byName = new Map(allRepos.map((r) => [r.name, r]));
-        const featured = featuredOrder
-          .map((name) => byName.get(name))
-          .filter(Boolean);
-        const remaining = allRepos.filter(
-          (r) => r.name !== 'shrihari12012007-web' && !featuredOrder.includes(r.name)
-        );
-        const showcase = featured.concat(remaining).slice(0, 6);
-
-        if (reposGridEl && showcase.length > 0) {
-          reposGridEl.innerHTML = showcase.map((r) => {
-            const lang = r.language || 'Code';
-            const dotCls = (segClasses[lang] && segClasses[lang].dot) || 'dot-other';
-            const desc = r.description || 'Public repository by Shree Hari S B.';
-            const stars = typeof r.stargazers_count === 'number' ? r.stargazers_count : 0;
-            const url = typeof r.html_url === 'string' && r.html_url.startsWith('https://')
-              ? r.html_url
-              : 'https://github.com/shrihari12012007-web';
-
-            return `
-              <article class="gh-repo-item">
-                <div class="gh-repo-top">
-                  <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="gh-repo-name">${escapeHtml(r.name)}</a>
-                  <span class="gh-repo-star">&#9733; ${stars}</span>
-                </div>
-                <p class="gh-repo-desc">${escapeHtml(desc)}</p>
-                <div class="gh-repo-meta">
-                  <span><i class="lang-dot ${dotCls}"></i>${escapeHtml(lang)}</span>
-                  <span>Public</span>
-                </div>
-              </article>
-            `;
-          }).join('');
-        }
+        const featured = order.map((n) => byName.get(n)).filter(Boolean);
+        const others = allRepos.filter((r) => r.name !== 'shrihari12012007-web' && !order.includes(r.name));
+        const showcase = featured.concat(others).slice(0, 6);
+        if (showcase.length > 0) renderCarousel(showcase);
       }
     }
-  } catch (err) {
-    // Keep cached repository cards
-  }
+  } catch (e) {}
 
   if (syncStatusEl) {
     syncStatusEl.textContent = (profileOk || reposOk)
       ? 'Synced live from GitHub API'
-      : 'Showing cached snapshot (GitHub API unavailable)';
+      : 'Cached snapshot';
   }
 }
 syncGitHubData();
 
-// ── 8. CONTACT FORM (VALIDATION + HONEYPOT + FORMSUBMIT) ──────
+// ── 8. FAQ ACCORDION ──────────────────────────────────────────
+document.querySelectorAll('.faq-trigger').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const expanded = btn.getAttribute('aria-expanded') === 'true';
+    const panelId = btn.getAttribute('aria-controls');
+    const panel = panelId ? document.getElementById(panelId) : null;
+
+    // Close other items for a calm single-open accordion
+    document.querySelectorAll('.faq-trigger').forEach((other) => {
+      if (other !== btn) {
+        other.setAttribute('aria-expanded', 'false');
+        const op = document.getElementById(other.getAttribute('aria-controls'));
+        if (op) op.hidden = true;
+      }
+    });
+
+    btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+    if (panel) panel.hidden = expanded;
+  });
+});
+
+// ── 9. FOOTER QUICK EMAIL PILL -> OPENS FULL CONTACT MODAL ───
+const quickEmailForm  = document.getElementById('quickEmailForm');
+const quickEmailInput = document.getElementById('quickEmailInput');
+
+if (quickEmailForm && quickEmailInput) {
+  quickEmailForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const entered = quickEmailInput.value.trim();
+    const modalEmail = document.getElementById('email');
+    if (modalEmail && entered) {
+      modalEmail.value = entered;
+    }
+    contactModalApi.open(quickEmailForm.querySelector('button'));
+    const focusTarget = document.getElementById(entered ? 'name' : 'email');
+    if (focusTarget) setTimeout(() => focusTarget.focus(), 60);
+  });
+}
+
+// ── 10. VALIDATED CONTACT FORM (FORMSUBMIT AJAX) ──────────────
 const contactForm = document.getElementById('contactForm');
 const formStatus  = document.getElementById('formStatus');
 const submitBtn   = document.getElementById('submitBtn');
@@ -634,9 +662,7 @@ if (contactForm) {
 
     const honey = document.getElementById('gotchaHoney');
     if (honey && honey.value.trim().length > 0) {
-      if (formStatus) {
-        formStatus.innerHTML = '<p class="status-error">Submission blocked by spam check.</p>';
-      }
+      if (formStatus) formStatus.innerHTML = '<p class="status-error">Submission blocked by spam check.</p>';
       return;
     }
 
@@ -653,72 +679,49 @@ if (contactForm) {
     const message = messageEl ? messageEl.value.trim() : '';
 
     let hasError = false;
-    const setFieldError = (inputEl, errId, msg) => {
-      const errEl = document.getElementById(errId);
-      if (errEl) errEl.textContent = msg;
-      if (inputEl) inputEl.classList.add('has-error');
+    const setErr = (el, id, msg) => {
+      const err = document.getElementById(id);
+      if (err) err.textContent = msg;
+      if (el) el.classList.add('has-error');
       hasError = true;
     };
 
-    if (name.length < 2) {
-      setFieldError(nameEl, 'nameError', 'Please enter your name (at least 2 characters).');
-    }
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
-      setFieldError(emailEl, 'emailError', 'Please enter a valid email address.');
-    }
-    if (subject.length < 3) {
-      setFieldError(subjectEl, 'subjectError', 'Please enter a short subject (at least 3 characters).');
-    }
-    if (message.length < 10) {
-      setFieldError(messageEl, 'messageError', 'Please write a message (at least 10 characters).');
-    }
+    if (name.length < 2) setErr(nameEl, 'nameError', 'Please enter your name (at least 2 characters).');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) setErr(emailEl, 'emailError', 'Please enter a valid email address.');
+    if (subject.length < 3) setErr(subjectEl, 'subjectError', 'Please enter a subject (at least 3 characters).');
+    if (message.length < 10) setErr(messageEl, 'messageError', 'Please write a message (at least 10 characters).');
 
     if (hasError) {
-      if (formStatus) {
-        formStatus.innerHTML = '<p class="status-error">Please fix the highlighted fields above.</p>';
-      }
+      if (formStatus) formStatus.innerHTML = '<p class="status-error">Please fix the highlighted fields above.</p>';
       return;
     }
 
     if (submitBtn) submitBtn.disabled = true;
     if (btnText) btnText.textContent = 'Sending...';
-    if (formStatus) {
-      formStatus.innerHTML = '<p class="status-sending">Sending your message to shrihari12012007@gmail.com...</p>';
-    }
+    if (formStatus) formStatus.innerHTML = '<p class="status-sending">Sending to shrihari12012007@gmail.com...</p>';
 
     const cleanSubject = `[Portfolio Inquiry] ${subject} from ${name}`;
-    const smsMessage   = encodeURIComponent(`Hi Shree Hari, this is ${name} (${email}, ${phone}): ${message}`);
-    const waMessage    = encodeURIComponent(`Hi Shree Hari,\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nSubject: ${subject}\n\n${message}`);
-    const mailtoHref   = `mailto:shrihari12012007@gmail.com?subject=${encodeURIComponent(cleanSubject)}&body=${encodeURIComponent(message)}`;
+    const smsMsg = encodeURIComponent(`Hi Shree Hari, this is ${name} (${email}, ${phone}): ${message}`);
+    const waMsg  = encodeURIComponent(`Hi Shree Hari,\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nSubject: ${subject}\n\n${message}`);
+    const mailto = `mailto:shrihari12012007@gmail.com?subject=${encodeURIComponent(cleanSubject)}&body=${encodeURIComponent(message)}`;
 
-    const renderChannels = (includeMailto) => `
+    const channels = (withMail) => `
       <div class="dispatch-actions">
-        <a href="https://wa.me/918105403378?text=${waMessage}" target="_blank" rel="noopener noreferrer" class="ping-btn">WhatsApp</a>
-        <a href="sms:+918105403378?body=${smsMessage}" class="ping-btn">SMS</a>
-        ${includeMailto ? `<a href="${mailtoHref}" class="ping-btn">Open Email App</a>` : ''}
+        <a href="https://wa.me/918105403378?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="ping-btn">WhatsApp</a>
+        <a href="sms:+918105403378?body=${smsMsg}" class="ping-btn">SMS</a>
+        ${withMail ? `<a href="${mailto}" class="ping-btn">Open Email App</a>` : ''}
       </div>
     `;
 
     try {
       const response = await fetch('https://formsubmit.co/ajax/shrihari12012007@gmail.com', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          name,
-          email,
-          phone,
-          subject: cleanSubject,
-          message,
-          _subject: cleanSubject,
-          _template: 'table',
-          _captcha: 'false'
+          name, email, phone, subject: cleanSubject, message,
+          _subject: cleanSubject, _template: 'table', _captcha: 'false'
         })
       });
-
       const result = await response.json().catch(() => ({}));
 
       if (result.success === 'true' || result.success === true) {
@@ -726,8 +729,8 @@ if (contactForm) {
           formStatus.innerHTML = `
             <div class="dispatch-box success">
               <p class="dispatch-title">Message sent</p>
-              <p class="dispatch-desc">Your message was accepted for delivery to <code>shrihari12012007@gmail.com</code>. For a faster reply, you can also reach out directly:</p>
-              ${renderChannels(false)}
+              <p class="dispatch-desc">Accepted for delivery to <code>shrihari12012007@gmail.com</code>.</p>
+              ${channels(false)}
             </div>
           `;
         }
@@ -738,22 +741,22 @@ if (contactForm) {
           formStatus.innerHTML = `
             <div class="dispatch-box info">
               <p class="dispatch-title">Form awaiting activation</p>
-              <p class="dispatch-desc">FormSubmit sent a one-time activation link to <code>shrihari12012007@gmail.com</code>. Please send your note directly using one of the options below so it is not missed:</p>
-              ${renderChannels(true)}
+              <p class="dispatch-desc">FormSubmit sent a one-time activation link to <code>shrihari12012007@gmail.com</code>. Please send directly below:</p>
+              ${channels(true)}
             </div>
           `;
         }
         if (btnText) btnText.textContent = 'Send Message';
       } else {
-        throw new Error(result.message || 'Delivery confirmation failed');
+        throw new Error(result.message || 'Delivery failed');
       }
     } catch (err) {
       if (formStatus) {
         formStatus.innerHTML = `
           <div class="dispatch-box error">
             <p class="dispatch-title">Message could not be sent</p>
-            <p class="dispatch-desc">The form service could not complete delivery right now. Please send your drafted message directly via:</p>
-            ${renderChannels(true)}
+            <p class="dispatch-desc">The form service did not complete delivery. Please reach out directly:</p>
+            ${channels(true)}
           </div>
         `;
       }
@@ -764,34 +767,28 @@ if (contactForm) {
   });
 }
 
-// ── 9. BACK TO TOP WITH SCROLL PROGRESS ───────────────────────
+// ── 11. BACK TO TOP WITH SCROLL PROGRESS ──────────────────────
 const backToTopBtn   = document.getElementById('backToTop');
 const progressCircle = document.getElementById('progressCircle');
-const CIRCLE_LENGTH  = 2 * Math.PI * 19; // ~119.38
+const CIRCLE_LEN     = 2 * Math.PI * 19;
 
 function updateBackToTop() {
   if (!backToTopBtn || !progressCircle) return;
-  const currentY    = window.scrollY;
-  const docHeight   = document.documentElement.scrollHeight - window.innerHeight;
-  const scrollRatio = docHeight > 0 ? Math.min(1, Math.max(0, currentY / docHeight)) : 0;
-
-  backToTopBtn.classList.toggle('show', currentY > 320);
-  progressCircle.style.strokeDashoffset = String(CIRCLE_LENGTH - scrollRatio * CIRCLE_LENGTH);
+  const y = window.scrollY;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const ratio = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+  backToTopBtn.classList.toggle('show', y > 360);
+  progressCircle.style.strokeDashoffset = String(CIRCLE_LEN - ratio * CIRCLE_LEN);
 }
-
 window.addEventListener('scroll', updateBackToTop, { passive: true });
 updateBackToTop();
-
 if (backToTopBtn) {
-  backToTopBtn.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
+  backToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 }
 
-// ── 10. FALLBACK MODAL CLOSE (IDEMPOTENT) ─────────────────────
+// ── 12. WEBGL FALLBACK MODAL CLOSE ────────────────────────────
 const fallbackModal    = document.getElementById('webglFallbackModal');
 const closeFallbackBtn = document.getElementById('closeFallbackBtn');
-
 if (closeFallbackBtn && fallbackModal) {
   closeFallbackBtn.addEventListener('click', () => {
     fallbackModal.classList.remove('visible', 'open');
