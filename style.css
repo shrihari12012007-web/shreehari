@@ -845,7 +845,8 @@ code {
   z-index: 2;
   width: 100%;
   overflow: hidden;
-  margin-bottom: 104px;
+  padding: 14px 0 28px;
+  margin-bottom: 76px;
   -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, #000 10%, #000 90%, rgba(0, 0, 0, 0) 100%);
   mask-image: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, #000 10%, #000 90%, rgba(0, 0, 0, 0) 100%);
 }
@@ -861,12 +862,20 @@ code {
   animation-play-state: paused;
 }
 
+.hero-marquee-wrap:hover .mq-card:not(:hover) {
+  opacity: 0.72;
+}
+
 @keyframes scrollLeft {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
 
 .mq-card {
+  --card-accent: rgba(168, 156, 248, 0.52);
+  --card-glow: rgba(81, 56, 242, 0.34);
+  --card-chip-bg: rgba(168, 156, 248, 0.14);
+  --card-chip-border: rgba(168, 156, 248, 0.28);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -875,17 +884,87 @@ code {
   height: 312px;
   border-radius: 22px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: linear-gradient(180deg, rgba(16, 14, 38, 0.92) 0%, rgba(10, 9, 26, 0.98) 100%);
-  box-shadow: 0 16px 36px -12px rgba(2, 2, 26, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: linear-gradient(180deg, rgba(16, 14, 38, 0.88) 0%, rgba(9, 8, 24, 0.98) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 16px 36px -14px rgba(2, 2, 26, 0.78);
   text-align: left;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+  transition:
+    transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.28s ease,
+    box-shadow 0.32s ease,
+    opacity 0.28s ease;
+}
+
+/* Signature accent hue per project */
+.mq-card[data-project-id="nova-cuts"] {
+  --card-accent: rgba(212, 175, 55, 0.62);
+  --card-glow: rgba(212, 175, 55, 0.26);
+  --card-chip-bg: rgba(212, 175, 55, 0.14);
+  --card-chip-border: rgba(212, 175, 55, 0.34);
+}
+.mq-card[data-project-id="panda-ai"] {
+  --card-accent: rgba(0, 224, 255, 0.56);
+  --card-glow: rgba(0, 210, 255, 0.24);
+  --card-chip-bg: rgba(0, 224, 255, 0.12);
+  --card-chip-border: rgba(0, 224, 255, 0.3);
+}
+.mq-card[data-project-id="hand-gesture"] {
+  --card-accent: rgba(16, 185, 129, 0.58);
+  --card-glow: rgba(16, 185, 129, 0.24);
+  --card-chip-bg: rgba(16, 185, 129, 0.12);
+  --card-chip-border: rgba(16, 185, 129, 0.32);
+}
+.mq-card[data-project-id="srinidhi-eye-care"] {
+  --card-accent: rgba(56, 189, 248, 0.58);
+  --card-glow: rgba(56, 189, 248, 0.26);
+  --card-chip-bg: rgba(56, 189, 248, 0.13);
+  --card-chip-border: rgba(56, 189, 248, 0.32);
+}
+.mq-card[data-project-id="strategy-tracker"] {
+  --card-accent: rgba(129, 140, 248, 0.62);
+  --card-glow: rgba(99, 102, 241, 0.3);
+  --card-chip-bg: rgba(129, 140, 248, 0.14);
+  --card-chip-border: rgba(129, 140, 248, 0.34);
+}
+.mq-card[data-project-id="study-hub"] {
+  --card-accent: rgba(59, 130, 246, 0.58);
+  --card-glow: rgba(59, 130, 246, 0.28);
+  --card-chip-bg: rgba(59, 130, 246, 0.14);
+  --card-chip-border: rgba(59, 130, 246, 0.32);
+}
+
+/* Apple-style diagonal Fresnel glass highlight rim */
+.mq-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.05) 36%, transparent 65%, var(--card-accent) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0.72;
+  pointer-events: none;
+  z-index: 4;
+  transition: opacity 0.28s ease;
 }
 
 .mq-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(168, 156, 248, 0.65);
-  box-shadow: 0 22px 44px -12px rgba(81, 56, 242, 0.32);
+  transform: translateY(-9px) scale(1.015);
+  border-color: var(--card-accent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 24px 48px -14px var(--card-glow),
+    0 12px 26px -12px rgba(2, 2, 26, 0.85);
+}
+
+.mq-card:hover::before {
+  opacity: 1;
 }
 
 .mq-card img {
@@ -896,17 +975,54 @@ code {
   flex-shrink: 0;
   background: #070b14;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mq-card:hover img {
+  transform: scale(1.045);
 }
 
 .mq-overlay {
   position: relative;
+  z-index: 2;
   flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 7px;
-  padding: 12px 18px 14px;
-  background: transparent;
+  padding: 12px 60px 14px 18px;
+  background: linear-gradient(180deg, rgba(16, 14, 36, 0.96) 0%, rgba(10, 8, 26, 0.99) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Circular open-case-study arrow cue inside card footer */
+.mq-overlay::after {
+  content: '\2197';
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.mq-card:hover .mq-overlay::after {
+  transform: translateY(-50%) translate(2px, -2px);
+  color: #ffffff;
+  background: var(--card-chip-bg);
+  border-color: var(--card-accent);
+  box-shadow: 0 0 16px var(--card-glow);
 }
 
 .mq-title {
@@ -926,14 +1042,39 @@ code {
 }
 
 .mq-tags span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-size: 11px;
   font-weight: 500;
-  color: rgba(232, 230, 255, 0.9);
+  color: rgba(235, 234, 255, 0.92);
   padding: 3px 10px;
   border-radius: 100px;
-  background: rgba(168, 156, 248, 0.14);
-  border: 1px solid rgba(168, 156, 248, 0.22);
+  background: var(--card-chip-bg);
+  border: 1px solid var(--card-chip-border);
   white-space: nowrap;
+}
+
+/* Live indicator dot for the 4 deployed live web apps */
+.mq-card[data-project-id="nova-cuts"] .mq-tags span:last-child,
+.mq-card[data-project-id="srinidhi-eye-care"] .mq-tags span:last-child,
+.mq-card[data-project-id="strategy-tracker"] .mq-tags span:last-child,
+.mq-card[data-project-id="study-hub"] .mq-tags span:last-child {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.36);
+  color: #6ee7b7;
+}
+
+.mq-card[data-project-id="nova-cuts"] .mq-tags span:last-child::before,
+.mq-card[data-project-id="srinidhi-eye-care"] .mq-tags span:last-child::before,
+.mq-card[data-project-id="strategy-tracker"] .mq-tags span:last-child::before,
+.mq-card[data-project-id="study-hub"] .mq-tags span:last-child::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 6px rgba(52, 211, 153, 0.85);
 }
 
 /* Tech Strip ("Join 100+ companies" rhythm, honest tech names) */
@@ -2510,8 +2651,14 @@ body.drive-mode-active .back-to-top { display: none !important; }
     height: 176px;
   }
   .mq-overlay {
-    padding: 10px 14px 12px;
+    padding: 10px 48px 12px 14px;
     gap: 6px;
+  }
+  .mq-overlay::after {
+    right: 12px;
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
   }
   .mq-title {
     font-size: 14px;
