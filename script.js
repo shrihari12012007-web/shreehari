@@ -22,18 +22,19 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
-// ── 0. INTERACTIVE BLANK WHITE ZIPPER INTRO (Left -> Right) ────
-(function initZipperIntro() {
-  const intro = document.getElementById('zipperIntro');
-  const topFlap = document.getElementById('zipTopFlap');
-  const bottomFlap = document.getElementById('zipBottomFlap');
-  const tapeBand = document.getElementById('zipTapeBand');
-  const teeth = document.getElementById('zipTeeth');
-  const edgeTop = document.getElementById('zipEdgeTop');
-  const edgeBottom = document.getElementById('zipEdgeBottom');
-  const slider = document.getElementById('zipperSlider');
-  const skipBtn = document.getElementById('zipSkipBtn');
-  if (!intro || !topFlap || !bottomFlap || !slider) return;
+// ── 0. 5-SECOND EDITORIAL MOSAIC INTRO (Vadim-inspired -> Hero) ────
+(function initVadimIntro() {
+  const intro = document.getElementById('vadimIntro');
+  const canvas = document.getElementById('vadimCanvas');
+  const preloader = document.getElementById('vadimPreloader');
+  const stage = document.getElementById('vadimStage');
+  const sigSvg = document.getElementById('vadimSigSvg');
+  const sigPath = document.getElementById('vadimSigPath');
+  const sigTip = document.getElementById('vadimSigTip');
+  const skipBtn = document.getElementById('vadimSkipBtn');
+  const progFill = document.getElementById('vadimProgressFill');
+  const clockEl = document.getElementById('vadimClockText');
+  if (!intro || !canvas) return;
 
   const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduceMotion) {
@@ -41,150 +42,214 @@ function escapeHtml(str) {
     return;
   }
 
-  document.body.classList.add('zip-locked');
-  let progress = 0;
-  let dragging = false;
-  let startClientX = 0;
-  let startProgress = 0;
-  let movedEnough = false;
-  let completed = false;
-  let animRaf = null;
+  document.body.classList.add('vadim-locked');
 
-  function render(p) {
-    progress = Math.max(0, Math.min(1, p));
-    const vw = window.innerWidth || 1440;
-    const vh = window.innerHeight || 900;
-    const minX = 22;
-    const maxX = Math.max(minX + 100, vw - 84);
-    const curX = minX + progress * (maxX - minX);
-    const pct = (curX / vw) * 100;
-    const openLeftY = Math.max(0, 100 - progress * 165);
-
-    slider.style.transform = `translate3d(${(curX - minX).toFixed(1)}px, -50%, 0)`;
-    slider.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
-    if (tapeBand) tapeBand.style.left = `${(curX + 24).toFixed(1)}px`;
-    if (teeth) teeth.style.left = `${(curX + 24).toFixed(1)}px`;
-
-    topFlap.style.clipPath = `polygon(0 0, 100% 0, 100% 100%, ${pct.toFixed(2)}% 100%, 0 ${openLeftY.toFixed(2)}%)`;
-    bottomFlap.style.clipPath = `polygon(0 ${(100 - openLeftY).toFixed(2)}%, ${pct.toFixed(2)}% 0%, 100% 0%, 100% 100%, 0 100%)`;
-
-    // Position metallic teeth along the parted V-edges on the left of the slider
-    if (edgeTop && edgeBottom) {
-      if (progress > 0.015) {
-        const dropPx = ((100 - openLeftY) / 100) * (vh * 0.5);
-        const edgeLen = Math.hypot(curX, dropPx);
-        const angleDeg = (Math.atan2(dropPx, curX) * 180) / Math.PI;
-        const leftShift = 0;
-        edgeTop.style.opacity = '1';
-        edgeTop.style.top = `${(vh * 0.5 - dropPx - 7).toFixed(1)}px`;
-        edgeTop.style.width = `${edgeLen.toFixed(1)}px`;
-        edgeTop.style.transform = `rotate(${angleDeg.toFixed(2)}deg)`;
-
-        edgeBottom.style.opacity = '1';
-        edgeBottom.style.top = `${(vh * 0.5 + dropPx - 7).toFixed(1)}px`;
-        edgeBottom.style.width = `${edgeLen.toFixed(1)}px`;
-        edgeBottom.style.transform = `rotate(-${angleDeg.toFixed(2)}deg)`;
-      } else {
-        edgeTop.style.opacity = '0';
-        edgeBottom.style.opacity = '0';
-      }
-    }
-
-    const copy = topFlap.querySelector('.zip-intro-copy');
-    if (copy) copy.style.opacity = String(Math.max(0, 1 - progress * 2.4));
+  if (clockEl) {
+    try {
+      const timeStr = new Date().toLocaleTimeString('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      });
+      clockEl.textContent = `Davangere, India (${timeStr})`;
+    } catch (_) {}
   }
 
-  function finishOpen() {
-    if (completed) return;
-    completed = true;
-    intro.classList.add('done');
-    document.body.classList.remove('zip-locked');
+  const ctx = canvas.getContext('2d');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let vw = window.innerWidth || 1440;
+  let vh = window.innerHeight || 900;
+
+  function resize() {
+    vw = window.innerWidth || 1440;
+    vh = window.innerHeight || 900;
+    canvas.width = Math.round(vw * dpr);
+    canvas.height = Math.round(vh * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+
+  const PALETTE = ['#e2e8f0', '#60a5fa', '#818cf8', '#34d399', '#f59e0b', '#fb7185', '#ffffff'];
+  const tiles = [];
+  const stars = Array.from({ length: 85 }, () => ({
+    x: Math.random(),
+    y: Math.random(),
+    r: 0.7 + Math.random() * 1.2,
+    a: 0.15 + Math.random() * 0.45
+  }));
+
+  function buildTilesFromImage(img) {
+    const cols = vw < 700 ? 46 : 62;
+    const rows = Math.round(cols * 1.24);
+    const off = document.createElement('canvas');
+    off.width = cols;
+    off.height = rows;
+    const octx = off.getContext('2d');
+    octx.drawImage(img, 0, 0, cols, rows);
+    let data;
+    try {
+      data = octx.getImageData(0, 0, cols, rows).data;
+    } catch (_) {
+      buildFallbackPortrait();
+      return;
+    }
+
+    const portraitH = Math.min(vh * 0.56, 520);
+    const portraitW = portraitH * (cols / rows);
+    const startX = (vw - portraitW) * 0.5;
+    const startY = Math.max(64, vh * 0.11);
+    const stepX = portraitW / cols;
+    const stepY = portraitH / rows;
+
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < cols; x++) {
+        const idx = (y * cols + x) * 4;
+        const r = data[idx];
+        const g = data[idx + 1];
+        const b = data[idx + 2];
+        const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+
+        // Head-and-shoulders ellipse mask + skip deep studio backdrop
+        const nx = (x / cols - 0.5) * 2;
+        const ny = (y / rows - 0.48) * 2;
+        const inHead = nx * nx * 1.42 + (ny + 0.14) * (ny + 0.14) * 0.96 < 0.72;
+        const inShoulders = y > rows * 0.64 && Math.abs(nx) < 0.88;
+        if (!inHead && !inShoulders) continue;
+        if (lum < 0.14 && Math.random() > 0.18) continue;
+
+        const tx = startX + x * stepX;
+        const ty = startY + y * stepY;
+        const isLitRight = nx > -0.05;
+        const seed = (x * 17 + y * 31) % PALETTE.length;
+        const color = isLitRight && lum > 0.24
+          ? PALETTE[seed]
+          : `rgba(175, 182, 205, ${(0.14 + lum * 0.36).toFixed(2)})`;
+
+        tiles.push({
+          tx,
+          ty,
+          sx: vw * 0.5 + (Math.random() - 0.5) * vw * 1.35,
+          sy: vh * 0.46 + (Math.random() - 0.5) * vh * 1.2,
+          size: Math.max(2.2, stepX * (isLitRight ? 0.74 : 0.48)),
+          color,
+          delay: Math.random() * 0.22
+        });
+      }
+    }
+    if (tiles.length < 150) buildFallbackPortrait();
+  }
+
+  function buildFallbackPortrait() {
+    const cx = vw * 0.5;
+    const cy = vh * 0.42;
+    for (let i = 0; i < 650; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const rad = Math.sqrt(Math.random()) * Math.min(vw, vh) * 0.26;
+      const tx = cx + Math.cos(a) * rad * 0.78;
+      const ty = cy + Math.sin(a) * rad;
+      const isRight = tx >= cx;
+      tiles.push({
+        tx,
+        ty,
+        sx: cx + (Math.random() - 0.5) * vw * 1.3,
+        sy: cy + (Math.random() - 0.5) * vh * 1.2,
+        size: isRight ? 6 : 4,
+        color: isRight ? PALETTE[i % PALETTE.length] : 'rgba(170, 178, 196, 0.35)',
+        delay: Math.random() * 0.22
+      });
+    }
+  }
+
+  const portraitImg = new Image();
+  portraitImg.onload = () => buildTilesFromImage(portraitImg);
+  portraitImg.onerror = buildFallbackPortrait;
+  portraitImg.src = 'photo.jpg';
+
+  const sigLen = sigPath ? sigPath.getTotalLength() : 0;
+  if (sigPath && sigLen) {
+    sigPath.style.strokeDasharray = String(sigLen);
+    sigPath.style.strokeDashoffset = String(sigLen);
+  }
+
+  const TOTAL_MS = 5000;
+  const tStart = performance.now();
+  let exited = false;
+  let rafId = null;
+
+  function exitIntro() {
+    if (exited) return;
+    exited = true;
+    if (rafId) cancelAnimationFrame(rafId);
+    intro.classList.add('exiting');
+    document.body.classList.remove('vadim-locked');
     setTimeout(() => {
       intro.style.display = 'none';
-    }, 440);
+    }, 660);
   }
 
-  function animateTo(target, duration = 420, onDone) {
-    if (animRaf) cancelAnimationFrame(animRaf);
-    const from = progress;
-    const t0 = performance.now();
-    function step(now) {
-      const k = Math.min(1, (now - t0) / duration);
-      const eased = 1 - Math.pow(1 - k, 3);
-      render(from + (target - from) * eased);
-      if (k < 1) {
-        animRaf = requestAnimationFrame(step);
-      } else {
-        animRaf = null;
-        if (onDone) onDone();
+  function frame(now) {
+    if (exited) return;
+    const elapsed = now - tStart;
+    const globalP = Math.min(1, elapsed / TOTAL_MS);
+
+    if (progFill) progFill.style.width = `${(globalP * 100).toFixed(1)}%`;
+
+    if (elapsed > 1050) {
+      if (preloader) preloader.classList.add('ghost');
+      if (stage) stage.classList.add('visible');
+    }
+
+    // Draw background dust & mosaic tiles (starts converging at 1.05s, locks in by 3.7s)
+    ctx.clearRect(0, 0, vw, vh);
+    if (elapsed > 950) {
+      const fadeBg = Math.min(1, (elapsed - 950) / 500);
+      stars.forEach((s) => {
+        ctx.fillStyle = `rgba(226, 232, 240, ${(s.a * fadeBg).toFixed(2)})`;
+        ctx.fillRect(s.x * vw, s.y * vh, s.r, s.r);
+      });
+
+      const mosaicElapsed = Math.max(0, elapsed - 1050) / 2600;
+      for (let i = 0; i < tiles.length; i++) {
+        const t = tiles[i];
+        const localP = Math.max(0, Math.min(1, (mosaicElapsed - t.delay) / (1 - t.delay)));
+        const eased = 1 - Math.pow(1 - localP, 3);
+        const x = t.sx + (t.tx - t.sx) * eased;
+        const y = t.sy + (t.ty - t.sy) * eased;
+        ctx.globalAlpha = fadeBg;
+        ctx.fillStyle = t.color;
+        ctx.fillRect(x, y, t.size, t.size);
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    // Signature stroke (1.35s -> 3.95s)
+    if (sigSvg && sigPath && sigLen && elapsed > 1350) {
+      sigSvg.classList.add('active');
+      const sigP = Math.min(1, (elapsed - 1350) / 2600);
+      const drawAt = sigLen * sigP;
+      sigPath.style.strokeDashoffset = String((sigLen - drawAt).toFixed(1));
+      if (sigTip) {
+        const pt = sigPath.getPointAtLength(drawAt);
+        sigTip.setAttribute('cx', pt.x.toFixed(1));
+        sigTip.setAttribute('cy', pt.y.toFixed(1));
+        sigTip.style.opacity = sigP > 0.96 ? String((1 - sigP) * 25) : '1';
       }
     }
-    animRaf = requestAnimationFrame(step);
+
+    if (elapsed >= TOTAL_MS) {
+      exitIntro();
+      return;
+    }
+    rafId = requestAnimationFrame(frame);
   }
 
-  slider.addEventListener('pointerdown', (e) => {
-    if (completed) return;
-    if (animRaf) { cancelAnimationFrame(animRaf); animRaf = null; }
-    dragging = true;
-    movedEnough = false;
-    startClientX = e.clientX;
-    startProgress = progress;
-    intro.classList.add('dragging');
-    if (slider.setPointerCapture) slider.setPointerCapture(e.pointerId);
-  });
-
-  window.addEventListener('pointermove', (e) => {
-    if (!dragging || completed) return;
-    const dx = e.clientX - startClientX;
-    if (Math.abs(dx) > 6) movedEnough = true;
-    const vw = window.innerWidth || 1440;
-    const span = Math.max(200, vw - 86);
-    const next = startProgress + dx / span;
-    render(next);
-    if (next >= 0.72) {
-      dragging = false;
-      intro.classList.remove('dragging');
-      animateTo(1, 280, finishOpen);
-    }
-  });
-
-  function endDrag() {
-    if (!dragging || completed) return;
-    dragging = false;
-    intro.classList.remove('dragging');
-    if (!movedEnough) {
-      // Single click on zipper unzips cleanly from left to right
-      animateTo(1, 680, finishOpen);
-    } else if (progress >= 0.42) {
-      animateTo(1, 340, finishOpen);
-    } else {
-      animateTo(0, 320);
-    }
-  }
-
-  window.addEventListener('pointerup', endDrag);
-  window.addEventListener('pointercancel', endDrag);
-
-  slider.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      render(progress + 0.15);
-      if (progress >= 0.72) animateTo(1, 260, finishOpen);
-    } else if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      animateTo(1, 620, finishOpen);
-    }
-  });
-
-  if (skipBtn) {
-    skipBtn.addEventListener('click', () => animateTo(1, 520, finishOpen));
-  }
-
+  rafId = requestAnimationFrame(frame);
+  window.addEventListener('resize', resize, { passive: true });
+  if (skipBtn) skipBtn.addEventListener('click', exitIntro);
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !completed) animateTo(1, 420, finishOpen);
+    if ((e.key === 'Escape' || e.key === 'Enter') && !exited) exitIntro();
   });
-
-  render(0);
 })();
 
 // ── 1. NAVBAR SCROLL & ACTIVE SECTION SPY ─────────────────────
