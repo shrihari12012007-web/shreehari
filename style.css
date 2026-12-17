@@ -152,6 +152,8 @@ body.vadim-locked {
   width: 100%;
   height: 100%;
   display: block;
+  z-index: 2;
+  pointer-events: none;
 }
 
 .vadim-preloader {
@@ -161,7 +163,7 @@ body.vadim-locked {
   align-items: center;
   justify-content: center;
   pointer-events: none;
-  z-index: 2;
+  z-index: 1;
   transition: opacity 0.7s ease, transform 0.7s ease;
 }
 
@@ -194,7 +196,7 @@ body.vadim-locked {
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 3;
+  z-index: 1;
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.5s ease;

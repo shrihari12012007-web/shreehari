@@ -69,7 +69,6 @@ function escapeHtml(str) {
   }
   resize();
 
-  const PALETTE = ['#e2e8f0', '#60a5fa', '#818cf8', '#34d399', '#f59e0b', '#fb7185', '#ffffff'];
   const tiles = [];
   const stars = Array.from({ length: 95 }, () => ({
     x: Math.random(),
@@ -80,7 +79,7 @@ function escapeHtml(str) {
 
   function buildTilesFromImage(img) {
     const natRatio = (img.naturalWidth && img.naturalHeight) ? (img.naturalWidth / img.naturalHeight) : 0.75;
-    const cols = vw < 700 ? 54 : 74;
+    const cols = vw < 700 ? 58 : 78;
     const rows = Math.round(cols / natRatio);
     const off = document.createElement('canvas');
     off.width = cols;
@@ -95,10 +94,10 @@ function escapeHtml(str) {
       return;
     }
 
-    const portraitH = Math.min(vh * 0.68, 600);
+    const portraitH = Math.min(vh * 0.7, 620);
     const portraitW = portraitH * natRatio;
     const startX = (vw - portraitW) * 0.5;
-    const startY = Math.max(46, vh * 0.06);
+    const startY = Math.max(44, vh * 0.055);
     const stepX = portraitW / cols;
     const stepY = portraitH / rows;
 
@@ -110,39 +109,24 @@ function escapeHtml(str) {
         const b = data[idx + 2];
         const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
 
-        // Smooth natural silhouette (radial vignette + rounded shoulders, no boxy edge)
+        // Smooth natural oval vignette (no hard box edges)
         const nx = (x / cols - 0.5) * 2;
         const ny = (y / rows - 0.5) * 2;
-        const ovalDist = nx * nx * 1.15 + ny * ny * 0.88;
-        const edgeFade = Math.max(0, 1 - Math.max(0, ovalDist - 0.45) / 0.55);
-        if (edgeFade <= 0.05) continue;
-        if (lum < 0.09 && Math.random() > 0.14) continue;
-        if (edgeFade < 0.5 && Math.random() > edgeFade * 1.4) continue;
+        const ovalDist = nx * nx * 1.12 + ny * ny * 0.88;
+        const edgeFade = Math.max(0, 1 - Math.max(0, ovalDist - 0.44) / 0.56);
+        if (edgeFade <= 0.06) continue;
+        if (lum < 0.08 && Math.random() > 0.12) continue;
+        if (edgeFade < 0.48 && Math.random() > edgeFade * 1.45) continue;
 
         const tx = startX + x * stepX;
         const ty = startY + y * stepY;
 
-        // Organic chiaroscuro side-lighting (no hard straight line down the middle!)
-        const noise = Math.sin(x * 0.9 + y * 0.7) * 0.12;
-        const lightScore = nx * 0.58 + lum * 0.52 + noise;
-        const isLit = lightScore > 0.16 && lum > 0.16;
-
-        let color;
-        if (isLit) {
-          // Mix real photo.jpg RGB tones with vibrant accent mosaic highlights
-          if ((x * 13 + y * 7) % 3 === 0) {
-            color = PALETTE[(x * 17 + y * 31) % PALETTE.length];
-          } else {
-            const boost = 1.18;
-            const cr = Math.min(255, Math.round(r * boost + 18));
-            const cg = Math.min(255, Math.round(g * boost + 18));
-            const cb = Math.min(255, Math.round(b * boost + 26));
-            color = `rgba(${cr},${cg},${cb},${(0.75 + lum * 0.25).toFixed(2)})`;
-          }
-        } else {
-          const alpha = Math.min(0.5, (0.08 + lum * 0.38) * edgeFade);
-          color = `rgba(170, 178, 200, ${alpha.toFixed(2)})`;
-        }
+        // Chiaroscuro B&W halftone dot shading: crisp white dots on lit highlights, muted grey on shadow side
+        const shade = Math.max(0, Math.min(1, lum * 0.88 + nx * 0.24));
+        const gray = Math.round(95 + shade * 160);
+        const alpha = Math.min(0.98, (0.14 + shade * 0.84) * edgeFade);
+        const color = `rgba(${gray},${gray},${gray},${alpha.toFixed(2)})`;
+        const radius = Math.max(0.85, stepX * (0.16 + shade * 0.34));
 
         const cx = vw * 0.5;
         const cy = vh * 0.42;
@@ -153,7 +137,7 @@ function escapeHtml(str) {
           sy: cy + (Math.random() - 0.5) * vh * 1.25,
           fx: cx + (tx - cx) * (2.6 + Math.random() * 1.8),
           fy: cy + (ty - cy) * (2.6 + Math.random() * 1.8),
-          size: Math.max(2, stepX * (isLit ? 0.72 : 0.46)),
+          size: radius,
           color,
           delay: Math.random() * 0.2
         });
@@ -178,8 +162,8 @@ function escapeHtml(str) {
         sy: cy + (Math.random() - 0.5) * vh * 1.2,
         fx: cx + (tx - cx) * 3.2,
         fy: cy + (ty - cy) * 3.2,
-        size: isRight ? 4.5 : 3,
-        color: isRight ? PALETTE[i % PALETTE.length] : 'rgba(170, 178, 196, 0.3)',
+        size: isRight ? 2.4 : 1.3,
+        color: isRight ? 'rgba(245, 245, 248, 0.85)' : 'rgba(150, 155, 165, 0.28)',
         delay: Math.random() * 0.2
       });
     }
@@ -272,6 +256,19 @@ function escapeHtml(str) {
         ctx.fillRect(s.x * vw, s.y * vh, s.r, s.r);
       });
 
+      // Soft dark portrait silhouette backing so the signature line passes cleanly behind the face/shoulders
+      const backGrad = ctx.createRadialGradient(
+        vw * 0.5, vh * 0.42, Math.min(vw, vh) * 0.08,
+        vw * 0.5, vh * 0.42, Math.min(vw, vh) * 0.28
+      );
+      backGrad.addColorStop(0, `rgba(7, 7, 9, ${(0.96 * fadeBg).toFixed(2)})`);
+      backGrad.addColorStop(0.68, `rgba(7, 7, 9, ${(0.88 * fadeBg).toFixed(2)})`);
+      backGrad.addColorStop(1, 'rgba(7, 7, 9, 0)');
+      ctx.fillStyle = backGrad;
+      ctx.beginPath();
+      ctx.ellipse(vw * 0.5, vh * 0.42, Math.min(vw, vh) * 0.24, Math.min(vw, vh) * 0.34, 0, 0, Math.PI * 2);
+      ctx.fill();
+
       const mosaicElapsed = Math.max(0, elapsed - 950) / 2300;
       const flyOut = Math.pow(scrollProgress, 1.3);
       for (let i = 0; i < tiles.length; i++) {
@@ -285,7 +282,9 @@ function escapeHtml(str) {
         const s = t.size * (1 + flyOut * 2.2);
         ctx.globalAlpha = fadeBg;
         ctx.fillStyle = t.color;
-        ctx.fillRect(x, y, s, s);
+        ctx.beginPath();
+        ctx.arc(x, y, s, 0, Math.PI * 2);
+        ctx.fill();
       }
       ctx.globalAlpha = 1;
     }
