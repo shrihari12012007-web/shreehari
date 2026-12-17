@@ -22,7 +22,7 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
-// ── 0. 5-SECOND EDITORIAL MOSAIC INTRO (Vadim-inspired -> Hero) ────
+// ── 0. SCROLL-TO-OPEN EDITORIAL MOSAIC INTRO (Vadim-inspired -> Hero) ─
 (function initVadimIntro() {
   const intro = document.getElementById('vadimIntro');
   const canvas = document.getElementById('vadimCanvas');
@@ -32,7 +32,6 @@ function escapeHtml(str) {
   const sigPath = document.getElementById('vadimSigPath');
   const sigTip = document.getElementById('vadimSigTip');
   const skipBtn = document.getElementById('vadimSkipBtn');
-  const progFill = document.getElementById('vadimProgressFill');
   const clockEl = document.getElementById('vadimClockText');
   if (!intro || !canvas) return;
 
@@ -72,16 +71,17 @@ function escapeHtml(str) {
 
   const PALETTE = ['#e2e8f0', '#60a5fa', '#818cf8', '#34d399', '#f59e0b', '#fb7185', '#ffffff'];
   const tiles = [];
-  const stars = Array.from({ length: 85 }, () => ({
+  const stars = Array.from({ length: 95 }, () => ({
     x: Math.random(),
     y: Math.random(),
     r: 0.7 + Math.random() * 1.2,
-    a: 0.15 + Math.random() * 0.45
+    a: 0.14 + Math.random() * 0.44
   }));
 
   function buildTilesFromImage(img) {
-    const cols = vw < 700 ? 46 : 62;
-    const rows = Math.round(cols * 1.24);
+    const natRatio = (img.naturalWidth && img.naturalHeight) ? (img.naturalWidth / img.naturalHeight) : 0.75;
+    const cols = vw < 700 ? 54 : 74;
+    const rows = Math.round(cols / natRatio);
     const off = document.createElement('canvas');
     off.width = cols;
     off.height = rows;
@@ -95,10 +95,10 @@ function escapeHtml(str) {
       return;
     }
 
-    const portraitH = Math.min(vh * 0.56, 520);
-    const portraitW = portraitH * (cols / rows);
+    const portraitH = Math.min(vh * 0.68, 600);
+    const portraitW = portraitH * natRatio;
     const startX = (vw - portraitW) * 0.5;
-    const startY = Math.max(64, vh * 0.11);
+    const startY = Math.max(46, vh * 0.06);
     const stepX = portraitW / cols;
     const stepY = portraitH / rows;
 
@@ -110,30 +110,52 @@ function escapeHtml(str) {
         const b = data[idx + 2];
         const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
 
-        // Head-and-shoulders ellipse mask + skip deep studio backdrop
+        // Smooth natural silhouette (radial vignette + rounded shoulders, no boxy edge)
         const nx = (x / cols - 0.5) * 2;
-        const ny = (y / rows - 0.48) * 2;
-        const inHead = nx * nx * 1.42 + (ny + 0.14) * (ny + 0.14) * 0.96 < 0.72;
-        const inShoulders = y > rows * 0.64 && Math.abs(nx) < 0.88;
-        if (!inHead && !inShoulders) continue;
-        if (lum < 0.14 && Math.random() > 0.18) continue;
+        const ny = (y / rows - 0.5) * 2;
+        const ovalDist = nx * nx * 1.15 + ny * ny * 0.88;
+        const edgeFade = Math.max(0, 1 - Math.max(0, ovalDist - 0.45) / 0.55);
+        if (edgeFade <= 0.05) continue;
+        if (lum < 0.09 && Math.random() > 0.14) continue;
+        if (edgeFade < 0.5 && Math.random() > edgeFade * 1.4) continue;
 
         const tx = startX + x * stepX;
         const ty = startY + y * stepY;
-        const isLitRight = nx > -0.05;
-        const seed = (x * 17 + y * 31) % PALETTE.length;
-        const color = isLitRight && lum > 0.24
-          ? PALETTE[seed]
-          : `rgba(175, 182, 205, ${(0.14 + lum * 0.36).toFixed(2)})`;
 
+        // Organic chiaroscuro side-lighting (no hard straight line down the middle!)
+        const noise = Math.sin(x * 0.9 + y * 0.7) * 0.12;
+        const lightScore = nx * 0.58 + lum * 0.52 + noise;
+        const isLit = lightScore > 0.16 && lum > 0.16;
+
+        let color;
+        if (isLit) {
+          // Mix real photo.jpg RGB tones with vibrant accent mosaic highlights
+          if ((x * 13 + y * 7) % 3 === 0) {
+            color = PALETTE[(x * 17 + y * 31) % PALETTE.length];
+          } else {
+            const boost = 1.18;
+            const cr = Math.min(255, Math.round(r * boost + 18));
+            const cg = Math.min(255, Math.round(g * boost + 18));
+            const cb = Math.min(255, Math.round(b * boost + 26));
+            color = `rgba(${cr},${cg},${cb},${(0.75 + lum * 0.25).toFixed(2)})`;
+          }
+        } else {
+          const alpha = Math.min(0.5, (0.08 + lum * 0.38) * edgeFade);
+          color = `rgba(170, 178, 200, ${alpha.toFixed(2)})`;
+        }
+
+        const cx = vw * 0.5;
+        const cy = vh * 0.42;
         tiles.push({
           tx,
           ty,
-          sx: vw * 0.5 + (Math.random() - 0.5) * vw * 1.35,
-          sy: vh * 0.46 + (Math.random() - 0.5) * vh * 1.2,
-          size: Math.max(2.2, stepX * (isLitRight ? 0.74 : 0.48)),
+          sx: cx + (Math.random() - 0.5) * vw * 1.35,
+          sy: cy + (Math.random() - 0.5) * vh * 1.25,
+          fx: cx + (tx - cx) * (2.6 + Math.random() * 1.8),
+          fy: cy + (ty - cy) * (2.6 + Math.random() * 1.8),
+          size: Math.max(2, stepX * (isLit ? 0.72 : 0.46)),
           color,
-          delay: Math.random() * 0.22
+          delay: Math.random() * 0.2
         });
       }
     }
@@ -154,9 +176,11 @@ function escapeHtml(str) {
         ty,
         sx: cx + (Math.random() - 0.5) * vw * 1.3,
         sy: cy + (Math.random() - 0.5) * vh * 1.2,
-        size: isRight ? 6 : 4,
-        color: isRight ? PALETTE[i % PALETTE.length] : 'rgba(170, 178, 196, 0.35)',
-        delay: Math.random() * 0.22
+        fx: cx + (tx - cx) * 3.2,
+        fy: cy + (ty - cy) * 3.2,
+        size: isRight ? 4.5 : 3,
+        color: isRight ? PALETTE[i % PALETTE.length] : 'rgba(170, 178, 196, 0.3)',
+        delay: Math.random() * 0.2
       });
     }
   }
@@ -172,61 +196,104 @@ function escapeHtml(str) {
     sigPath.style.strokeDashoffset = String(sigLen);
   }
 
-  const TOTAL_MS = 5000;
   const tStart = performance.now();
+  let scrollTarget = 0;
+  let scrollProgress = 0;
   let exited = false;
   let rafId = null;
+  let touchStartY = 0;
 
-  function exitIntro() {
+  function completeExit() {
     if (exited) return;
     exited = true;
-    if (rafId) cancelAnimationFrame(rafId);
     intro.classList.add('exiting');
     document.body.classList.remove('vadim-locked');
     setTimeout(() => {
+      if (rafId) cancelAnimationFrame(rafId);
       intro.style.display = 'none';
     }, 660);
   }
 
+  function triggerScrollOpen(delta) {
+    if (exited) return;
+    scrollTarget = Math.max(0, Math.min(1, scrollTarget + delta));
+    if (scrollTarget >= 0.42) {
+      scrollTarget = 1;
+    }
+  }
+
+  window.addEventListener('wheel', (e) => {
+    if (exited) return;
+    if (e.deltaY > 0) {
+      triggerScrollOpen(Math.min(0.28, e.deltaY / 520));
+    } else if (e.deltaY < 0 && scrollTarget < 0.42) {
+      scrollTarget = Math.max(0, scrollTarget + e.deltaY / 520);
+    }
+  }, { passive: true });
+
+  window.addEventListener('touchstart', (e) => {
+    if (exited || !e.touches.length) return;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  window.addEventListener('touchmove', (e) => {
+    if (exited || !e.touches.length) return;
+    const dy = touchStartY - e.touches[0].clientY;
+    touchStartY = e.touches[0].clientY;
+    if (dy > 0) triggerScrollOpen(Math.min(0.32, dy / 220));
+  }, { passive: true });
+
   function frame(now) {
     if (exited) return;
     const elapsed = now - tStart;
-    const globalP = Math.min(1, elapsed / TOTAL_MS);
 
-    if (progFill) progFill.style.width = `${(globalP * 100).toFixed(1)}%`;
+    // Smoothly damp scroll progress toward scrollTarget
+    scrollProgress += (scrollTarget - scrollProgress) * 0.14;
+    if (scrollTarget >= 1 && scrollProgress > 0.88) {
+      completeExit();
+      return;
+    }
 
-    if (elapsed > 1050) {
+    if (elapsed > 950) {
       if (preloader) preloader.classList.add('ghost');
       if (stage) stage.classList.add('visible');
     }
 
-    // Draw background dust & mosaic tiles (starts converging at 1.05s, locks in by 3.7s)
+    if (stage) {
+      stage.style.transform = scrollProgress > 0.005 ? `scale(${(1 + scrollProgress * 0.09).toFixed(4)})` : '';
+      stage.style.opacity = elapsed > 950 ? String(Math.max(0, 1 - scrollProgress * 1.15)) : '0';
+    }
+
     ctx.clearRect(0, 0, vw, vh);
-    if (elapsed > 950) {
-      const fadeBg = Math.min(1, (elapsed - 950) / 500);
+    if (elapsed > 850) {
+      const fadeBg = Math.min(1, (elapsed - 850) / 500) * Math.max(0, 1 - scrollProgress * 1.1);
       stars.forEach((s) => {
         ctx.fillStyle = `rgba(226, 232, 240, ${(s.a * fadeBg).toFixed(2)})`;
         ctx.fillRect(s.x * vw, s.y * vh, s.r, s.r);
       });
 
-      const mosaicElapsed = Math.max(0, elapsed - 1050) / 2600;
+      const mosaicElapsed = Math.max(0, elapsed - 950) / 2300;
+      const flyOut = Math.pow(scrollProgress, 1.3);
       for (let i = 0; i < tiles.length; i++) {
         const t = tiles[i];
         const localP = Math.max(0, Math.min(1, (mosaicElapsed - t.delay) / (1 - t.delay)));
         const eased = 1 - Math.pow(1 - localP, 3);
-        const x = t.sx + (t.tx - t.sx) * eased;
-        const y = t.sy + (t.ty - t.sy) * eased;
+        const ax = t.sx + (t.tx - t.sx) * eased;
+        const ay = t.sy + (t.ty - t.sy) * eased;
+        const x = ax + (t.fx - ax) * flyOut;
+        const y = ay + (t.fy - ay) * flyOut;
+        const s = t.size * (1 + flyOut * 2.2);
         ctx.globalAlpha = fadeBg;
         ctx.fillStyle = t.color;
-        ctx.fillRect(x, y, t.size, t.size);
+        ctx.fillRect(x, y, s, s);
       }
       ctx.globalAlpha = 1;
     }
 
-    // Signature stroke (1.35s -> 3.95s)
-    if (sigSvg && sigPath && sigLen && elapsed > 1350) {
+    if (sigSvg && sigPath && sigLen && elapsed > 1150) {
       sigSvg.classList.add('active');
-      const sigP = Math.min(1, (elapsed - 1350) / 2600);
+      sigSvg.style.opacity = String(Math.max(0, 1 - scrollProgress * 1.4));
+      const sigP = Math.min(1, (elapsed - 1150) / 2400);
       const drawAt = sigLen * sigP;
       sigPath.style.strokeDashoffset = String((sigLen - drawAt).toFixed(1));
       if (sigTip) {
@@ -237,18 +304,21 @@ function escapeHtml(str) {
       }
     }
 
-    if (elapsed >= TOTAL_MS) {
-      exitIntro();
-      return;
-    }
     rafId = requestAnimationFrame(frame);
   }
 
   rafId = requestAnimationFrame(frame);
   window.addEventListener('resize', resize, { passive: true });
-  if (skipBtn) skipBtn.addEventListener('click', exitIntro);
+  if (skipBtn) skipBtn.addEventListener('click', () => { scrollTarget = 1; completeExit(); });
   document.addEventListener('keydown', (e) => {
-    if ((e.key === 'Escape' || e.key === 'Enter') && !exited) exitIntro();
+    if (exited) return;
+    if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+      e.preventDefault();
+      triggerScrollOpen(0.45);
+    } else if (e.key === 'Escape' || e.key === 'Enter') {
+      scrollTarget = 1;
+      completeExit();
+    }
   });
 })();
 
