@@ -174,6 +174,29 @@ function escapeHtml(str) {
   portraitImg.onerror = buildFallbackPortrait;
   portraitImg.src = 'photo.jpg';
 
+  const SLIDE_SRCS = [
+    'img/projects/nova-cuts.svg',
+    'img/projects/panda-ai.svg',
+    'img/projects/hand-gesture.svg',
+    'img/projects/srinidhi-eye-care.svg',
+    'img/projects/strategy-tracker.svg',
+    'img/projects/study-hub.svg'
+  ];
+  const slideThumbs = SLIDE_SRCS.map((src) => {
+    const off = document.createElement('canvas');
+    off.width = 64;
+    off.height = 42;
+    const octx = off.getContext('2d');
+    octx.fillStyle = '#141418';
+    octx.fillRect(0, 0, 64, 42);
+    const img = new Image();
+    img.onload = () => {
+      octx.drawImage(img, 0, 0, 64, 42);
+    };
+    img.src = src;
+    return off;
+  });
+
   const sigLen = sigPath ? sigPath.getTotalLength() : 0;
   if (sigPath && sigLen) {
     sigPath.style.strokeDasharray = String(sigLen);
@@ -469,16 +492,16 @@ function escapeHtml(str) {
       let ty = WORK_OFFSETS[idx].y * (zDiff * 3.2);
 
       if (zDiff >= 0) {
-        scale = Math.max(0.18, 1 / (1 + zDiff * 5.2));
-        opacity = zDiff > 0.42 ? Math.max(0, 1 - (zDiff - 0.42) * 3.5) : 1;
+        scale = Math.max(0.25, 1 / (1 + zDiff * 5.2));
+        opacity = zDiff > 0.11 ? 0 : Math.max(0, 1 - zDiff * 9);
       } else {
         scale = 1 + Math.abs(zDiff) * 4.5;
-        opacity = Math.max(0, 1 - Math.abs(zDiff) * 6.5);
+        opacity = Math.max(0, 1 - Math.abs(zDiff) * 9.5);
         tx *= 2.2;
         ty *= 2.2;
       }
 
-      const blurPx = absD > 0.09 ? Math.min(4, (absD - 0.09) * 16) : 0;
+      const blurPx = absD > 0.06 ? Math.min(3.5, (absD - 0.06) * 24) : 0;
       el.style.transform = `translate3d(calc(-50% + ${tx.toFixed(1)}px), calc(-50% + ${ty.toFixed(1)}px), 0) scale(${scale.toFixed(3)})`;
       el.style.opacity = opacity.toFixed(3);
       el.style.zIndex = String(Math.round(100 - zDiff * 100));
@@ -526,7 +549,8 @@ function escapeHtml(str) {
         ctx.fillRect(dx * vw, dy * vh, s.r, s.r);
       });
 
-      const portraitFade = Math.max(0, 1 - scrollProgress * 5.5);
+      const slideMorph = Math.min(1, scrollProgress * 8.5);
+      const portraitFade = Math.max(0, 1 - slideMorph);
       if (portraitFade > 0.01) {
         const backGrad = ctx.createRadialGradient(
           vw * 0.5, vh * 0.42, Math.min(vw, vh) * 0.08,
@@ -539,26 +563,45 @@ function escapeHtml(str) {
         ctx.beginPath();
         ctx.ellipse(vw * 0.5, vh * 0.42, Math.min(vw, vh) * 0.24, Math.min(vw, vh) * 0.34, 0, 0, Math.PI * 2);
         ctx.fill();
+      }
 
-        const mosaicElapsed = Math.max(0, elapsed - 950) / 2300;
-        const flyOut = Math.pow(Math.min(1, scrollProgress * 6.5), 1.3);
-        for (let i = 0; i < tiles.length; i++) {
-          const t = tiles[i];
-          const localP = Math.max(0, Math.min(1, (mosaicElapsed - t.delay) / (1 - t.delay)));
-          const eased = 1 - Math.pow(1 - localP, 3);
-          const ax = t.sx + (t.tx - t.sx) * eased;
-          const ay = t.sy + (t.ty - t.sy) * eased;
-          const x = ax + (t.fx - ax) * flyOut;
-          const y = ay + (t.fy - ay) * flyOut;
-          const s = t.size * (1 + flyOut * 2.2);
-          ctx.globalAlpha = fadeBg * portraitFade;
+      const mosaicElapsed = Math.max(0, elapsed - 950) / 2300;
+      const cxMid = vw * 0.5;
+      const cyMid = vh * 0.46;
+      const stride = slideMorph > 0.2 ? 3 : 1; // Keep 3D miniature slide field crisp & fast
+
+      for (let i = 0; i < tiles.length; i += stride) {
+        const t = tiles[i];
+        const localP = Math.max(0, Math.min(1, (mosaicElapsed - t.delay) / (1 - t.delay)));
+        const eased = 1 - Math.pow(1 - localP, 3);
+        const ax = t.sx + (t.tx - t.sx) * eased;
+        const ay = t.sy + (t.ty - t.sy) * eased;
+
+        if (slideMorph <= 0.03) {
+          ctx.globalAlpha = fadeBg;
           ctx.fillStyle = t.color;
           ctx.beginPath();
-          ctx.arc(x, y, s, 0, Math.PI * 2);
+          ctx.arc(ax, ay, t.size, 0, Math.PI * 2);
           ctx.fill();
+        } else {
+          // Convert portrait dots into 3D miniature project slides flying in Z-space
+          const rawZ = (((i * 0.0043 + t.delay * 2.1 - scrollProgress * 1.9) % 1) + 1) % 1;
+          const depth = 0.14 + rawZ * 0.86;
+          const spread = 1 / depth;
+          const targetX = cxMid + (t.tx - cxMid) * 2.15 * spread;
+          const targetY = cyMid + (t.ty - cyMid) * 2.15 * spread;
+          const x = ax + (targetX - ax) * slideMorph;
+          const y = ay + (targetY - ay) * slideMorph;
+
+          const slideW = (10 + (1 - rawZ) * 26) * slideMorph;
+          const slideH = slideW * 0.65;
+          const thumb = slideThumbs[i % slideThumbs.length];
+
+          ctx.globalAlpha = fadeBg * Math.min(0.9, (0.28 + (1 - rawZ) * 0.65) * (0.35 + slideMorph * 0.65));
+          ctx.drawImage(thumb, x - slideW * 0.5, y - slideH * 0.5, slideW, slideH);
         }
-        ctx.globalAlpha = 1;
       }
+      ctx.globalAlpha = 1;
     }
 
     if (sigSvg && sigPath && sigLen && elapsed > 1150) {
