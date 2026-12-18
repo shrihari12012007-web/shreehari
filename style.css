@@ -1830,15 +1830,16 @@ body.vadim-locked {
   gap: 16px;
   width: 100%;
   overflow: hidden;
-  padding: 6px 0;
-  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, #000 7%, #000 93%, rgba(0, 0, 0, 0) 100%);
-  mask-image: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, #000 7%, #000 93%, rgba(0, 0, 0, 0) 100%);
+  padding: 10px 0;
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, #000 14%, #000 86%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, #000 14%, #000 86%, rgba(0, 0, 0, 0) 100%);
 }
 
 .skills-marquee-row {
   display: flex;
   justify-content: center;
   width: 100%;
+  padding: 4px 0;
   overflow: hidden;
 }
 
@@ -3293,8 +3294,9 @@ body.drive-mode-active .back-to-top { display: none !important; }
   }
   .skills-marquee-viewport {
     gap: 12px;
-    -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, #000 5%, #000 95%, rgba(0, 0, 0, 0) 100%);
-    mask-image: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, #000 5%, #000 95%, rgba(0, 0, 0, 0) 100%);
+    padding: 8px 0;
+    -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, #000 10%, #000 90%, rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, #000 10%, #000 90%, rgba(0, 0, 0, 0) 100%);
   }
   .skills-track,
   .skills-chips-group {
