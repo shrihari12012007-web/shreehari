@@ -474,7 +474,7 @@ function escapeHtml(str) {
 
   function updateTunnelCards() {
     if (!tunnelEl) return;
-    const inTunnel = scrollProgress > 0.08;
+    const inTunnel = scrollProgress > 0.025;
     tunnelEl.classList.toggle('active', inTunnel);
     tunnelEl.setAttribute('aria-hidden', inTunnel ? 'false' : 'true');
     if (!inTunnel) {
@@ -493,15 +493,16 @@ function escapeHtml(str) {
         nearestIdx = idx;
       }
 
-      // Perspective Z mapping: 0 = focal plane (scale 1), >0 = distant small, <0 = zooms past camera
+      // Perspective Z mapping: cards emerge straight out of the portrait center (scale 0.08 -> 1.0)
       let scale = 1;
       let opacity = 0;
-      let tx = WORK_OFFSETS[idx].x * (zDiff * 3.2);
-      let ty = WORK_OFFSETS[idx].y * (zDiff * 3.2);
+      let tx = WORK_OFFSETS[idx].x * (zDiff * 2.6);
+      let ty = WORK_OFFSETS[idx].y * (zDiff * 2.6);
 
       if (zDiff >= 0) {
-        scale = Math.max(0.25, 1 / (1 + zDiff * 5.2));
-        opacity = zDiff > 0.11 ? 0 : Math.max(0, 1 - zDiff * 9);
+        scale = Math.max(0.08, 1 / (1 + zDiff * 6.5));
+        const maxRange = idx === 0 && scrollProgress < 0.22 ? 0.20 : 0.13;
+        opacity = zDiff > maxRange ? 0 : Math.max(0, Math.min(1, 1 - zDiff / maxRange));
       } else {
         scale = 1 + Math.abs(zDiff) * 4.5;
         opacity = Math.max(0, 1 - Math.abs(zDiff) * 9.5);
@@ -557,7 +558,7 @@ function escapeHtml(str) {
         ctx.fillRect(dx * vw, dy * vh, s.r, s.r);
       });
 
-      const slideMorph = Math.min(1, scrollProgress * 8.5);
+      const slideMorph = Math.min(1, Math.max(0, scrollProgress - 0.015) * 6.5);
       const portraitFade = Math.max(0, 1 - slideMorph);
       if (portraitFade > 0.01) {
         const backGrad = ctx.createRadialGradient(
