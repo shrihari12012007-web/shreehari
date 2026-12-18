@@ -84,7 +84,7 @@
       <div class="vadim-bottom-wrap">
         <div class="vadim-bottom-row">
           <p class="vadim-bio">
-            Computer Science Engineering student building AI voice assistants, real-time computer vision pipelines, and modern web applications. Scroll down to enter the portfolio.
+            Computer Science Engineering student at JIT Davangere building AI voice assistants, real-time computer vision pipelines, and modern web applications. Scroll to fly through the work.
           </p>
           <button type="button" id="vadimSkipBtn" class="vadim-explore-btn">
             <span>Explore the work</span>
@@ -94,6 +94,73 @@
         <h2 class="vadim-serif-name" aria-hidden="true">Shree Hari S B</h2>
       </div>
     </div>
+
+    <!-- Phase 3: 3D Z-Axis Fly-Through Tunnel (001–006) -->
+    <div class="vadim-tunnel" id="vadimTunnel" aria-hidden="true">
+      <div class="vadim-cards-layer" id="vadimCardsLayer"></div>
+      <div class="vadim-hover-pill" id="vadimHoverPill" aria-hidden="true"></div>
+
+      <div class="vadim-tunnel-hud" id="vadimTunnelHud">
+        <div class="vadim-hud-left">
+          <span class="vadim-hud-index" id="vadimHudIndex">001</span>
+          <div class="vadim-hud-meta">
+            <h3 class="vadim-hud-title" id="vadimHudTitle">Nova Cuts</h3>
+            <span class="vadim-hud-cat" id="vadimHudCat">Web Application</span>
+          </div>
+        </div>
+        <div class="vadim-hud-right">
+          <span class="vadim-hud-counter" id="vadimHudCounter">1 of 6 works</span>
+          <button type="button" id="vadimBackHomeBtn" class="vadim-hud-btn-white">
+            <span aria-hidden="true">&#8634;</span> Back to home
+          </button>
+          <button type="button" id="vadimEnterSiteBtn" class="vadim-hud-btn-ghost">
+            Full Portfolio <span aria-hidden="true">&darr;</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 4: Left-Anchored Glass Case-Study Drawer -->
+    <aside class="vadim-drawer" id="vadimDrawer" role="dialog" aria-modal="true" aria-labelledby="vadimDrawerTitle" aria-hidden="true">
+      <div class="vadim-drawer-top">
+        <button type="button" id="vadimDrawerClose" class="vadim-drawer-pill">
+          <span aria-hidden="true">&lsaquo;</span> Close
+        </button>
+        <div class="vadim-drawer-top-right">
+          <button type="button" id="vadimDrawerCopy" class="vadim-drawer-pill">Copy link</button>
+          <a id="vadimDrawerPrimary" href="#" target="_blank" rel="noopener noreferrer" class="vadim-drawer-pill-white">Live Demo &#8599;</a>
+        </div>
+      </div>
+
+      <div class="vadim-drawer-scroll">
+        <span class="vadim-drawer-cat" id="vadimDrawerCat">Web Application</span>
+        <h3 class="vadim-drawer-title" id="vadimDrawerTitle">Nova Cuts</h3>
+        <p class="vadim-drawer-desc" id="vadimDrawerDesc"></p>
+
+        <div class="vadim-drawer-frame">
+          <img id="vadimDrawerImg" src="img/projects/nova-cuts.svg" alt="">
+        </div>
+
+        <div class="vadim-drawer-details">
+          <div class="vadim-drawer-block">
+            <h4>Overview</h4>
+            <p id="vadimDrawerSolution"></p>
+          </div>
+          <div class="vadim-drawer-tech" id="vadimDrawerTech"></div>
+        </div>
+      </div>
+
+      <div class="vadim-drawer-footer">
+        <div class="vadim-drawer-cta-copy">
+          <span>Have something in mind?</span>
+          <strong>Let&rsquo;s make the next one yours.</strong>
+        </div>
+        <div class="vadim-drawer-cta-actions">
+          <button type="button" id="vadimStartProjectBtn" class="vadim-drawer-pill-white">Start a project</button>
+          <button type="button" id="vadimDrawerFullBtn" class="vadim-drawer-text-link">Full Portfolio</button>
+        </div>
+      </div>
+    </aside>
   </div>
 
   <!-- 3D DRIVE LOADING OVERLAY -->

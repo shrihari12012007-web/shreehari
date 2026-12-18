@@ -5,17 +5,17 @@
    ============================================================ */
 
 :root {
-  --dark-bg: #070709;
+  --dark-bg: #050505;
   --indigo: #e4e4ec;
   --indigo-hover: #ffffff;
   --indigo-deep: #b8b8c6;
   --lavender: #d4d4df;
   --lavender-soft: rgba(255, 255, 255, 0.08);
-  --light-canvas: #0f0f14;
+  --light-canvas: #0a0a0c;
   --light-tint: rgba(255, 255, 255, 0.07);
-  --white: #0b0b0f;
-  --card-surface: #121218;
-  --card-elevated: #17171f;
+  --white: #08080a;
+  --card-surface: #0f0f12;
+  --card-elevated: #151519;
 
   --ink-dark: #f4f4f6;
   --ink-role: #ffffff;
@@ -134,7 +134,7 @@ body.vadim-locked {
   position: fixed;
   inset: 0;
   z-index: 2500;
-  background: #070709;
+  background: #050505;
   color: #ffffff;
   overflow: hidden;
   user-select: none;
@@ -344,6 +344,392 @@ body.vadim-locked {
   .vadim-serif-name {
     font-size: clamp(36px, 12vw, 68px);
     padding-bottom: 14px;
+  }
+}
+
+/* ── VADIM 3D Z-AXIS TUNNEL & LEFT GLASS DRAWER ── */
+.vadim-tunnel {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.vadim-tunnel.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.vadim-cards-layer {
+  position: absolute;
+  inset: 0;
+  perspective: 1200px;
+  overflow: hidden;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vadim-intro.drawer-open .vadim-cards-layer {
+  transform: translateX(22vw);
+}
+
+.vadim-card-3d {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: min(440px, 76vw);
+  aspect-ratio: 16 / 10.6;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0f0f12;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78);
+  cursor: pointer;
+  will-change: transform, opacity;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vadim-card-3d.is-focal:hover {
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.24), 0 28px 80px rgba(0, 0, 0, 0.85);
+}
+
+.vadim-card-3d img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.vadim-hover-pill {
+  position: fixed;
+  z-index: 8;
+  pointer-events: none;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  background: rgba(18, 18, 22, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, -140%) scale(0.95);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.vadim-hover-pill.visible {
+  opacity: 1;
+  transform: translate(-50%, -140%) scale(1);
+}
+
+.vadim-tunnel-hud {
+  position: absolute;
+  left: 32px;
+  right: 32px;
+  bottom: 26px;
+  z-index: 7;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  pointer-events: none;
+}
+
+.vadim-hud-left {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.vadim-hud-index {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(34px, 4.2vw, 56px);
+  line-height: 0.9;
+  color: #ffffff;
+}
+
+.vadim-hud-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.vadim-hud-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(20px, 2.2vw, 28px);
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+.vadim-hud-cat {
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.vadim-hud-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.vadim-hud-counter {
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.52);
+  margin-right: 4px;
+}
+
+.vadim-hud-btn-white,
+.vadim-drawer-pill-white {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border-radius: 9999px;
+  background: #ffffff;
+  color: #050505;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.vadim-hud-btn-white:hover,
+.vadim-drawer-pill-white:hover {
+  background: #e6e6ee;
+  transform: translateY(-1px);
+}
+
+.vadim-hud-btn-ghost,
+.vadim-drawer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.vadim-hud-btn-ghost:hover,
+.vadim-drawer-pill:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.36);
+}
+
+/* Left-Anchored Glass Case-Study Drawer (Vadim Carazan Video State 4) */
+.vadim-drawer {
+  position: fixed;
+  top: 20px;
+  bottom: 20px;
+  left: 20px;
+  width: min(560px, calc(100vw - 40px));
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  border-radius: 26px;
+  background: rgba(14, 14, 16, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.85);
+  transform: translateX(calc(-100% - 36px));
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+}
+
+.vadim-drawer.open {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.vadim-drawer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 24px 14px;
+  flex-shrink: 0;
+}
+
+.vadim-drawer-top-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vadim-drawer-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px 24px 20px;
+}
+
+.vadim-drawer-cat {
+  display: block;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.56);
+  margin-bottom: 4px;
+}
+
+.vadim-drawer-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(28px, 3vw, 38px);
+  line-height: 1.12;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.vadim-drawer-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 20px;
+}
+
+.vadim-drawer-frame {
+  border-radius: 18px;
+  overflow: hidden;
+  background: #070709;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  margin-bottom: 18px;
+}
+
+.vadim-drawer-frame img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.vadim-drawer-details {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.vadim-drawer-block h4 {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.48);
+  margin-bottom: 5px;
+}
+
+.vadim-drawer-block p {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.vadim-drawer-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.vadim-drawer-tech span {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.8);
+  padding: 4px 11px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.vadim-drawer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(10, 10, 12, 0.65);
+  border-radius: 0 0 26px 26px;
+  flex-shrink: 0;
+}
+
+.vadim-drawer-cta-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.vadim-drawer-cta-copy span {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.vadim-drawer-cta-copy strong {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 19px;
+  color: #ffffff;
+}
+
+.vadim-drawer-cta-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.vadim-drawer-text-link {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.vadim-drawer-text-link:hover {
+  color: #ffffff;
+}
+
+@media (max-width: 760px) {
+  .vadim-tunnel-hud {
+    left: 16px;
+    right: 16px;
+    bottom: 18px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .vadim-hud-right {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .vadim-intro.drawer-open .vadim-cards-layer {
+    transform: none;
+  }
+  .vadim-drawer {
+    top: 10px;
+    bottom: 10px;
+    left: 10px;
+    width: calc(100vw - 20px);
+  }
+  .vadim-drawer-footer {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 

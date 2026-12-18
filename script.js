@@ -181,15 +181,219 @@ function escapeHtml(str) {
   }
 
   const tStart = performance.now();
+  const tunnelEl = document.getElementById('vadimTunnel');
+  const cardsLayer = document.getElementById('vadimCardsLayer');
+  const hoverPill = document.getElementById('vadimHoverPill');
+  const hudIndex = document.getElementById('vadimHudIndex');
+  const hudTitle = document.getElementById('vadimHudTitle');
+  const hudCat = document.getElementById('vadimHudCat');
+  const hudCounter = document.getElementById('vadimHudCounter');
+  const backHomeBtn = document.getElementById('vadimBackHomeBtn');
+  const enterSiteBtn = document.getElementById('vadimEnterSiteBtn');
+
+  const drawerEl = document.getElementById('vadimDrawer');
+  const drawerClose = document.getElementById('vadimDrawerClose');
+  const drawerCopy = document.getElementById('vadimDrawerCopy');
+  const drawerPrimary = document.getElementById('vadimDrawerPrimary');
+  const drawerCat = document.getElementById('vadimDrawerCat');
+  const drawerTitle = document.getElementById('vadimDrawerTitle');
+  const drawerDesc = document.getElementById('vadimDrawerDesc');
+  const drawerImg = document.getElementById('vadimDrawerImg');
+  const drawerSolution = document.getElementById('vadimDrawerSolution');
+  const drawerTech = document.getElementById('vadimDrawerTech');
+  const startProjectBtn = document.getElementById('vadimStartProjectBtn');
+  const drawerFullBtn = document.getElementById('vadimDrawerFullBtn');
+
+  const TUNNEL_WORKS = [
+    {
+      index: '001',
+      id: 'nova-cuts',
+      title: 'Nova Cuts',
+      cat: 'Web Application',
+      img: 'img/projects/nova-cuts.svg',
+      liveUrl: 'https://nova-cuts.onrender.com/',
+      githubUrl: 'https://github.com/shrihari12012007-web/nova-cuts',
+      desc: 'A modern grooming and appointment web platform featuring interactive service catalog selection, booking validation, and responsive dark UI deployed on Render.',
+      solution: 'Built a web portal with an interactive service catalog, time-slot selection, transparent pricing summaries, and a responsive layout deployed on Render.',
+      tech: ['HTML5', 'CSS3', 'JavaScript', 'Render']
+    },
+    {
+      index: '002',
+      id: 'panda-ai',
+      title: 'Panda AI',
+      cat: 'AI & Voice',
+      img: 'img/projects/panda-ai.svg',
+      liveUrl: null,
+      githubUrl: 'https://github.com/shrihari12012007-web',
+      desc: 'Desktop conversational AI voice assistant powered by Google Gemini API with speech recognition, Edge TTS vocalization, and OS command automation.',
+      solution: 'Created a modular Python voice assistant integrating Google Gemini API for conversational reasoning with speech recognition and edge text-to-speech output.',
+      tech: ['Python', 'Gemini API', 'SpeechRecognition', 'Edge TTS', 'Pygame']
+    },
+    {
+      index: '003',
+      id: 'hand-gesture',
+      title: 'Hand Gesture Camera',
+      cat: 'Computer Vision',
+      img: 'img/projects/hand-gesture.svg',
+      liveUrl: null,
+      githubUrl: 'https://github.com/shrihari12012007-web/Hand_Gesture_Camera.',
+      desc: 'Touchless computer vision camera controller tracking 21 hand landmarks in real time via OpenCV and Google MediaPipe.',
+      solution: 'Built a touchless computer vision controller that tracks 21 hand landmarks in real time via MediaPipe and triggers capture from recognized gestures.',
+      tech: ['Python', 'OpenCV', 'MediaPipe', 'NumPy', 'Android Studio']
+    },
+    {
+      index: '004',
+      id: 'srinidhi-eye-care',
+      title: 'Srinidhi Eye Care',
+      cat: 'Healthcare Web App',
+      img: 'img/projects/srinidhi-eye-care.svg',
+      liveUrl: 'https://shrihari12012007-web.github.io/srinidhi-eye-care/',
+      githubUrl: 'https://github.com/shrihari12012007-web/srinidhi-eye-care',
+      desc: 'Responsive ophthalmology clinic portal presenting clinical specialties, eyewear collections, clinic hours, and direct inquiry actions.',
+      solution: 'Built a responsive clinic portal presenting specialties, eyewear studio collections, clinic hours, and direct inquiry actions on GitHub Pages.',
+      tech: ['HTML5', 'CSS3', 'JavaScript', 'GitHub Pages']
+    },
+    {
+      index: '005',
+      id: 'strategy-tracker',
+      title: 'Strategy Tracker',
+      cat: 'Productivity Tool',
+      img: 'img/projects/strategy-tracker.svg',
+      liveUrl: 'https://strategy-tracker-nine.vercel.app/',
+      githubUrl: 'https://github.com/shrihari12012007-web/Strategy-Tracker',
+      desc: 'Lightweight personal execution tracker with SVG circular progress rings, priority checklists, and persistent browser storage.',
+      solution: 'Developed a lightweight web app with SVG progress rings, priority checklists, and persistent browser storage deployed on Vercel.',
+      tech: ['HTML5', 'CSS3', 'JavaScript', 'SVG', 'Vercel']
+    },
+    {
+      index: '006',
+      id: 'study-hub',
+      title: 'Study Resource Hub',
+      cat: 'Education',
+      img: 'img/projects/study-hub.svg',
+      liveUrl: 'https://shrihari12012007-web.github.io/STUDY/',
+      githubUrl: 'https://github.com/shrihari12012007-web/STUDY',
+      desc: 'Structured Computer Science Engineering academic portal organizing core subjects, revision notes, and reference links.',
+      solution: 'Organized syllabus notes, core revision subjects, and learning resources into a clean, fast-loading static portal on GitHub Pages.',
+      tech: ['HTML5', 'CSS3', 'JavaScript', 'GitHub Pages']
+    }
+  ];
+
+  const WORK_Z = [0.22, 0.36, 0.50, 0.64, 0.78, 0.92];
+  const WORK_OFFSETS = [
+    { x: 0, y: -12 },
+    { x: -95, y: 18 },
+    { x: 105, y: -22 },
+    { x: -80, y: -16 },
+    { x: 92, y: 20 },
+    { x: 0, y: -8 }
+  ];
+
+  const cardEls = [];
+  let activeDrawerWork = null;
+
+  function openDrawer(work) {
+    if (!drawerEl || !work) return;
+    activeDrawerWork = work;
+    if (drawerCat) drawerCat.textContent = work.cat;
+    if (drawerTitle) drawerTitle.textContent = work.title;
+    if (drawerDesc) drawerDesc.textContent = work.desc;
+    if (drawerImg) {
+      drawerImg.src = work.img;
+      drawerImg.alt = `${work.title} preview`;
+    }
+    if (drawerSolution) drawerSolution.textContent = work.solution;
+    if (drawerTech) {
+      drawerTech.innerHTML = work.tech.map((t) => `<span>${t}</span>`).join('');
+    }
+    if (drawerPrimary) {
+      const targetUrl = work.liveUrl || work.githubUrl;
+      drawerPrimary.href = targetUrl;
+      drawerPrimary.innerHTML = work.liveUrl ? 'Live Demo &#8599;' : 'View GitHub &#8599;';
+    }
+    intro.classList.add('drawer-open');
+    drawerEl.classList.add('open');
+    drawerEl.setAttribute('aria-hidden', 'false');
+    if (hoverPill) hoverPill.classList.remove('visible');
+  }
+
+  function closeDrawer() {
+    if (!drawerEl) return;
+    intro.classList.remove('drawer-open');
+    drawerEl.classList.remove('open');
+    drawerEl.setAttribute('aria-hidden', 'true');
+    activeDrawerWork = null;
+  }
+
+  if (cardsLayer) {
+    TUNNEL_WORKS.forEach((work, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'vadim-card-3d';
+      btn.setAttribute('aria-label', `Inspect ${work.title}`);
+      btn.innerHTML = `<img src="${work.img}" alt="${work.title}" loading="eager">`;
+      btn.addEventListener('click', () => {
+        scrollTarget = WORK_Z[idx];
+        openDrawer(work);
+      });
+      btn.addEventListener('mouseenter', () => {
+        if (!hoverPill || drawerEl?.classList.contains('open')) return;
+        hoverPill.textContent = work.title;
+        hoverPill.classList.add('visible');
+      });
+      btn.addEventListener('mousemove', (e) => {
+        if (!hoverPill || !hoverPill.classList.contains('visible')) return;
+        hoverPill.style.left = `${e.clientX}px`;
+        hoverPill.style.top = `${e.clientY}px`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        if (hoverPill) hoverPill.classList.remove('visible');
+      });
+      cardsLayer.appendChild(btn);
+      cardEls.push(btn);
+    });
+  }
+
+  if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
+  if (drawerCopy) {
+    drawerCopy.addEventListener('click', () => {
+      const url = activeDrawerWork ? (activeDrawerWork.liveUrl || activeDrawerWork.githubUrl) : window.location.href;
+      if (navigator.clipboard && url) {
+        navigator.clipboard.writeText(url).catch(() => {});
+      }
+      const prev = drawerCopy.textContent;
+      drawerCopy.textContent = 'Copied!';
+      setTimeout(() => { drawerCopy.textContent = prev; }, 1400);
+    });
+  }
+  if (startProjectBtn) {
+    startProjectBtn.addEventListener('click', () => {
+      closeDrawer();
+      completeExit();
+      setTimeout(() => {
+        const trigger = document.querySelector('[data-open-contact]');
+        if (trigger) trigger.click();
+      }, 360);
+    });
+  }
+  if (drawerFullBtn) {
+    drawerFullBtn.addEventListener('click', () => {
+      closeDrawer();
+      completeExit();
+    });
+  }
+
   let scrollTarget = 0;
   let scrollProgress = 0;
   let exited = false;
   let rafId = null;
   let touchStartY = 0;
+  let lastFocalIdx = -1;
 
   function completeExit() {
     if (exited) return;
     exited = true;
+    closeDrawer();
     intro.classList.add('exiting');
     document.body.classList.remove('vadim-locked');
     setTimeout(() => {
@@ -198,21 +402,30 @@ function escapeHtml(str) {
     }, 660);
   }
 
-  function triggerScrollOpen(delta) {
+  window.openVadimShowcase = () => {
+    exited = false;
+    scrollTarget = 0;
+    scrollProgress = 0;
+    intro.style.display = '';
+    intro.classList.remove('exiting');
+    document.body.classList.add('vadim-locked');
+    window.scrollTo(0, 0);
+    rafId = requestAnimationFrame(frame);
+  };
+
+  function nudgeTunnel(delta) {
     if (exited) return;
-    scrollTarget = Math.max(0, Math.min(1, scrollTarget + delta));
-    if (scrollTarget >= 0.42) {
-      scrollTarget = 1;
+    if (drawerEl && drawerEl.classList.contains('open')) return;
+    scrollTarget = Math.max(0, Math.min(1.16, scrollTarget + delta));
+    if (scrollTarget >= 1.12) {
+      completeExit();
     }
   }
 
   window.addEventListener('wheel', (e) => {
     if (exited) return;
-    if (e.deltaY > 0) {
-      triggerScrollOpen(Math.min(0.28, e.deltaY / 520));
-    } else if (e.deltaY < 0 && scrollTarget < 0.42) {
-      scrollTarget = Math.max(0, scrollTarget + e.deltaY / 520);
-    }
+    if (drawerEl && drawerEl.classList.contains('open')) return;
+    nudgeTunnel(e.deltaY / 1500);
   }, { passive: true });
 
   window.addEventListener('touchstart', (e) => {
@@ -222,76 +435,135 @@ function escapeHtml(str) {
 
   window.addEventListener('touchmove', (e) => {
     if (exited || !e.touches.length) return;
+    if (drawerEl && drawerEl.classList.contains('open')) return;
     const dy = touchStartY - e.touches[0].clientY;
     touchStartY = e.touches[0].clientY;
-    if (dy > 0) triggerScrollOpen(Math.min(0.32, dy / 220));
+    nudgeTunnel(dy / 780);
   }, { passive: true });
+
+  function updateTunnelCards() {
+    if (!tunnelEl) return;
+    const inTunnel = scrollProgress > 0.08;
+    tunnelEl.classList.toggle('active', inTunnel);
+    tunnelEl.setAttribute('aria-hidden', inTunnel ? 'false' : 'true');
+    if (!inTunnel) {
+      if (hoverPill) hoverPill.classList.remove('visible');
+      return;
+    }
+
+    let nearestIdx = 0;
+    let nearestDist = Infinity;
+
+    cardEls.forEach((el, idx) => {
+      const zDiff = WORK_Z[idx] - scrollProgress; // positive = ahead, negative = passed behind
+      const absD = Math.abs(zDiff);
+      if (absD < nearestDist) {
+        nearestDist = absD;
+        nearestIdx = idx;
+      }
+
+      // Perspective Z mapping: 0 = focal plane (scale 1), >0 = distant small, <0 = zooms past camera
+      let scale = 1;
+      let opacity = 0;
+      let tx = WORK_OFFSETS[idx].x * (zDiff * 3.2);
+      let ty = WORK_OFFSETS[idx].y * (zDiff * 3.2);
+
+      if (zDiff >= 0) {
+        scale = Math.max(0.18, 1 / (1 + zDiff * 5.2));
+        opacity = zDiff > 0.42 ? Math.max(0, 1 - (zDiff - 0.42) * 3.5) : 1;
+      } else {
+        scale = 1 + Math.abs(zDiff) * 4.5;
+        opacity = Math.max(0, 1 - Math.abs(zDiff) * 6.5);
+        tx *= 2.2;
+        ty *= 2.2;
+      }
+
+      const blurPx = absD > 0.09 ? Math.min(4, (absD - 0.09) * 16) : 0;
+      el.style.transform = `translate3d(calc(-50% + ${tx.toFixed(1)}px), calc(-50% + ${ty.toFixed(1)}px), 0) scale(${scale.toFixed(3)})`;
+      el.style.opacity = opacity.toFixed(3);
+      el.style.zIndex = String(Math.round(100 - zDiff * 100));
+      el.style.filter = blurPx > 0.2 ? `blur(${blurPx.toFixed(1)}px)` : '';
+      el.style.pointerEvents = opacity > 0.38 && absD < 0.14 ? 'auto' : 'none';
+      el.classList.toggle('is-focal', absD < 0.09);
+    });
+
+    if (nearestIdx !== lastFocalIdx) {
+      lastFocalIdx = nearestIdx;
+      const w = TUNNEL_WORKS[nearestIdx];
+      if (hudIndex) hudIndex.textContent = w.index;
+      if (hudTitle) hudTitle.textContent = w.title;
+      if (hudCat) hudCat.textContent = w.cat;
+      if (hudCounter) hudCounter.textContent = `${nearestIdx + 1} of ${TUNNEL_WORKS.length} works`;
+    }
+  }
 
   function frame(now) {
     if (exited) return;
     const elapsed = now - tStart;
 
-    // Smoothly damp scroll progress toward scrollTarget
-    scrollProgress += (scrollTarget - scrollProgress) * 0.14;
-    if (scrollTarget >= 1 && scrollProgress > 0.88) {
-      completeExit();
-      return;
-    }
+    scrollProgress += (scrollTarget - scrollProgress) * 0.11;
 
     if (elapsed > 950) {
       if (preloader) preloader.classList.add('ghost');
       if (stage) stage.classList.add('visible');
     }
 
+    const heroFade = Math.max(0, 1 - scrollProgress * 8.5);
     if (stage) {
-      stage.style.transform = scrollProgress > 0.005 ? `scale(${(1 + scrollProgress * 0.09).toFixed(4)})` : '';
-      stage.style.opacity = elapsed > 950 ? String(Math.max(0, 1 - scrollProgress * 1.15)) : '0';
+      stage.style.transform = scrollProgress > 0.005 ? `scale(${(1 + Math.min(0.18, scrollProgress * 1.1)).toFixed(4)})` : '';
+      stage.style.opacity = elapsed > 950 ? String(heroFade) : '0';
+      stage.style.pointerEvents = heroFade > 0.2 ? 'auto' : 'none';
     }
 
     ctx.clearRect(0, 0, vw, vh);
     if (elapsed > 850) {
-      const fadeBg = Math.min(1, (elapsed - 850) / 500) * Math.max(0, 1 - scrollProgress * 1.1);
+      const fadeBg = Math.min(1, (elapsed - 850) / 500);
+      const starWarp = 1 + scrollProgress * 1.8;
       stars.forEach((s) => {
+        const dx = (s.x - 0.5) * starWarp + 0.5;
+        const dy = (s.y - 0.5) * starWarp + 0.5;
         ctx.fillStyle = `rgba(226, 232, 240, ${(s.a * fadeBg).toFixed(2)})`;
-        ctx.fillRect(s.x * vw, s.y * vh, s.r, s.r);
+        ctx.fillRect(dx * vw, dy * vh, s.r, s.r);
       });
 
-      // Soft dark portrait silhouette backing so the signature line passes cleanly behind the face/shoulders
-      const backGrad = ctx.createRadialGradient(
-        vw * 0.5, vh * 0.42, Math.min(vw, vh) * 0.08,
-        vw * 0.5, vh * 0.42, Math.min(vw, vh) * 0.28
-      );
-      backGrad.addColorStop(0, `rgba(7, 7, 9, ${(0.96 * fadeBg).toFixed(2)})`);
-      backGrad.addColorStop(0.68, `rgba(7, 7, 9, ${(0.88 * fadeBg).toFixed(2)})`);
-      backGrad.addColorStop(1, 'rgba(7, 7, 9, 0)');
-      ctx.fillStyle = backGrad;
-      ctx.beginPath();
-      ctx.ellipse(vw * 0.5, vh * 0.42, Math.min(vw, vh) * 0.24, Math.min(vw, vh) * 0.34, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      const mosaicElapsed = Math.max(0, elapsed - 950) / 2300;
-      const flyOut = Math.pow(scrollProgress, 1.3);
-      for (let i = 0; i < tiles.length; i++) {
-        const t = tiles[i];
-        const localP = Math.max(0, Math.min(1, (mosaicElapsed - t.delay) / (1 - t.delay)));
-        const eased = 1 - Math.pow(1 - localP, 3);
-        const ax = t.sx + (t.tx - t.sx) * eased;
-        const ay = t.sy + (t.ty - t.sy) * eased;
-        const x = ax + (t.fx - ax) * flyOut;
-        const y = ay + (t.fy - ay) * flyOut;
-        const s = t.size * (1 + flyOut * 2.2);
-        ctx.globalAlpha = fadeBg;
-        ctx.fillStyle = t.color;
+      const portraitFade = Math.max(0, 1 - scrollProgress * 5.5);
+      if (portraitFade > 0.01) {
+        const backGrad = ctx.createRadialGradient(
+          vw * 0.5, vh * 0.42, Math.min(vw, vh) * 0.08,
+          vw * 0.5, vh * 0.42, Math.min(vw, vh) * 0.28
+        );
+        backGrad.addColorStop(0, `rgba(5, 5, 5, ${(0.96 * fadeBg * portraitFade).toFixed(2)})`);
+        backGrad.addColorStop(0.68, `rgba(5, 5, 5, ${(0.88 * fadeBg * portraitFade).toFixed(2)})`);
+        backGrad.addColorStop(1, 'rgba(5, 5, 5, 0)');
+        ctx.fillStyle = backGrad;
         ctx.beginPath();
-        ctx.arc(x, y, s, 0, Math.PI * 2);
+        ctx.ellipse(vw * 0.5, vh * 0.42, Math.min(vw, vh) * 0.24, Math.min(vw, vh) * 0.34, 0, 0, Math.PI * 2);
         ctx.fill();
+
+        const mosaicElapsed = Math.max(0, elapsed - 950) / 2300;
+        const flyOut = Math.pow(Math.min(1, scrollProgress * 6.5), 1.3);
+        for (let i = 0; i < tiles.length; i++) {
+          const t = tiles[i];
+          const localP = Math.max(0, Math.min(1, (mosaicElapsed - t.delay) / (1 - t.delay)));
+          const eased = 1 - Math.pow(1 - localP, 3);
+          const ax = t.sx + (t.tx - t.sx) * eased;
+          const ay = t.sy + (t.ty - t.sy) * eased;
+          const x = ax + (t.fx - ax) * flyOut;
+          const y = ay + (t.fy - ay) * flyOut;
+          const s = t.size * (1 + flyOut * 2.2);
+          ctx.globalAlpha = fadeBg * portraitFade;
+          ctx.fillStyle = t.color;
+          ctx.beginPath();
+          ctx.arc(x, y, s, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
       }
-      ctx.globalAlpha = 1;
     }
 
     if (sigSvg && sigPath && sigLen && elapsed > 1150) {
       sigSvg.classList.add('active');
-      sigSvg.style.opacity = String(Math.max(0, 1 - scrollProgress * 1.4));
+      sigSvg.style.opacity = String(heroFade);
       const sigP = Math.min(1, (elapsed - 1150) / 2400);
       const drawAt = sigLen * sigP;
       sigPath.style.strokeDashoffset = String((sigLen - drawAt).toFixed(1));
@@ -303,19 +575,28 @@ function escapeHtml(str) {
       }
     }
 
+    updateTunnelCards();
     rafId = requestAnimationFrame(frame);
   }
 
   rafId = requestAnimationFrame(frame);
   window.addEventListener('resize', resize, { passive: true });
-  if (skipBtn) skipBtn.addEventListener('click', () => { scrollTarget = 1; completeExit(); });
+  if (skipBtn) skipBtn.addEventListener('click', () => { scrollTarget = WORK_Z[0]; });
+  if (backHomeBtn) backHomeBtn.addEventListener('click', () => { closeDrawer(); scrollTarget = 0; });
+  if (enterSiteBtn) enterSiteBtn.addEventListener('click', completeExit);
   document.addEventListener('keydown', (e) => {
     if (exited) return;
+    if (drawerEl && drawerEl.classList.contains('open')) {
+      if (e.key === 'Escape') closeDrawer();
+      return;
+    }
     if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
       e.preventDefault();
-      triggerScrollOpen(0.45);
-    } else if (e.key === 'Escape' || e.key === 'Enter') {
-      scrollTarget = 1;
+      nudgeTunnel(0.14);
+    } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+      e.preventDefault();
+      nudgeTunnel(-0.14);
+    } else if (e.key === 'Escape') {
       completeExit();
     }
   });
