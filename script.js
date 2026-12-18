@@ -191,7 +191,15 @@ function escapeHtml(str) {
     octx.fillRect(0, 0, 64, 42);
     const img = new Image();
     img.onload = () => {
+      octx.clearRect(0, 0, 64, 42);
+      octx.fillStyle = '#18181e';
+      octx.fillRect(0, 0, 64, 42);
+      octx.filter = 'saturate(0.32) brightness(0.78) contrast(1.08)';
       octx.drawImage(img, 0, 0, 64, 42);
+      octx.filter = 'none';
+      octx.strokeStyle = 'rgba(255, 255, 255, 0.26)';
+      octx.lineWidth = 1.5;
+      octx.strokeRect(0.75, 0.75, 62.5, 40.5);
     };
     img.src = src;
     return off;
