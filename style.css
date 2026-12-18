@@ -174,16 +174,27 @@ body.vadim-locked {
   transform: scale(1.22);
 }
 
+.vadim-mono-svg {
+  animation: vadimMonoScale 1.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
 .vadim-mono-stroke {
-  stroke-dasharray: 220;
-  stroke-dashoffset: 220;
-  animation: vadimDrawMono 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  stroke-dasharray: 160;
+  stroke-dashoffset: 160;
+  animation: vadimDrawMono 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .vadim-mono-notch {
-  stroke-dasharray: 40;
-  stroke-dashoffset: 40;
-  animation: vadimDrawNotch 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+  stroke-dasharray: 160;
+  stroke-dashoffset: 160;
+  animation: vadimDrawNotch 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.42s forwards;
+}
+
+@keyframes vadimMonoScale {
+  0% { transform: scale(0.88); opacity: 0.2; }
+  30% { transform: scale(1); opacity: 1; }
+  85% { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(1.08); opacity: 1; }
 }
 
 @keyframes vadimDrawMono {

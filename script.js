@@ -535,7 +535,7 @@ function escapeHtml(str) {
 
     scrollProgress += (scrollTarget - scrollProgress) * 0.11;
 
-    if (elapsed > 950) {
+    if (elapsed > 1550) {
       if (preloader) preloader.classList.add('ghost');
       if (stage) stage.classList.add('visible');
     }
@@ -543,13 +543,13 @@ function escapeHtml(str) {
     const heroFade = Math.max(0, 1 - scrollProgress * 8.5);
     if (stage) {
       stage.style.transform = scrollProgress > 0.005 ? `scale(${(1 + Math.min(0.18, scrollProgress * 1.1)).toFixed(4)})` : '';
-      stage.style.opacity = elapsed > 950 ? String(heroFade) : '0';
+      stage.style.opacity = elapsed > 1550 ? String(heroFade) : '0';
       stage.style.pointerEvents = heroFade > 0.2 ? 'auto' : 'none';
     }
 
     ctx.clearRect(0, 0, vw, vh);
-    if (elapsed > 850) {
-      const fadeBg = Math.min(1, (elapsed - 850) / 500);
+    if (elapsed > 1450) {
+      const fadeBg = Math.min(1, (elapsed - 1450) / 500);
       const starWarp = 1 + scrollProgress * 1.8;
       stars.forEach((s) => {
         const dx = (s.x - 0.5) * starWarp + 0.5;
@@ -574,7 +574,7 @@ function escapeHtml(str) {
         ctx.fill();
       }
 
-      const mosaicElapsed = Math.max(0, elapsed - 950) / 2300;
+      const mosaicElapsed = Math.max(0, elapsed - 1550) / 2300;
       const cxMid = vw * 0.5;
       const cyMid = vh * 0.46;
       const stride = slideMorph > 0.2 ? 3 : 1; // Keep 3D miniature slide field crisp & fast
@@ -613,10 +613,10 @@ function escapeHtml(str) {
       ctx.globalAlpha = 1;
     }
 
-    if (sigSvg && sigPath && sigLen && elapsed > 1150) {
+    if (sigSvg && sigPath && sigLen && elapsed > 1750) {
       sigSvg.classList.add('active');
       sigSvg.style.opacity = String(heroFade);
-      const sigP = Math.min(1, (elapsed - 1150) / 2400);
+      const sigP = Math.min(1, (elapsed - 1750) / 2400);
       const drawAt = sigLen * sigP;
       sigPath.style.strokeDashoffset = String((sigLen - drawAt).toFixed(1));
       if (sigTip) {
