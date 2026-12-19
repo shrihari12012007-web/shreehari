@@ -1230,11 +1230,10 @@ if (openSourceSection) {
 
     const rect = openSourceSection.getBoundingClientRect();
     const vh = window.innerHeight || 900;
-    if (rect.top > vh * 0.85 || rect.bottom < vh * 0.1) return;
+    const travel = Math.max(1, openSourceSection.offsetHeight - vh);
+    if (rect.top > vh || rect.bottom < 0) return;
 
-    const start = vh * 0.78;
-    const end = -Math.max(120, rect.height * 0.25);
-    const p = Math.max(0, Math.min(0.999, (start - rect.top) / (start - end)));
+    const p = Math.max(0, Math.min(0.999, -rect.top / travel));
     const targetIdx = Math.min(total - 1, Math.floor(p * total));
     if (targetIdx !== activeSlide) {
       goToSlide(targetIdx);

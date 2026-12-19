@@ -2203,10 +2203,21 @@ body.vadim-locked {
   color: var(--ink-mid);
 }
 
-/* ── 4. OPEN SOURCE CAROUSEL (Exact Testimonials layout + #A89CF8 80px arrows!) ── */
+/* ── 4. OPEN SOURCE CAROUSEL (Sticky scroll-pinned right-to-left slideshow!) ── */
 .carousel-section {
+  position: relative;
   background: var(--white);
-  padding: 96px 0 96px;
+  min-height: 260vh;
+  padding: 0;
+}
+
+.carousel-sticky-pin {
+  position: sticky;
+  top: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 96px 0 64px;
 }
 
 .carousel-header {
@@ -3295,9 +3306,16 @@ body.drive-mode-active .back-to-top { display: none !important; }
   .about-section,
   .projects-section,
   .experience-section,
-  .carousel-section,
   .faq-section {
     padding: 72px 0;
+  }
+  .carousel-section {
+    min-height: 220vh;
+    padding: 0;
+  }
+  .carousel-sticky-pin {
+    min-height: 100svh;
+    padding: 72px 0 48px;
   }
   .about-grid,
   .skills-block {
