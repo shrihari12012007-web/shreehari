@@ -174,34 +174,33 @@ function escapeHtml(str) {
   portraitImg.onerror = buildFallbackPortrait;
   portraitImg.src = 'photo.jpg';
 
-  const SLIDE_SRCS = [
-    'img/projects/nova-cuts.svg',
-    'img/projects/panda-ai.svg',
-    'img/projects/hand-gesture.svg',
-    'img/projects/srinidhi-eye-care.svg',
-    'img/projects/strategy-tracker.svg',
-    'img/projects/study-hub.svg'
+  const LIGHT_SLIDE_PALETTES = [
+    { bg: '#F7F3E9', ink: '#141418', accent: '#EAB308', label: 'NC' },
+    { bg: '#E9F1FE', ink: '#111827', accent: '#3B82F6', label: 'AI' },
+    { bg: '#E6F7EF', ink: '#0F172A', accent: '#10B981', label: 'CV' },
+    { bg: '#EFEAFE', ink: '#18181B', accent: '#8B5CF6', label: 'EC' },
+    { bg: '#FDEEE8', ink: '#18181B', accent: '#F97316', label: 'ST' },
+    { bg: '#FBF2D6', ink: '#141418', accent: '#CA8A04', label: 'SH' }
   ];
-  const slideThumbs = SLIDE_SRCS.map((src) => {
+  const slideThumbs = LIGHT_SLIDE_PALETTES.map((pal) => {
     const off = document.createElement('canvas');
     off.width = 64;
     off.height = 42;
     const octx = off.getContext('2d');
-    octx.fillStyle = '#141418';
+    octx.fillStyle = pal.bg;
     octx.fillRect(0, 0, 64, 42);
-    const img = new Image();
-    img.onload = () => {
-      octx.clearRect(0, 0, 64, 42);
-      octx.fillStyle = '#18181e';
-      octx.fillRect(0, 0, 64, 42);
-      octx.filter = 'saturate(0.32) brightness(0.78) contrast(1.08)';
-      octx.drawImage(img, 0, 0, 64, 42);
-      octx.filter = 'none';
-      octx.strokeStyle = 'rgba(255, 255, 255, 0.26)';
-      octx.lineWidth = 1.5;
-      octx.strokeRect(0.75, 0.75, 62.5, 40.5);
-    };
-    img.src = src;
+    octx.fillStyle = pal.accent;
+    octx.fillRect(6, 7, 14, 3);
+    octx.fillStyle = pal.ink;
+    octx.font = 'bold 11px Georgia, serif';
+    octx.textAlign = 'center';
+    octx.textBaseline = 'middle';
+    octx.fillText(pal.label, 32, 23);
+    octx.fillStyle = 'rgba(20, 20, 24, 0.18)';
+    octx.fillRect(16, 33, 32, 2);
+    octx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+    octx.lineWidth = 1.5;
+    octx.strokeRect(0.75, 0.75, 62.5, 40.5);
     return off;
   });
 
@@ -452,7 +451,7 @@ function escapeHtml(str) {
     if (drawerEl && drawerEl.classList.contains('open')) return;
     scrollTarget = Math.max(0, Math.min(1.16, scrollTarget + delta));
     if (!tunnelStayMode && delta > 0 && scrollTarget >= 0.06) {
-      scrollTarget = 0.28;
+      scrollTarget = 0.42;
     } else if (scrollTarget >= 1.12) {
       completeExit();
     }
@@ -479,7 +478,7 @@ function escapeHtml(str) {
 
   function updateTunnelCards() {
     if (!tunnelEl) return;
-    const inTunnel = scrollProgress > 0.025;
+    const inTunnel = tunnelStayMode && scrollProgress > 0.025;
     tunnelEl.classList.toggle('active', inTunnel);
     tunnelEl.setAttribute('aria-hidden', inTunnel ? 'false' : 'true');
     if (!inTunnel) {
@@ -632,7 +631,7 @@ function escapeHtml(str) {
       }
     }
 
-    if (!tunnelStayMode && scrollTarget >= 0.28 && scrollProgress >= 0.22) {
+    if (!tunnelStayMode && scrollTarget >= 0.42 && scrollProgress >= 0.34) {
       completeExit();
       return;
     }
@@ -643,7 +642,7 @@ function escapeHtml(str) {
 
   rafId = requestAnimationFrame(frame);
   window.addEventListener('resize', resize, { passive: true });
-  if (skipBtn) skipBtn.addEventListener('click', () => { scrollTarget = tunnelStayMode ? WORK_Z[0] : 0.28; });
+  if (skipBtn) skipBtn.addEventListener('click', () => { scrollTarget = tunnelStayMode ? WORK_Z[0] : 0.42; });
   if (backHomeBtn) backHomeBtn.addEventListener('click', () => { closeDrawer(); scrollTarget = 0; });
   if (enterSiteBtn) enterSiteBtn.addEventListener('click', completeExit);
   document.addEventListener('keydown', (e) => {
