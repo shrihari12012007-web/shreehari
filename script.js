@@ -1220,7 +1220,6 @@ if (openSourceSection) {
   let osTicking = false;
   updateOpenSourceOnScroll = () => {
     osTicking = false;
-    if (document.body.classList.contains('vadim-locked')) return;
     const slides = repoTrack ? repoTrack.querySelectorAll('.repo-slide') : [];
     const total = slides.length;
     if (!total) return;
@@ -1228,7 +1227,7 @@ if (openSourceSection) {
     const rect = openSourceSection.getBoundingClientRect();
     const vh = window.innerHeight || 900;
     const travel = Math.max(1, openSourceSection.offsetHeight - vh);
-    const p = Math.max(0, Math.min(1, (-rect.top / travel) * 1.06));
+    const p = Math.max(0, Math.min(1, (-rect.top / travel) * 1.08));
     const pos = p * Math.max(1, total - 1);
 
     slides.forEach((slide, i) => {

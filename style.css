@@ -2296,15 +2296,11 @@ body.vadim-locked {
 
 .carousel-viewport {
   position: relative;
-  width: 100vw;
-  max-width: none;
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
+  width: 100%;
   min-height: 360px;
   padding: 20px 0 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  margin: 0;
+  display: block;
   overflow-x: clip;
   overflow-y: visible;
   -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, #000 7%, #000 93%, rgba(0, 0, 0, 0) 100%);
@@ -3358,11 +3354,10 @@ body.drive-mode-active .back-to-top { display: none !important; }
     display: block;
   }
   .carousel-viewport {
-    width: 100vw;
+    width: 100%;
     min-height: 310px;
     padding: 16px 0 28px;
-    margin-left: calc(50% - 50vw);
-    margin-right: calc(50% - 50vw);
+    margin: 0;
   }
   .repo-slide {
     width: calc(100vw - 32px);
