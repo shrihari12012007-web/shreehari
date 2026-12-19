@@ -1,10 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
-  <rect width="800" height="520" fill="#16161C"/>
-  <g transform="translate(400,224)" stroke="#FFFFFF" stroke-width="4">
-    <rect x="-88" y="-62" width="176" height="32" rx="8" fill="rgba(255,255,255,0.08)"/>
-    <rect x="-66" y="-16" width="132" height="32" rx="8" fill="rgba(255,255,255,0.18)"/>
-    <rect x="-44" y="30" width="88" height="32" rx="8" fill="#FFFFFF"/>
+  <defs>
+    <linearGradient id="skyBg" x1="0" y1="0" x2="800" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EDF3FD"/>
+      <stop offset="100%" stop-color="#D9E6FA"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#skyBg)"/>
+  <g transform="translate(400,224)" stroke="#131B2E" stroke-width="4">
+    <rect x="-88" y="-62" width="176" height="32" rx="8" fill="rgba(19,27,46,0.08)"/>
+    <rect x="-66" y="-16" width="132" height="32" rx="8" fill="rgba(19,27,46,0.18)"/>
+    <rect x="-44" y="30" width="88" height="32" rx="8" fill="#131B2E"/>
   </g>
-  <text x="400" y="394" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="600" font-size="34" fill="#FFFFFF">Study Resource Hub</text>
-  <text x="400" y="426" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="500" font-size="13" letter-spacing="4.5" fill="rgba(255,255,255,0.52)">CS CURRICULUM</text>
+  <text x="400" y="394" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="600" font-size="34" fill="#131B2E">Study Resource Hub</text>
+  <text x="400" y="426" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="600" font-size="13" letter-spacing="4.5" fill="rgba(19,27,46,0.58)">CS CURRICULUM</text>
 </svg>

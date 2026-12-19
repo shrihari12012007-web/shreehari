@@ -450,8 +450,8 @@ function escapeHtml(str) {
     if (exited) return;
     if (drawerEl && drawerEl.classList.contains('open')) return;
     scrollTarget = Math.max(0, Math.min(1.16, scrollTarget + delta));
-    if (!tunnelStayMode && delta > 0 && scrollTarget >= 0.06) {
-      scrollTarget = 0.42;
+    if (!tunnelStayMode && delta > 0 && scrollTarget >= 0.05) {
+      scrollTarget = 0.56;
     } else if (scrollTarget >= 1.12) {
       completeExit();
     }
@@ -478,7 +478,7 @@ function escapeHtml(str) {
 
   function updateTunnelCards() {
     if (!tunnelEl) return;
-    const inTunnel = tunnelStayMode && scrollProgress > 0.025;
+    const inTunnel = scrollProgress > 0.025;
     tunnelEl.classList.toggle('active', inTunnel);
     tunnelEl.setAttribute('aria-hidden', inTunnel ? 'false' : 'true');
     if (!inTunnel) {
@@ -606,7 +606,7 @@ function escapeHtml(str) {
           const x = ax + (targetX - ax) * slideMorph;
           const y = ay + (targetY - ay) * slideMorph;
 
-          const slideW = (10 + (1 - rawZ) * 26) * slideMorph;
+          const slideW = (18 + (1 - rawZ) * 38) * slideMorph;
           const slideH = slideW * 0.65;
           const thumb = slideThumbs[i % slideThumbs.length];
 
@@ -631,7 +631,7 @@ function escapeHtml(str) {
       }
     }
 
-    if (!tunnelStayMode && scrollTarget >= 0.42 && scrollProgress >= 0.34) {
+    if (!tunnelStayMode && scrollTarget >= 0.56 && scrollProgress >= 0.48) {
       completeExit();
       return;
     }
@@ -642,7 +642,7 @@ function escapeHtml(str) {
 
   rafId = requestAnimationFrame(frame);
   window.addEventListener('resize', resize, { passive: true });
-  if (skipBtn) skipBtn.addEventListener('click', () => { scrollTarget = tunnelStayMode ? WORK_Z[0] : 0.42; });
+  if (skipBtn) skipBtn.addEventListener('click', () => { scrollTarget = tunnelStayMode ? WORK_Z[0] : 0.56; });
   if (backHomeBtn) backHomeBtn.addEventListener('click', () => { closeDrawer(); scrollTarget = 0; });
   if (enterSiteBtn) enterSiteBtn.addEventListener('click', completeExit);
   document.addEventListener('keydown', (e) => {

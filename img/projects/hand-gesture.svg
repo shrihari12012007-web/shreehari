@@ -1,6 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
-  <rect width="800" height="520" fill="#0B1813"/>
-  <g stroke="rgba(167,243,208,0.55)" stroke-width="2.4" stroke-linecap="round">
+  <defs>
+    <linearGradient id="mintBg" x1="0" y1="0" x2="800" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E7F8F0"/>
+      <stop offset="100%" stop-color="#C9EFE0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#mintBg)"/>
+  <g stroke="rgba(13,59,46,0.52)" stroke-width="2.6" stroke-linecap="round">
     <line x1="400" y1="304" x2="342" y2="236"/>
     <line x1="342" y1="236" x2="318" y2="174"/>
     <line x1="400" y1="304" x2="372" y2="208"/>
@@ -12,7 +18,7 @@
     <line x1="400" y1="304" x2="466" y2="236"/>
     <line x1="466" y1="236" x2="492" y2="176"/>
   </g>
-  <g fill="#FFFFFF">
+  <g fill="#0D3B2E">
     <circle cx="400" cy="304" r="6"/>
     <circle cx="342" cy="236" r="4.5"/><circle cx="318" cy="174" r="5"/>
     <circle cx="372" cy="208" r="4.5"/><circle cx="366" cy="128" r="5"/>
@@ -20,6 +26,6 @@
     <circle cx="438" cy="210" r="4.5"/><circle cx="452" cy="132" r="5"/>
     <circle cx="466" cy="236" r="4.5"/><circle cx="492" cy="176" r="5"/>
   </g>
-  <text x="400" y="394" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="600" font-size="34" fill="#FFFFFF">Gesture Camera</text>
-  <text x="400" y="426" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="500" font-size="13" letter-spacing="4.5" fill="rgba(167,243,208,0.65)">21-LANDMARK VISION</text>
+  <text x="400" y="394" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="600" font-size="34" fill="#0D3B2E">Gesture Camera</text>
+  <text x="400" y="426" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="600" font-size="13" letter-spacing="4.5" fill="rgba(13,59,46,0.62)">21-LANDMARK VISION</text>
 </svg>
