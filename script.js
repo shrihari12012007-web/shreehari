@@ -1210,8 +1210,44 @@ function goToSlide(index) {
   }
 }
 
-if (repoPrevBtn) repoPrevBtn.addEventListener('click', () => goToSlide(activeSlide - 1));
-if (repoNextBtn) repoNextBtn.addEventListener('click', () => goToSlide(activeSlide + 1));
+let lastManualSlideAt = 0;
+if (repoPrevBtn) repoPrevBtn.addEventListener('click', () => { lastManualSlideAt = performance.now(); goToSlide(activeSlide - 1); });
+if (repoNextBtn) repoNextBtn.addEventListener('click', () => { lastManualSlideAt = performance.now(); goToSlide(activeSlide + 1); });
+if (repoDotsEl) {
+  repoDotsEl.addEventListener('click', () => { lastManualSlideAt = performance.now(); });
+}
+
+// Advance Open Source slides one by one (right to left) as the user scrolls through #opensource
+const openSourceSection = document.getElementById('opensource');
+if (openSourceSection) {
+  let osTicking = false;
+  const updateOpenSourceOnScroll = () => {
+    osTicking = false;
+    if (document.body.classList.contains('vadim-locked')) return;
+    if (performance.now() - lastManualSlideAt < 1200) return;
+    const total = carouselRepos.length;
+    if (!total) return;
+
+    const rect = openSourceSection.getBoundingClientRect();
+    const vh = window.innerHeight || 900;
+    if (rect.top > vh * 0.85 || rect.bottom < vh * 0.1) return;
+
+    const start = vh * 0.78;
+    const end = -Math.max(120, rect.height * 0.25);
+    const p = Math.max(0, Math.min(0.999, (start - rect.top) / (start - end)));
+    const targetIdx = Math.min(total - 1, Math.floor(p * total));
+    if (targetIdx !== activeSlide) {
+      goToSlide(targetIdx);
+    }
+  };
+
+  window.addEventListener('scroll', () => {
+    if (!osTicking) {
+      osTicking = true;
+      requestAnimationFrame(updateOpenSourceOnScroll);
+    }
+  }, { passive: true });
+}
 
 // Render verified fallback immediately so the carousel is never blank
 renderCarousel(FALLBACK_REPOS);
