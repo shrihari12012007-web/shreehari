@@ -449,10 +449,9 @@ function escapeHtml(str) {
   function nudgeTunnel(delta) {
     if (exited) return;
     if (drawerEl && drawerEl.classList.contains('open')) return;
-    scrollTarget = Math.max(0, Math.min(1.16, scrollTarget + delta));
-    if (!tunnelStayMode && delta > 0 && scrollTarget >= 0.05) {
-      scrollTarget = 0.56;
-    } else if (scrollTarget >= 1.12) {
+    const maxTarget = tunnelStayMode ? 1.16 : 0.64;
+    scrollTarget = Math.max(0, Math.min(maxTarget, scrollTarget + delta));
+    if (tunnelStayMode && scrollTarget >= 1.12) {
       completeExit();
     }
   }
@@ -460,7 +459,7 @@ function escapeHtml(str) {
   window.addEventListener('wheel', (e) => {
     if (exited) return;
     if (drawerEl && drawerEl.classList.contains('open')) return;
-    nudgeTunnel(e.deltaY / 1500);
+    nudgeTunnel(e.deltaY / 2800);
   }, { passive: true });
 
   window.addEventListener('touchstart', (e) => {
@@ -473,7 +472,7 @@ function escapeHtml(str) {
     if (drawerEl && drawerEl.classList.contains('open')) return;
     const dy = touchStartY - e.touches[0].clientY;
     touchStartY = e.touches[0].clientY;
-    nudgeTunnel(dy / 780);
+    nudgeTunnel(dy / 1400);
   }, { passive: true });
 
   function updateTunnelCards() {
@@ -537,7 +536,7 @@ function escapeHtml(str) {
     if (exited) return;
     const elapsed = now - tStart;
 
-    scrollProgress += (scrollTarget - scrollProgress) * 0.11;
+    scrollProgress += (scrollTarget - scrollProgress) * 0.042;
 
     if (elapsed > 1550) {
       if (preloader) preloader.classList.add('ghost');
@@ -631,7 +630,7 @@ function escapeHtml(str) {
       }
     }
 
-    if (!tunnelStayMode && scrollTarget >= 0.56 && scrollProgress >= 0.48) {
+    if (!tunnelStayMode && scrollProgress >= 0.58) {
       completeExit();
       return;
     }
@@ -642,7 +641,7 @@ function escapeHtml(str) {
 
   rafId = requestAnimationFrame(frame);
   window.addEventListener('resize', resize, { passive: true });
-  if (skipBtn) skipBtn.addEventListener('click', () => { scrollTarget = tunnelStayMode ? WORK_Z[0] : 0.56; });
+  if (skipBtn) skipBtn.addEventListener('click', () => { scrollTarget = tunnelStayMode ? WORK_Z[0] : 0.64; });
   if (backHomeBtn) backHomeBtn.addEventListener('click', () => { closeDrawer(); scrollTarget = 0; });
   if (enterSiteBtn) enterSiteBtn.addEventListener('click', completeExit);
   document.addEventListener('keydown', (e) => {
