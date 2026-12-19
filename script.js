@@ -427,14 +427,17 @@ function escapeHtml(str) {
     closeDrawer();
     intro.classList.add('exiting');
     document.body.classList.remove('vadim-locked');
+    window.scrollTo(0, 0);
     setTimeout(() => {
       if (rafId) cancelAnimationFrame(rafId);
       intro.style.display = 'none';
     }, 660);
   }
 
-  window.openVadimShowcase = () => {
+  let tunnelStayMode = false;
+  window.openVadimShowcase = (keepTunnel = false) => {
     exited = false;
+    tunnelStayMode = Boolean(keepTunnel);
     scrollTarget = 0;
     scrollProgress = 0;
     intro.style.display = '';
@@ -448,7 +451,9 @@ function escapeHtml(str) {
     if (exited) return;
     if (drawerEl && drawerEl.classList.contains('open')) return;
     scrollTarget = Math.max(0, Math.min(1.16, scrollTarget + delta));
-    if (scrollTarget >= 1.12) {
+    if (!tunnelStayMode && delta > 0 && scrollTarget >= 0.06) {
+      scrollTarget = 0.28;
+    } else if (scrollTarget >= 1.12) {
       completeExit();
     }
   }
@@ -627,13 +632,18 @@ function escapeHtml(str) {
       }
     }
 
+    if (!tunnelStayMode && scrollTarget >= 0.28 && scrollProgress >= 0.22) {
+      completeExit();
+      return;
+    }
+
     updateTunnelCards();
     rafId = requestAnimationFrame(frame);
   }
 
   rafId = requestAnimationFrame(frame);
   window.addEventListener('resize', resize, { passive: true });
-  if (skipBtn) skipBtn.addEventListener('click', () => { scrollTarget = WORK_Z[0]; });
+  if (skipBtn) skipBtn.addEventListener('click', () => { scrollTarget = tunnelStayMode ? WORK_Z[0] : 0.28; });
   if (backHomeBtn) backHomeBtn.addEventListener('click', () => { closeDrawer(); scrollTarget = 0; });
   if (enterSiteBtn) enterSiteBtn.addEventListener('click', completeExit);
   document.addEventListener('keydown', (e) => {
