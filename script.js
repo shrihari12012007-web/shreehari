@@ -1157,7 +1157,7 @@ function renderCarousel(repos) {
   activeSlide = 0;
   if (!repoTrack || !repoDotsEl) return;
 
-  repoTrack.innerHTML = repos.map((r, i) => {
+  const slidesHtml = repos.map((r, i) => {
     const lang = r.language || 'Code';
     const dotCls = (LANG_CLASS[lang] && LANG_CLASS[lang].dot) || 'dot-other';
     const desc = r.description || 'Public engineering repository by Shree Hari S B.';
@@ -1181,6 +1181,8 @@ function renderCarousel(repos) {
     `;
   }).join('');
 
+  repoTrack.innerHTML = `<div class="repo-scroll-track" id="repoScrollTrack">${slidesHtml}</div>`;
+
   repoDotsEl.innerHTML = repos.map((r, i) => (
     `<button type="button" class="carousel-dot${i === 0 ? ' active' : ''}" data-dot="${i}" aria-label="Show ${escapeHtml(r.name)}"></button>`
   )).join('');
@@ -1193,15 +1195,16 @@ function renderCarousel(repos) {
 function goToSlide(index) {
   if (!repoTrack || carouselRepos.length === 0) return;
   const total = carouselRepos.length;
-  const prevIdx = activeSlide;
   activeSlide = ((index % total) + total) % total;
 
-  const slides = repoTrack.querySelectorAll('.repo-slide');
-  slides.forEach((s, i) => {
-    s.classList.remove('active', 'prev-exit');
-    if (i === activeSlide) s.classList.add('active');
-    else if (i === prevIdx) s.classList.add('prev-exit');
-  });
+  const openSec = document.getElementById('opensource');
+  if (openSec && total > 1) {
+    const vh = window.innerHeight || 900;
+    const travel = Math.max(1, openSec.offsetHeight - vh);
+    const secTop = openSec.getBoundingClientRect().top + window.scrollY;
+    const targetY = secTop + (activeSlide / (total - 1)) * travel;
+    window.scrollTo({ top: targetY, behavior: 'smooth' });
+  }
 
   if (repoDotsEl) {
     repoDotsEl.querySelectorAll('.carousel-dot').forEach((d, i) => {
@@ -1210,33 +1213,34 @@ function goToSlide(index) {
   }
 }
 
-let lastManualSlideAt = 0;
-if (repoPrevBtn) repoPrevBtn.addEventListener('click', () => { lastManualSlideAt = performance.now(); goToSlide(activeSlide - 1); });
-if (repoNextBtn) repoNextBtn.addEventListener('click', () => { lastManualSlideAt = performance.now(); goToSlide(activeSlide + 1); });
-if (repoDotsEl) {
-  repoDotsEl.addEventListener('click', () => { lastManualSlideAt = performance.now(); });
-}
-
-// Advance Open Source slides one by one (right to left) as the user scrolls through #opensource
+// Move Open Source cards continuously from right to left as the user scrolls down #opensource
 const openSourceSection = document.getElementById('opensource');
 if (openSourceSection) {
   let osTicking = false;
   const updateOpenSourceOnScroll = () => {
     osTicking = false;
     if (document.body.classList.contains('vadim-locked')) return;
-    if (performance.now() - lastManualSlideAt < 1200) return;
+    const scrollTrack = document.getElementById('repoScrollTrack');
     const total = carouselRepos.length;
-    if (!total) return;
+    if (!scrollTrack || !repoTrack || !total) return;
 
     const rect = openSourceSection.getBoundingClientRect();
     const vh = window.innerHeight || 900;
     const travel = Math.max(1, openSourceSection.offsetHeight - vh);
     if (rect.top > vh || rect.bottom < 0) return;
 
-    const p = Math.max(0, Math.min(0.999, -rect.top / travel));
+    const p = Math.max(0, Math.min(1, -rect.top / travel));
+    const maxShift = Math.max(0, scrollTrack.scrollWidth - repoTrack.clientWidth);
+    scrollTrack.style.transform = `translate3d(${(-p * maxShift).toFixed(1)}px, 0, 0)`;
+
     const targetIdx = Math.min(total - 1, Math.floor(p * total));
     if (targetIdx !== activeSlide) {
-      goToSlide(targetIdx);
+      activeSlide = targetIdx;
+      if (repoDotsEl) {
+        repoDotsEl.querySelectorAll('.carousel-dot').forEach((d, i) => {
+          d.classList.toggle('active', i === activeSlide);
+        });
+      }
     }
   };
 

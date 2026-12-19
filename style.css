@@ -2296,21 +2296,36 @@ body.vadim-locked {
 
 .carousel-viewport {
   position: relative;
-  width: min(992px, 100%);
-  min-height: 416px;
-  padding: 28px 36px 48px;
-  margin: -28px -36px 0;
+  width: 100vw;
+  max-width: none;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding: 20px 0 36px;
+  display: block;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, #000 7%, #000 93%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, #000 7%, #000 93%, rgba(0, 0, 0, 0) 100%);
+}
+
+.repo-scroll-track {
   display: flex;
   align-items: stretch;
-  justify-content: center;
-  overflow: hidden;
+  gap: 28px;
+  width: max-content;
+  padding-left: 52vw;
+  padding-right: 12vw;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
 }
 
 .repo-slide {
-  position: absolute;
-  inset: 28px 36px 48px;
-  padding: 52px 68px;
-  border-radius: 40px;
+  position: relative;
+  inset: auto;
+  flex-shrink: 0;
+  width: min(620px, 82vw);
+  min-height: 300px;
+  padding: 44px 48px;
+  border-radius: 36px;
   background: linear-gradient(145deg, #16161e 0%, #0f0f15 100%);
   border: 1px solid rgba(255, 255, 255, 0.11);
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.52);
@@ -2319,10 +2334,10 @@ body.vadim-locked {
   align-items: center;
   justify-content: center;
   text-align: center;
-  opacity: 0;
-  transform: translateX(48px) scale(0.96);
-  pointer-events: none;
-  transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 /* Smoked obsidian / graphite tonal variants per Open Source slide */
@@ -3347,30 +3362,27 @@ body.drive-mode-active .back-to-top { display: none !important; }
     border-radius: 28px;
   }
   .repo-carousel {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
+    display: block;
   }
   .carousel-viewport {
-    grid-row: 1;
-    grid-column: 1 / -1;
-    width: 100%;
-    min-height: 320px;
-    padding: 18px 8px 34px;
-    margin: -18px -8px 0;
+    width: 100vw;
+    min-height: 0;
+    padding: 16px 0 28px;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+  }
+  .repo-scroll-track {
+    gap: 16px;
+    padding-left: 20vw;
+    padding-right: 8vw;
   }
   .repo-slide {
-    inset: 18px 8px 34px;
+    inset: auto;
+    width: min(330px, 84vw);
+    min-height: 250px;
+    padding: 28px 24px;
+    border-radius: 28px;
   }
-  .carousel-arrow.prev,
-  .carousel-arrow.next {
-    grid-row: 2;
-    margin: 0;
-    width: 52px;
-    height: 52px;
-  }
-  .carousel-arrow.prev { grid-column: 1; justify-self: end; }
-  .carousel-arrow.next { grid-column: 2; justify-self: start; }
   .carousel-dots { margin-top: 18px; }
   .faq-circle {
     width: 44px;
