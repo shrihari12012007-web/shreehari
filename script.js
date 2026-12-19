@@ -1157,7 +1157,7 @@ function renderCarousel(repos) {
   activeSlide = 0;
   if (!repoTrack || !repoDotsEl) return;
 
-  const slidesHtml = repos.map((r, i) => {
+  repoTrack.innerHTML = repos.map((r, i) => {
     const lang = r.language || 'Code';
     const dotCls = (LANG_CLASS[lang] && LANG_CLASS[lang].dot) || 'dot-other';
     const desc = r.description || 'Public engineering repository by Shree Hari S B.';
@@ -1181,8 +1181,6 @@ function renderCarousel(repos) {
     `;
   }).join('');
 
-  repoTrack.innerHTML = `<div class="repo-scroll-track" id="repoScrollTrack">${slidesHtml}</div>`;
-
   repoDotsEl.innerHTML = repos.map((r, i) => (
     `<button type="button" class="carousel-dot${i === 0 ? ' active' : ''}" data-dot="${i}" aria-label="Show ${escapeHtml(r.name)}"></button>`
   )).join('');
@@ -1190,6 +1188,8 @@ function renderCarousel(repos) {
   repoDotsEl.querySelectorAll('.carousel-dot').forEach((dot) => {
     dot.addEventListener('click', () => goToSlide(Number(dot.getAttribute('data-dot') || 0)));
   });
+
+  if (typeof updateOpenSourceOnScroll === 'function') updateOpenSourceOnScroll();
 }
 
 function goToSlide(index) {
@@ -1213,27 +1213,64 @@ function goToSlide(index) {
   }
 }
 
-// Move Open Source cards continuously from right to left as the user scrolls down #opensource
+// Sequential right-to-left slideshow: each card waits at the right until the previous card exits left
 const openSourceSection = document.getElementById('opensource');
+let updateOpenSourceOnScroll = null;
 if (openSourceSection) {
   let osTicking = false;
-  const updateOpenSourceOnScroll = () => {
+  updateOpenSourceOnScroll = () => {
     osTicking = false;
     if (document.body.classList.contains('vadim-locked')) return;
-    const scrollTrack = document.getElementById('repoScrollTrack');
-    const total = carouselRepos.length;
-    if (!scrollTrack || !repoTrack || !total) return;
+    const slides = repoTrack ? repoTrack.querySelectorAll('.repo-slide') : [];
+    const total = slides.length;
+    if (!total) return;
 
     const rect = openSourceSection.getBoundingClientRect();
     const vh = window.innerHeight || 900;
     const travel = Math.max(1, openSourceSection.offsetHeight - vh);
-    if (rect.top > vh || rect.bottom < 0) return;
+    const p = Math.max(0, Math.min(1, (-rect.top / travel) * 1.06));
+    const pos = p * Math.max(1, total - 1);
 
-    const p = Math.max(0, Math.min(1, -rect.top / travel));
-    const maxShift = Math.max(0, scrollTrack.scrollWidth - repoTrack.clientWidth);
-    scrollTrack.style.transform = `translate3d(${(-p * maxShift).toFixed(1)}px, 0, 0)`;
+    slides.forEach((slide, i) => {
+      const rel = i - pos; // 0 = centered, >0 = waiting on right, <0 = exiting left
+      let tx = 0;
+      let op = 0;
 
-    const targetIdx = Math.min(total - 1, Math.floor(p * total));
+      if (Math.abs(rel) <= 0.16) {
+        // Hold centered
+        tx = 0;
+        op = 1;
+      } else if (rel > 0.16) {
+        // Wait off-screen right until previous slide is exiting left (rel < 0.56)
+        if (rel >= 0.56) {
+          tx = 96;
+          op = 0;
+        } else {
+          const enterT = (rel - 0.16) / 0.40;
+          const eased = enterT * enterT * (3 - 2 * enterT);
+          tx = eased * 96;
+          op = Math.max(0.15, 1 - eased * 0.85);
+        }
+      } else {
+        // Exit left first (between -0.16 and -0.56) before next slide enters
+        if (rel <= -0.56) {
+          tx = -96;
+          op = 0;
+        } else {
+          const exitT = (-rel - 0.16) / 0.40;
+          const eased = exitT * exitT * (3 - 2 * exitT);
+          tx = -eased * 96;
+          op = Math.max(0.15, 1 - eased * 0.85);
+        }
+      }
+
+      slide.style.transform = `translate3d(calc(-50% + ${tx.toFixed(2)}vw), 0, 0)`;
+      slide.style.opacity = op.toFixed(3);
+      slide.style.pointerEvents = op > 0.7 ? 'auto' : 'none';
+      slide.classList.toggle('active', Math.abs(rel) < 0.45);
+    });
+
+    const targetIdx = Math.min(total - 1, Math.round(pos));
     if (targetIdx !== activeSlide) {
       activeSlide = targetIdx;
       if (repoDotsEl) {
